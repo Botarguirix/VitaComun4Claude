@@ -3,7 +3,7 @@
 #   vita_reserva.sh estado
 #   vita_reserva.sh tomar  <numero> "<proyecto>" ["nota"]     (numero = final de la IP: 42, 48, 57, 61, 62, 63, 85)
 #   vita_reserva.sh soltar <numero> "<proyecto>"
-# No conecta con la consola ni la identifica: antes de usarla, "system snapshot" (lista de reservas local, no publicada).
+# No conecta con la consola ni la identifica: antes de usarla, "system snapshot" (ver (archivo local, no publicado)).
 D="$(cd "$(dirname "$0")/../.." && pwd)/reservas_local"
 CONSOLAS="42 48 57 61 62 63 85"
 mkdir -p "$D"

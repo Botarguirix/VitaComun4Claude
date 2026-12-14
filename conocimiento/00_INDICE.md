@@ -25,7 +25,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Táctil en juegos de mando (zonas, doble toque, MODS) | [../guias/TOUCH_MENUS_Y_COMBATE.md](../guias/TOUCH_MENUS_Y_COMBATE.md) |
 
 Documentos que ya existían: [../HARDWARE_VITA.md](../HARDWARE_VITA.md), [../ENTORNO.md](../ENTORNO.md), [../guias/LIVEAREA.md](../guias/LIVEAREA.md), [../guias/ESTRUCTURA_REPOS.md](../guias/ESTRUCTURA_REPOS.md).
-(archivo local, no publicado)
+(archivo local, no publicado).
 
 **Antes de conectarte a una Vita:** (archivo local, no publicado) (reservas compartidas).
 
