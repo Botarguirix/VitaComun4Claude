@@ -1,0 +1,133 @@
+# 09 · Errores vistos y su solución
+
+Buscar aquí el síntoma antes de investigar.
+
+## Compilación y herramientas
+| Síntoma | Causa | Solución |
+|---|---|---|
+| `vita-elf-create` 0xC0000374 | Fallo del SDK según la disposición del binario | Cambiar el relleno (`vs_pad_probe`) u optimización |
+| Ejecutable de PC sale sin imprimir (rc 127) | Faltan DLL | PATH con `msys64/ucrt64/bin` |
+| Segfault del traductor AOT sin mensaje | No existía la carpeta de salida | `mkdir -p` antes; el programa debe crearla |
+| Registro de compilación sin `EXIT` ni error | Proceso cortado (reinicio, suspensión) | PC despierto; relanzar |
+| Pruebas que "no cambian" tras editar | La compilación falló y se usó el binario viejo | Comprobar el código de salida |
+| `missing terminating " character` tras parchear | `sed`/heredoc convirtió `\n` dentro de una cadena C | Editar con la herramienta de edición o un script Python |
+| Recompila todo el AOT | Se tocó una cabecera incluida por el código generado | `extern` en un `.cpp` |
+| La conversión falla por una carpeta | No se creaba `vsdata/snd` | Crear las carpetas antes |
+
+## Consola y agente
+| Síntoma | Causa | Solución |
+|---|---|---|
+| El agente responde de otra consola | La configuración apunta a otra IP | Configuración separada por consola; verificar IP |
+| `client_error: No such file` en `input submit` | Ruta relativa | Ruta absoluta `/mnt/...` |
+| Emparejamiento: *Remote end closed* | No se aceptó en la consola | Ver 07 |
+| Subida "completa" pero el archivo no aparece | Ruta reutilizada | Nombre único y `fs move` |
+| Partidas desaparecidas | `fs trash` diferido | `fs move` a `pruebas/` |
+| Log congelado | Se descargó con el juego abierto | Cerrar y mover el log |
+| `0x8010113D` al instalar | PNG de LiveArea incorrectas | 8 bits, modo P, paleta de 768 |
+
+## En el juego
+| Síntoma | Causa | Solución |
+|---|---|---|
+| El VPK AOT va lento o el registro dice que interpreta todo | Los datos de la consola no son los usados al compilar | Comparar huellas, poner el archivo admitido y reconvertir; ver 06 |
+| Sprites o retratos vacíos | Textura subida a mitad de frame | Re-subirla entre frames |
+| Ataques sin animación | Página pedida en mitad del combate; tira > 4096 px | Precargar la familia `anim_<nombre>_*`; partir tiras |
+| Cuelgue tras sesión larga (abrir cofre) | Caché de sonidos sin límite; `malloc` sin comprobar | Tope de 16 MB, descartar el menos usado y comprobar `malloc` |
+| Tirón de 1,3 s al aparecer un jefe | `audio_sound_length` leía el WAV entero | Leer solo la cabecera y recordarla |
+| 22–35 ms por sonido | El mezclador retenía el bloqueo | Copiar voces y mezclar sin bloqueo |
+| 10–30 fps con rayos girados | Colisión precisa sobre toda la caja | Preparar una vez por instancia y acotar columnas por fila |
+| Juego acelerado con "GFX Low" | El frame sin dibujo no seguía el mismo reloj | Reloj único de 16,667 ms |
+| Salir → pantalla colgada | `game_restart()` ignorado | Implementarlo como GMS1 |
+| Personaje delante/detrás mal al bajar del tren | El End Step reponía `depth` en el mismo frame | Corrección específica en el port |
+| Icono de objeto equivocado | La animación avanzaba después del End Step | Avanzarla al principio del paso |
+| Variables perdidas en salas | Código de sala sin `self` | Instancia dummy id 0 |
+| Enemigos creados por código se comportan raro | Les falta el código de creación de la instancia colocada | Rellenar valores o ejecutar ese código |
+| Cuelgue "cargando" tras compilar con `-Os` | En realidad era el bloqueo del log por el agente | No leer el log en vivo |
+
+## Dumps
+`psp2core-*.psp2dmp` en `ux0:data`: analizarlos (en Valdis, `tools/vita_core.py`) y que el runner anote en su log los volcados nuevos al arrancar. Los volcados `GPUCRASH` no dan dirección ni causa; ahí ayuda la telemetría propia (memoria cada 15 s y en cada cambio de sala).
+
+## Abierto
+- Error de GPU que apaga la consola (⚠️ visto con relojes subidos y VRAM muy baja en menús; sin causa confirmada).
+- Un cuelgue suelto al entrar en una sala con un personaje, no reproducido en 27 intentos.
+
+## Traducción de código x86 (Momodora, 30-11-2026)
+| Síntoma | Causa | Solución |
+|---|---|---|
+| Floats distintos del x86 solo en la Vita | La Vita arranca con FPSCR 0x03000000 (FZ + DN) | Quitar FZ/DN en el hilo, `-fno-tree-vectorize` y reglas de NaN de SSE (✅ bit-exacto) |
+| `malloc` de 82 MB falla | Heap por defecto pequeño | Leer por bloques |
+| Lanzar una app con el agente corta el FTP | Cierra VitaShell | Usar `fs upload/download` del agente |
+
+## Vita: superficie dibujada sobre sí misma (GPU por baldosas) — Momodora, 01-12-2026 ✅
+Síntoma: un efecto de pantalla completa (overlay) se acumula frame a frame hasta saturar (todo amarillo/rojo); en PC se ve bien.
+Causa: el juego hace `surface_set_target(S); draw_surface(S, …)` con un shader. En la Vita (GXM, por baldosas) el contenido de S no
+está en memoria hasta cerrar la escena: leerla a mitad devuelve el frame anterior. Solución: si la textura que se va a dibujar es el
+destino actual, copiarla antes a una superficie temporal (cambiar de destino obliga a vitaGL a cerrar la escena y escribir memoria).
+
+## vitaGL y shaders GLSL de GameMaker — Momodora, 01-12-2026 ✅
+- `glGetUniformLocation(p, "gm_Matrices[4]")` devuelve -1: usar la ubicación base y subir el array de 5 matrices.
+- No fiarse de `glGetFloatv(GL_PROJECTION_MATRIX)`: calcular la matriz (ortho) en el propio motor.
+- Colores de vértice `GL_UNSIGNED_BYTE` normalizados salían sin normalizar (saturados): pasar el color en float.
+- Las ubicaciones de uniformes son punteros grandes (normal en vitaGL).
+
+## vita-agent: instalar con la app abierta no reemplaza el ejecutable — 01-12-2026 ✅
+`app install` responde «installed» pero `ux0:app/<TITLEID>/eboot.bin` sigue siendo el viejo si la app está abierta. Cerrar la app
+antes de instalar y comprobar siempre fecha y tamaño de `eboot.bin` con `fs list`. Subir cada VPK con un nombre nuevo.
+
+### Codigo x86 traducido: un evento que "falla" cada frame repite su efecto
+- Sintoma: un objeto repite sin parar una accion de una sola vez (p. ej. un cofre suelta dinero cada frame) y los fps caen a 1.
+- Causa tipica: una tabla de saltos (`switch`) que el traductor no reconocio. La funcion aborta a mitad y nunca llega a la linea que
+  cambia su estado. Revisar los FALLO del registro por nombre de evento.
+- Patron que conviene buscar: base PIC **recargada de la pila** justo antes del salto indirecto
+  (`add eax,...` + `mov eax,[eax+eax*4+desp]`), no solo la base calculada en el mismo bloque.
+- Vita-elf-create que se cae (0xC0000374) con ELF grandes: el limite es el numero de entradas `.ARM.exidx` (~5000). Compilar el runner con
+  `-fno-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables`.
+
+### GameMaker 1.4: numeros de superficie
+- `surface_create` da numeros de un contador que solo sube (GR_Surface_Create): un numero liberado no se reutiliza. Si el runner
+  reutiliza huecos, un objeto que guarda el numero viejo de una superficie ya liberada puede liberar la de otro (en Momodora: la niebla
+  liberaba la del agua y la Vita caia en `glTexImage2D`).
+
+### Volcados psp2dmp: el eboot puede no estar en 0x81000000
+- Calcular la base con la entrada del hilo principal (THREAD_INFO) menos el `Entry point` del ELF, y restarla antes de addr2line.
+  Si el PC del hilo esta en el kernel (0xe000xxxx), buscar direcciones de retorno del eboot en la pila (registro 13).
+
+### vitaGL: se cuelga tras crear ~47 framebuffers en la sesion (Momodora, 02-12-2026) ✅
+- Sintoma: cuelgue de GPU (volcado `GPUCRASH`, consola que no responde) siempre en el mismo punto tras muchas salas, nunca al empezar
+  cerca. Causa medida en dos Vitas (PCH-1101 y PCH-1010, fw 3.65): crear y borrar framebuffers (`glGenFramebuffers` /
+  `glDeleteFramebuffers`) **agota algo que no se libera al borrarlos**; la creacion n.º ~48 de la sesion cuelga. Engancharles
+  texturas nuevas (`glFramebufferTexture2D`) a framebuffers ya creados si es seguro **si se hace en frames distintos** (vitaGL purga
+  lo borrado al cambiar de frame; 40 enganches en un mismo frame tambien colgaron).
+- Arreglo: no borrar nunca los framebuffers. Superficie liberada -> guardarla entera para reutilizarla si se pide el mismo tamano;
+  si no, quedarse con su framebuffer sin textura y engancharle la de la siguiente superficie.
+- Como se localizo: un modo diagnostico que, en las salas elegidas, escribe en el acto (fopen/fclose, no el hilo de registro) una
+  etiqueta antes y "ok" despues de un `glFinish` en cada fase (cambio de sala, Create, cada creacion de superficie, fondos, tiles,
+  cada dibujo). La ultima etiqueta sin "ok" es la culpable. Despues, una prueba aislada al arrancar (crear/borrar N superficies)
+  para medir el limite sin el juego.
+- Aviso: tras un cuelgue, la captura de pantalla del agente puede mostrar un frame viejo (salia una sala anterior congelada).
+
+**Ampliado el 08-12-2026 (Momodora) ✅:** GXM admite 48 render targets vivos; crear el 49 falla con `0x805b0027`, vitaGL no mira el error y cae
+en el siguiente `glClear`. Probablemente es el mismo limite de arriba. Vigilar tambien las superficies que el juego pierde al cambiar de sala.
+Detalle: [12_LECCIONES_MOMODORA.md](12_LECCIONES_MOMODORA.md), apartado 6.
+
+### Clearwing (Java/Kotlin → C++) en 32 bits: cierre en la inicialización estática (FTL Vita, 09-12-2026) ✅ causa
+- Síntoma: el VPK se cierra antes de `main` (sin ventana ni log); volcado en `registerClass` o `getArrayClass`, con
+  `_GLOBAL__sub_I_*` y `__libc_init_array` en la pila.
+- Causa: Clearwing guarda punteros en campos `jlong`. En ARM de 32 bits, `(intptr_t)&x` ampliado a 64 bits **no es una
+  constante de enlace**: GCC rellena esas estructuras con código de arranque, en orden indefinido entre archivos, y el
+  registro de clases lee estructuras aún vacías. En 64 bits (Switch, PC) no ocurre.
+- Arreglo: `__attribute__((init_priority(150)))` en las definiciones `Class` y `MethodMetadata` generadas y construir las
+  cachés de clase en `initVM`. Script: `D:\Proyectos\FTLVita\port\vita\tools\patch_generated.py`.
+- Para leer volcados con este formato (notas `THREAD_INFO` 0x1003, base real del eboot, pila):
+  `D:\Proyectos\FTLVita\port\vita\tools\core_threads.py <volcado> <elf>`.
+
+### Demasiados objetos del kernel: GXM y libshacccg fallan antes de dibujar (FTL Vita, 13-12-2026) ✅ causa
+- Síntomas: `vglInit` cae en `sceGxmGetPrecomputedVertexStateSize` (programa interno nulo) o se cuelga; libshacccg
+  para en un `BKPT` de SceLibKernel en su `module_start` (hilo `SceShaccCg EntryCall`); todo funciona en una prueba
+  mínima con las mismas librerías.
+- Diagnóstico: envolver con `-Wl,--wrap=` `sceGxmVshInitialize`, `sceGxmMapMemory` y
+  `sceGxmShaderPatcherCreateVertexProgram` (vitaGL no mira sus errores). Aquí `sceGxmVshInitialize` = **`0x8002450D`
+  (`SCE_KERNEL_ERROR_UID_RL_OVERFLOW`)**. Contar objetos en el volcado (nota `SEMAPHORE_INFO`): había **2032 semáforos**.
+- Causa: con pthread-embedded (VitaSDK) cada `std::mutex` usado, `std::recursive_mutex` y `std::condition_variable` es un
+  semáforo del kernel, y el proceso tiene un cupo de unos 2000. Clearwing crea uno por objeto Java (`ObjectMonitor`).
+- Regla: en la Vita, nada de primitivas de `std::` por objeto; usar atómicos en espacio de usuario y un punto de espera
+  compartido (`vitamon` en `D:\Proyectos\FTLVita\port\vita\tools\patch_generated.py`).

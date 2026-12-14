@@ -1,0 +1,55 @@
+# 05 · Hardware de la Vita y rendimiento
+
+Especificaciones y cifras base: [../HARDWARE_VITA.md](../HARDWARE_VITA.md).
+
+> **Relojes:** Valdis se midió a **500/222 MHz** (perfil de PSVshell puesto por el usuario). NEO Scavenger observó 333/222 como valores por defecto. Anotar siempre con qué reloj se midió.
+
+## Cómo se usó cada recurso (Valdis, ✅)
+| Recurso | Uso | Dato |
+|---|---|---|
+| Núcleo 0 | Lógica y dibujo | ~45 % (77 % en la sala más pesada) |
+| Núcleo 2 | Hilo cargador de texturas y muestreador de perfiles | ~1 % |
+| Núcleo 3 (CapUnlocker) | Disponible | ~12 % |
+| RAM (DMR) | Heap newlib 108 MB + datos | ~317 de 335 MB |
+| VRAM | Reservada por vitaGL; presupuesto de texturas 156 MB (parte pasa a RAM) | En menús la VRAM libre llegó a 4,5 MB |
+| Tarjeta | Principal fuente de tirones | Una página ~130 ms; atascos de 1–2 s |
+
+## Optimizaciones que sí sirvieron
+| Cambio | Efecto |
+|---|---|
+| Cargador de texturas en segundo plano | Página nueva en juego: de 70–100 ms a 4–12 ms en el hilo principal |
+| Precargar salas vecinas | Entran sin leer ninguna página |
+| Rejilla de colisiones e índice de tiles | Entrada a salas grandes: de 650 ms a < 2 frames |
+| `setvbuf(_IONBF)` y no leer dos veces el archivo grande | Arranque: de 21,6 a 7,6 s |
+| Caché de caja de colisión y llamada directa a funciones | −8 a −13 % |
+| Colisión precisa por filas acotadas | Rayos girados: de 100–220 ms por frame a 59–63 fps |
+| Un solo reloj de 16,667 ms para frames con y sin dibujo | "GFX Low" iba a ~79 pasos/s; quedó en 59 |
+| Salto de dibujo si la lógica pasa de 15,5 ms (nunca dos seguidos) | Con sobrecarga moderada: 43 → 52 pasos/s |
+| El mezclador copia las voces y mezcla sin bloqueo (máx. 64) | Quita bloqueos de 22–35 ms |
+| Código traducido de otra CPU (memoria del invitado en un `uint8_t *` global): declarar ese puntero `const` en las unidades traducidas | GCC lo recargaba tras cada escritura por aliasing; −15 % de instrucciones ARM. Junto con quitar comprobación de límites y copias de registros no usados: de 35 a 12 ms/frame (Momodora, 01-12-2026) |
+| Perfilar en la Vita: no cronometrar llamadas de microsegundos | `sceKernelGetProcessTimeWide` es una llamada al sistema; con miles de llamadas por frame infla la medida. Medir a nivel de evento |
+| Heap de 120 a 108 MB y texturas de 140 a 156 MB | Menos esperas. **Efecto secundario:** obligó a poner tope de 16 MB a la caché de efectos (cuelgue en sesión larga) |
+
+## Descartado (no repetir sin motivo)
+- `-Os`: 25 % más lento que `-O3`.
+- Leer y descomprimir texturas en dos núcleos a la vez: peor (compiten por memoria).
+- `HAVE_SHADER_CACHE` de vitaGL: solo para GLSL propio.
+- La opción ARM del AOT de consola: funciona pero no aporta.
+
+## Presupuesto de enemigos
+- Coste inicial ~0,9–1 ms de lógica por enemigo activo; tras optimizar los scripts comunes, ~0,24–0,32 ms en sewer_11.
+- ⚠️ Depende de la sala y del tipo de enemigo: **medir antes de multiplicar enemigos**.
+- El PC es ~20–30 veces más rápido que la Vita por enemigo: el rendimiento **se mide en la consola**.
+
+## Cómo medir
+- Primero `proffases` (casi gratis) o el muestreador en otro núcleo. Un perfil que cronometra cada llamada infla la lógica 3–4×: sirve para proporciones, no para cifras.
+- Recorrido automático de **todas** las salas con una línea de resultado por sala.
+- Prueba de estrés: añadir enemigos por tandas hasta caer de 60.
+- Sesión larga (≥ 60 min) con botones al azar para fugas: la memoria debe estabilizarse.
+- Etiquetar cuellos de botella: `[CPU-bound]`, `[GPU-bound]`, `[VMEM-bound]`, `[RAM-bound]`, `[bandwidth-bound]`.
+- Clasificación: ✅ ≥ 58 fps · 🟡 30–58 (solo salas exigentes, con lógica a 60) · ❌ < 30.
+
+## Gráficos: trampas
+- Una textura subida **a mitad de frame** puede quedar vacía en la GPU: volver a subirla al empezar el siguiente.
+- Máximo 4096 px por lado.
+- Cierres por error de GPU vistos con el reloj subido en PSVshell (⚠️ causa sin confirmar; aparcado).

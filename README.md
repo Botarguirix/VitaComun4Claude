@@ -1,2 +1,68 @@
 # VitaComun4Claude
-Un listado de instrucciones comunes para desarrollo de ports para PSVITA
+
+**Base común de conocimiento para portar juegos a PS Vita con ayuda de Claude** (Valdis Story, Momodora, Aquatic Adventure, Rivals of Aether, NEO Scavenger, Sea Salt, 12 is Better Than 6, FTLVita…).
+**Shared knowledge base for porting games to the PS Vita with Claude's help.**
+
+Qué hay / What is here: hardware medido, entorno y herramientas, decompilación y datos, runners y AOT, rendimiento, pruebas, vita-agent, publicación, errores y soluciones, mejoras y cheats, menú MODS (fuentes), recortes aceptados, patrón táctil, LiveArea/logos (formato), plantillas de README, scripts y fuentes OFL.
+
+> Solo documentación y herramientas **genéricas**: ni datos, ni código decompilado, ni arte de ningún juego. Los datos de consolas y direcciones de red son locales y no se publican.
+> Documentation and **generic** tools only: no game data, decompiled code or game art. Console/network details are kept local.
+
+**Cómo usarlo con Claude / How to use it with Claude:** *"Lee `conocimiento/00_INDICE.md` y las guías que apliquen antes de empezar."* / *"Read `conocimiento/00_INDICE.md` and the guides that apply before starting."*
+
+## Documentos / Documents
+
+### Raíz / Root
+
+| Archivo | Contenido |
+|---|---|
+| [HERRAMIENTAS.md](HERRAMIENTAS.md) | Todas las herramientas de todos los proyectos (ES/EN) · All tools used across projects |
+| [ENTORNO.md](ENTORNO.md) | PC + Vita: instalación y problemas conocidos |
+| [HARDWARE_VITA.md](HARDWARE_VITA.md) | Límites y mediciones reales de la consola |
+
+### conocimiento/
+
+| Archivo | Contenido |
+|---|---|
+| [conocimiento/00_INDICE.md](conocimiento/00_INDICE.md) | Conocimiento de ports a PS Vita — índice |
+| [conocimiento/01_ARRANQUE_DE_PROYECTO.md](conocimiento/01_ARRANQUE_DE_PROYECTO.md) | 01 · Arranque de un proyecto nuevo |
+| [conocimiento/02_SETUP_PC_Y_COMPILAR.md](conocimiento/02_SETUP_PC_Y_COMPILAR.md) | 02 · Preparar el PC y compilar |
+| [conocimiento/03_DECOMPILACION_Y_DATOS.md](conocimiento/03_DECOMPILACION_Y_DATOS.md) | 03 · Decompilación, análisis y datos del juego |
+| [conocimiento/04_RUNNER_Y_AOT.md](conocimiento/04_RUNNER_Y_AOT.md) | 04 · Runner propio y AOT |
+| [conocimiento/05_HARDWARE_Y_RENDIMIENTO.md](conocimiento/05_HARDWARE_Y_RENDIMIENTO.md) | 05 · Hardware de la Vita y rendimiento |
+| [conocimiento/06_PRUEBAS_Y_VERIFICACION.md](conocimiento/06_PRUEBAS_Y_VERIFICACION.md) | 06 · Pruebas y verificación |
+| [conocimiento/07_VITA_AGENT_RAPIDO.md](conocimiento/07_VITA_AGENT_RAPIDO.md) | 07 · vita-agent: conectar y trabajar rápido |
+| [conocimiento/08_EXPORTAR_Y_PUBLICAR.md](conocimiento/08_EXPORTAR_Y_PUBLICAR.md) | 08 · Exportar, publicar y respaldar |
+| [conocimiento/09_ERRORES_Y_SOLUCIONES.md](conocimiento/09_ERRORES_Y_SOLUCIONES.md) | 09 · Errores vistos y su solución |
+| [conocimiento/10_MEJORAS_Y_MODOS.md](conocimiento/10_MEJORAS_Y_MODOS.md) | 10 · Mejoras, mods y modos nuevos |
+| [conocimiento/11_HISTORIA_VALDIS.md](conocimiento/11_HISTORIA_VALDIS.md) | 11 · Cronología de Valdis Story PSVITA |
+| [conocimiento/12_LECCIONES_MOMODORA.md](conocimiento/12_LECCIONES_MOMODORA.md) | 12 · Lecciones de Momodora (GameMaker 1.4 compilado con YYC) |
+| [conocimiento/13_COMPARATIVA_DE_PROYECTOS.md](conocimiento/13_COMPARATIVA_DE_PROYECTOS.md) | 13 · Comparativa de proyectos: motores, mejoras y recortes |
+| [conocimiento/14_FUENTES_EN_MODS.md](conocimiento/14_FUENTES_EN_MODS.md) | 14 · Fuentes en el menú MODS (obligatorio en los siguientes ports) |
+| [conocimiento/15_LECCIONES_VALDIS_1.0.md](conocimiento/15_LECCIONES_VALDIS_1.0.md) | 15 · Lecciones de Valdis, de la 0.9.4 a la 1.0.1 (30-11 a 8-12-2026) |
+| [conocimiento/16_CONVERTIDOR_EN_PC.md](conocimiento/16_CONVERTIDOR_EN_PC.md) | 16 · Convertidor en PC: publicar sin repartir nada del juego |
+| [conocimiento/17_LECCIONES_FTLVITA.md](conocimiento/17_LECCIONES_FTLVITA.md) | 17 · Lecciones de FTLVita (FTL: Faster Than Light en Vita, ruta C++ limpia) |
+
+### guias/
+
+| Archivo | Contenido |
+|---|---|
+| [guias/ESTRUCTURA_REPOS.md](guias/ESTRUCTURA_REPOS.md) | Guía base para publicar un port de PS Vita |
+| [guias/INSTALAR_PC_NUEVO_VALDIS.md](guias/INSTALAR_PC_NUEVO_VALDIS.md) | Montar el entorno completo en un PC nuevo (solo con Claude instalado) |
+| [guias/LECCIONES_PORT_FLASH_NEOSCAVENGER.md](guias/LECCIONES_PORT_FLASH_NEOSCAVENGER.md) | Lecciones del port de NEO Scavenger (Flash/AS3 → C++ → PS Vita) |
+| [guias/LIVEAREA.md](guias/LIVEAREA.md) | Icono y LiveArea de un port a PS Vita (guía base) |
+| [guias/PATRON_CONTROLES_RATON_A_VITA.md](guias/PATRON_CONTROLES_RATON_A_VITA.md) | NEO Scavenger PS Vita — Controles (táctil, panel trasero y mando) |
+| [guias/PUBLICAR_EJEMPLO_VALDIS.md](guias/PUBLICAR_EJEMPLO_VALDIS.md) | Publicar en GitHub (GitHub Desktop) y crear el Release |
+| [guias/TOUCH_MENUS_Y_COMBATE.md](guias/TOUCH_MENUS_Y_COMBATE.md) | Táctil frontal en un port de juego de mandos (patrón de FTLVita) |
+
+### herramientas/ y recursos/
+
+| Ruta | Contenido |
+|---|---|
+| `herramientas/vita/` | `deploy_port.sh`, `vita_pasos.sh`, `vita_reserva.sh`, `setup_wsl_agent.sh`, `bootstrap_noninteractive.py`, `mkpak2.py`, `modmgr.h`, `make_controls_ftlvita.py` (plantilla del mapa de controles) |
+| `herramientas/flash/` | Traductor AS3 → C++17 (`as3cpp`), runtime, extractor de fuentes |
+| `herramientas/convertidor/` | Convertidor de doble clic de ejemplo (`CONVERTIR.bat`) |
+| `recursos/fuentes/` | 15 fuentes con licencia SIL OFL 1.1 para el menú MODS, con sus licencias |
+
+## Licencias / Licenses
+Las fuentes de `recursos/fuentes/` conservan su licencia OFL (ver `LICENCIAS.md`). El resto es documentación y scripts de uso libre; los programas de terceros (VitaSDK, vitaGL, JPEXS, UTMT, stb…) tienen sus propias licencias.
