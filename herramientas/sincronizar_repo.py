@@ -3,6 +3,8 @@
 Uso:  python herramientas/sincronizar_repo.py            (prepara y muestra los cambios, NO sube nada)
       python herramientas/sincronizar_repo.py --push     (además hace commit y push)
 
+      python herramientas/sincronizar_repo.py --auto     (para el gancho de Claude Code: solo actúa si algo cambió desde la última vez, y sube)
+
 Qué hace: copia _VitaComun a un clon local, SIN los archivos privados (LOCAL_*.md, reservas_local/),
 cambia los enlaces a ellos, regenera README.md (índice de todos los MD) y se detiene si encuentra
 direcciones IP privadas, correos o el nombre de usuario de Windows. El repositorio es público.
@@ -13,7 +15,7 @@ import glob, os, re, shutil, subprocess, sys
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DST = os.environ.get('VC4_CLON', os.path.join(os.path.dirname(SRC), 'VitaComun4Claude'))
 REPO = 'Botarguirix/VitaComun4Claude'
-SKIP_FILES = re.compile(r'^LOCAL_.*\.md$')
+SKIP_FILES = re.compile(r'^(LOCAL_.*\.md|\.ultimo_sync|sync_error\.log)$')
 SKIP_DIRS = {'reservas_local', '.git', '__pycache__'}
 SENSITIVE = [r'192\.168\.1\.\d+', r'PCH0\d+[A-Z0-9]+', r'@gmail', r'C:\\Users\\[A-Za-z]', r'IMEI[: ]+\d{6}']
 DESC = {
@@ -62,8 +64,34 @@ def head(p):
     return os.path.basename(p)
 
 
+import hashlib
+AUTO = '--auto' in sys.argv
+STAMP = os.path.join(SRC, '.ultimo_sync')
+
+
+def tree_hash():
+    h = hashlib.sha256()
+    for root, dirs, files in os.walk(SRC):
+        dirs.sort()
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for f in sorted(files):
+            if SKIP_FILES.match(f) and (root == SRC or f in ('.ultimo_sync', 'sync_error.log')):
+                continue
+            h.update(os.path.relpath(os.path.join(root, f), SRC).encode())
+            h.update(open(os.path.join(root, f), 'rb').read())
+    return h.hexdigest()
+
+
+if AUTO:
+    cur = tree_hash()
+    if os.path.exists(STAMP) and open(STAMP).read().strip() == cur:
+        sys.exit(0)  # nada nuevo desde la última sincronización
+
 if not os.path.isdir(os.path.join(DST, '.git')):
-    run('gh', 'repo', 'clone', REPO, DST)
+    run('gh', 'repo', 'clone', REPO, DST, '--', '-c', 'core.autocrlf=false')
+    login = run('gh', 'api', 'user', '--jq', '.login + " " + (.id|tostring)').split()
+    run('git', 'config', 'user.name', login[0], cwd=DST)
+    run('git', 'config', 'user.email', f'{login[1]}+{login[0]}@users.noreply.github.com', cwd=DST)
 run('git', 'pull', '--ff-only', cwd=DST)
 # 1. copiar (sin lo privado) y borrar lo que ya no existe en el origen
 keep = set()
@@ -119,13 +147,19 @@ for p in glob.glob('**/*', recursive=True):
             if m:
                 bad.append((p, m.group(0)))
 if bad:
-    print('PARADO: posibles datos privados:')
-    for b in bad:
-        print('  ', *b)
+    msg = 'PARADO: posibles datos privados:\n' + ''.join(f'   {a} {b}\n' for a, b in bad)
+    print(msg)
+    if AUTO:  # no bloquear a Claude: se anota y se sigue
+        open(os.path.join(SRC, 'sync_error.log'), 'w', encoding='utf-8').write(msg)
+        sys.exit(0)
     sys.exit(1)
 st = run('git', 'status', '--short')
 print(st or 'Sin cambios: el repositorio ya está al día.')
-if '--push' in sys.argv and st:
+if ('--push' in sys.argv or AUTO) and st:
     run('git', 'add', '-A')
     run('git', 'commit', '-m', 'Sync from local _VitaComun', '-m', 'Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>')
     print(run('git', 'push').strip() or 'Subido.')
+if AUTO:
+    open(STAMP, 'w').write(cur)
+    if os.path.exists(os.path.join(SRC, 'sync_error.log')):
+        os.remove(os.path.join(SRC, 'sync_error.log'))
