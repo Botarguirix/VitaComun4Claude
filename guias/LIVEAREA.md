@@ -88,3 +88,9 @@ Nunca se suben al repo ni se adjuntan a un Release.
 - [ ] `.gitignore` con `vita/sce_sys_personal/`.
 - [ ] Comprobar modo `P` y paleta de 768 en las cuatro PNG.
 - [ ] Instalar y mirar la burbuja y la LiveArea en la Vita.
+
+## 6. Lecciones de TransistorVita (15-12-2026)
+
+- Al reinstalar el mismo Title ID, la consola sigue enseñando la LiveArea anterior hasta **reiniciar** (`system reboot` del agente); en el disco ya está la nueva. Con un Title ID nuevo sale la propia.
+- Zona útil del fondo 840×500: la puerta tapa el centro (x ≈ 280–560, y ≈ 139–297) y los botones de la consola la franja de arriba desde x ≈ 270. En la puerta (280×158), el botón «Iniciar» tapa el bajo (y ≈ 121–153).
+- Más detalle en [../conocimiento/19_LECCIONES_TRANSISTORVITA.md](../conocimiento/19_LECCIONES_TRANSISTORVITA.md).
