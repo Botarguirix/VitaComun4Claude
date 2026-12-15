@@ -42,6 +42,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [conocimiento/15_LECCIONES_VALDIS_1.0.md](conocimiento/15_LECCIONES_VALDIS_1.0.md) | 15 · Lecciones de Valdis, de la 0.9.4 a la 1.0.1 (30-11 a 8-12-2026) |
 | [conocimiento/16_CONVERTIDOR_EN_PC.md](conocimiento/16_CONVERTIDOR_EN_PC.md) | 16 · Convertidor en PC: publicar sin repartir nada del juego |
 | [conocimiento/17_LECCIONES_FTLVITA.md](conocimiento/17_LECCIONES_FTLVITA.md) | 17 · Lecciones de FTLVita (FTL: Faster Than Light en Vita, ruta C++ limpia) |
+| [conocimiento/18_LECCIONES_SHOTGUNK_1.0.md](conocimiento/18_LECCIONES_SHOTGUNK_1.0.md) | 18 · Lecciones de ShotgunK Vita 1.0 (runtime C + Lua/LuaJIT, juego con mods) |
 
 ### guias/
 
