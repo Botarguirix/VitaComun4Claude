@@ -79,7 +79,7 @@ público sigue sin llevar nada del juego, y la conversión es **el mismo código
 |---|---|---|
 | FTLVita (14-12, q8) | Sus archivos de FTL | ✅ 21 min en la consola; PAK idéntico byte a byte al del PC ([17](17_LECCIONES_FTLVITA.md)) |
 | Momodora 1.2.0 (14-12) | `game.ios` de Mac y `Resources` | ✅ Hasta el título; partidas y sonido sin comprobar en la Vita |
-| Aquatic 1.1 (15-12) | **El `.exe` de Steam tal cual** | 🖥️ Extracción idéntica byte a byte en PC (48 archivos, 6 s); en la Vita, ver su ROADMAP |
+| Aquatic 1.1 (15-12) | **El `.exe` de Steam tal cual** | ✅ Del `.exe` al título en 5 min 8 s (extraer ~2 min, convertir ~3 min); 364 archivos del mismo tamaño que en PC, `game.vsd` idéntico byte a byte |
 
 **Aquatic: el `.exe` lleva los datos dentro.** El instalador de GameMaker mete `data.win` y los `.ogg` en un CAB de Windows
 comprimido con **LZX** (ventana de 2 MB) dentro del `.exe`. En el PC se sacaba con `expand.exe`; en la Vita no hay nada parecido,
@@ -102,3 +102,6 @@ Detalles de LZX que hay que respetar (si no, salen bytes distintos al final de a
 `convirtiendo`, se busca el `.exe` en `ux0:data/<juego>/`; se extrae con una marca `extrayendo` (para repetirlo si se corta),
 se convierte con la barra de progreso del sistema y se borra el `data.win` intermedio (124 MB) porque se puede volver a sacar
 del `.exe`. Mensajes de error que dicen qué copiar y dónde.
+
+⚠️ La barra de progreso del sistema (`sceMsgDialog`) corta el texto a unas 4 líneas y pone «...»: título de 2 líneas como mucho
+para que se vea la línea de detalle (archivo, porcentaje).

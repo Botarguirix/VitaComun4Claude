@@ -283,7 +283,7 @@ bool extractCab(const std::string& exe, const std::string& outDir, const std::fu
             if (a1 == a.inicio + a.tam) { std::fclose(a.f); a.f = (FILE*)nullptr; a.tam = 0; a.inicio = UINT64_MAX / 2; }
         }
         int pct = (int)(100.0 * (double)finMarco / (double)fin);
-        if (progress && pct != ultimo) { ultimo = pct; std::string t = "Sacando los archivos del juego del .exe (" + std::to_string(pct) + " %)"; progress(t.c_str(), (float)finMarco / (float)fin); }
+        if (progress && pct != ultimo) { ultimo = pct; std::string t = "Archivos del .exe: " + std::to_string(pct) + " %"; progress(t.c_str(), (float)finMarco / (float)fin); }
     }
     return true;
 }
