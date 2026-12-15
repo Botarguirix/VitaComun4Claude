@@ -69,3 +69,36 @@ Es un ejemplo, **no una plantilla genérica**: para otro juego hay que cambiar l
 | NEO Scavenger | AS3 traducido a C++ en PC | Necesita convertidor |
 | Aquatic, Sea Salt | Runner + código nativo | Si el código nativo deriva del juego, convertidor |
 | Estudios (12 is Better Than 6, Dead Estate, Touhou LN…) | Sin empezar | Decidirlo al elegir camino |
+
+## Segunda forma: la Vita convierte al primer arranque
+
+Hito de diciembre de 2026: el usuario solo copia a la consola el archivo original del juego, sin PC de por medio. El VPK
+público sigue sin llevar nada del juego, y la conversión es **el mismo código C++** que la del PC, compilado también para la Vita.
+
+| Proyecto | Qué copia el usuario | Resultado |
+|---|---|---|
+| FTLVita (14-12, q8) | Sus archivos de FTL | ✅ 21 min en la consola; PAK idéntico byte a byte al del PC ([17](17_LECCIONES_FTLVITA.md)) |
+| Momodora 1.2.0 (14-12) | `game.ios` de Mac y `Resources` | ✅ Hasta el título; partidas y sonido sin comprobar en la Vita |
+| Aquatic 1.1 (15-12) | **El `.exe` de Steam tal cual** | 🖥️ Extracción idéntica byte a byte en PC (48 archivos, 6 s); en la Vita, ver su ROADMAP |
+
+**Aquatic: el `.exe` lleva los datos dentro.** El instalador de GameMaker mete `data.win` y los `.ogg` en un CAB de Windows
+comprimido con **LZX** (ventana de 2 MB) dentro del `.exe`. En el PC se sacaba con `expand.exe`; en la Vita no hay nada parecido,
+así que se escribió un descompresor propio a partir de la especificación pública (MS-CAB y LZXD):
+[../herramientas/convertidor/cab_lzx/](../herramientas/convertidor/cab_lzx/) (`cab.cpp` + `cab.h`, unas 300 líneas, sin
+dependencias). Sirve para cualquier juego GameMaker de Windows que se instale así: buscar `MSCF` en el `.exe` y mirar el tipo
+de compresión de la carpeta (`3` = LZX, `1` = MSZIP).
+
+Detalles de LZX que hay que respetar (si no, salen bytes distintos al final de algunos bloques):
+- Bits en palabras de 16 bits little-endian, del bit alto al bajo; cargar palabras solo cuando faltan bits.
+- Tras cada marco de 32 768 bytes, descartar los bits sueltos hasta la palabra siguiente. Una copia puede pasarse del final
+  del marco: esos bytes son del marco siguiente.
+- Bloque sin comprimir: relleno de 1 a 16 bits (si ya está alineado, se salta una palabra entera), luego R0-R2 y los bytes;
+  si el largo es impar, un byte de relleno.
+- Las longitudes de los árboles se leen como diferencia con las del bloque anterior (empiezan a 0).
+- Traducción E8 solo si el flujo la declara y algún bloque tiene el literal `0xE8`.
+- Comprobarlo siempre contra la herramienta de Windows, archivo por archivo (`cmp`), no solo que "arranca".
+
+**Patrón en la consola** (Aquatic, `main_vita.cpp`, `prepararDatos`): si falta `vsdata/game.vsd` o quedó la marca
+`convirtiendo`, se busca el `.exe` en `ux0:data/<juego>/`; se extrae con una marca `extrayendo` (para repetirlo si se corta),
+se convierte con la barra de progreso del sistema y se borra el `data.win` intermedio (124 MB) porque se puede volver a sacar
+del `.exe`. Mensajes de error que dicen qué copiar y dónde.

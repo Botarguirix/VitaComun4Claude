@@ -57,6 +57,7 @@ Leyenda: ★ imprescindible en todos · ○ solo según el proyecto.
 | `vita/modmgr.h` | Gestor de mods (ZIP, validación) |
 | `flash/as3cpp/`, `flash/runtime/`, `extract_fonts.py`, `fix_decomp.py` | Traductor AS3 → C++17 y runtime para juegos Flash |
 | `convertidor/ejemplo_momodora/` | Convertidor de doble clic (`CONVERTIR.bat`) |
+| `convertidor/cab_lzx/` | Saca archivos del CAB con LZX que llevan dentro los `.exe` de GameMaker; en PC y en la Vita (Aquatic) |
 | `recursos/fuentes/` | 15 fuentes OFL para el menú MODS |
 
 ### 5. Código y librerías que se reutilizan
@@ -134,6 +135,7 @@ Legend: ★ essential in every project · ○ only for some projects.
 | `vita/modmgr.h` | Mod manager (ZIP, validation) |
 | `flash/as3cpp/`, `flash/runtime/`, `extract_fonts.py`, `fix_decomp.py` | AS3 → C++17 translator and runtime for Flash games |
 | `convertidor/ejemplo_momodora/` | Double-click converter (`CONVERTIR.bat`) |
+| `convertidor/cab_lzx/` | Extracts files from the LZX CAB inside GameMaker `.exe` installers; on PC and on the Vita (Aquatic) |
 | `recursos/fuentes/` | 15 OFL fonts for the MODS menu |
 
 ### 5. Reused code and libraries
