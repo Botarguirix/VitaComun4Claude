@@ -24,6 +24,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Motor limpio ya hecho (ftl-psp) + backend Vita, táctil, fuentes TTF, E/S del PAK, IME | [17_LECCIONES_FTLVITA.md](17_LECCIONES_FTLVITA.md) |
 | Runtime con mods, instalador de zips, publicar público vs privado (ShotgunK) | [18_LECCIONES_SHOTGUNK_1.0.md](18_LECCIONES_SHOTGUNK_1.0.md) |
 | Port con motor propio por datos (XNA/C# → C++): derechos al publicar, dos VPK, LiveArea y su caché, git y releases | [19_LECCIONES_TRANSISTORVITA.md](19_LECCIONES_TRANSISTORVITA.md) |
+| Preparar la ficha JSON de un port para la tienda PSVitaAlive (campos, reglas, validador) | [20_PSVITAALIVE_CATALOGO.md](20_PSVITAALIVE_CATALOGO.md) |
 | Táctil en juegos de mando (zonas, doble toque, MODS) | [../guias/TOUCH_MENUS_Y_COMBATE.md](../guias/TOUCH_MENUS_Y_COMBATE.md) |
 
 Documentos que ya existían: [../HARDWARE_VITA.md](../HARDWARE_VITA.md), [../ENTORNO.md](../ENTORNO.md), [../guias/LIVEAREA.md](../guias/LIVEAREA.md), [../guias/ESTRUCTURA_REPOS.md](../guias/ESTRUCTURA_REPOS.md).
