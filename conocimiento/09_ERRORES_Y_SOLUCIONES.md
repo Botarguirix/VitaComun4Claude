@@ -99,6 +99,11 @@ antes de instalar y comprobar siempre fecha y tamaño de `eboot.bin` con `fs lis
   lo borrado al cambiar de frame; 40 enganches en un mismo frame tambien colgaron).
 - Arreglo: no borrar nunca los framebuffers. Superficie liberada -> guardarla entera para reutilizarla si se pide el mismo tamano;
   si no, quedarse con su framebuffer sin textura y engancharle la de la siguiente superficie.
+- **Medido aparte en CarrionVita (15-12-2026, .61):** sin borrar ninguno, 108 framebuffers de 256x256 creados de golpe: la creacion
+  pasa; cae al **dibujar en el n.º 48 distinto** (glClear con tijera -> `vglSetUniformData`, `sceGxmReserveVertexDefaultUniformBuffer`
+  sin comprobar), con 46 MiB de VRAM libre, y tambien si se cierra el frame cada 32. Con **un solo framebuffer** y
+  `glFramebufferTexture2D` de la textura de cada cuadro antes de dibujar, pasan los 108 en un mismo frame (3 frames seguidos) y la
+  VRAM no baja. Cada framebuffer distinto usado gasta ademas ~256 KiB de VRAM que no vuelven.
 - Como se localizo: un modo diagnostico que, en las salas elegidas, escribe en el acto (fopen/fclose, no el hilo de registro) una
   etiqueta antes y "ok" despues de un `glFinish` en cada fase (cambio de sala, Create, cada creacion de superficie, fondos, tiles,
   cada dibujo). La ultima etiqueta sin "ok" es la culpable. Despues, una prueba aislada al arrancar (crear/borrar N superficies)
