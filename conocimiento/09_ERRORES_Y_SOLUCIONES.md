@@ -136,3 +136,26 @@ Detalle: [12_LECCIONES_MOMODORA.md](12_LECCIONES_MOMODORA.md), apartado 6.
   semáforo del kernel, y el proceso tiene un cupo de unos 2000. Clearwing crea uno por objeto Java (`ObjectMonitor`).
 - Regla: en la Vita, nada de primitivas de `std::` por objeto; usar atómicos en espacio de usuario y un punto de espera
   compartido (`vitamon` en `D:\Proyectos\FTLVita\port\vita\tools\patch_generated.py`).
+
+## ⭐ Hito: juegos que pasan del límite de framebuffers y de VRAM con vitaGL — CarrionVita, 15-12-2026 ✅
+Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de texturas RGBA8: antes caía; después corre estable
+(240–300 s sin caer, imagen correcta en captura). Dos técnicas genéricas, en la capa GL del port (sin tocar el juego):
+1. **Framebuffers virtuales.** vitaGL cae al dibujar en el framebuffer **distinto** n.º ~48 de la sesión (ver la nota de Momodora
+   arriba; no es la tabla, que admite 256, ni la VRAM). El juego recibe sus propios números de framebuffer; por debajo hay **uno real
+   por combinación tamaño + profundidad**, y al enlazar uno virtual se le engancha su textura (`glFramebufferTexture2D`) y su
+   profundidad. Probado: 108 cuadros 256x256 dibujados en un mismo frame sin caer; el nivel quedó en 9 framebuffers reales.
+   Detalles: guardar ancho/alto de cada textura en `glTexImage2D`; `glCheckFramebufferStatus` de uno sin textura -> COMPLETE;
+   al borrar una textura, desengancharla del real; `GL_FRAMEBUFFER_BINDING` devuelve el número virtual. Cada framebuffer distinto
+   usado gastaba además ~256 KiB de VRAM que no vuelven: con uno real por tamaño, ese gasto desaparece.
+2. **DXT5 al vuelo con el compresor de vitaGL.** `glTexImage2D(..., GL_COMPRESSED_RGBA_S3TC_DXT5_EXT, w, h, 0, GL_RGBA,
+   GL_UNSIGNED_BYTE, datos)` hace que vitaGL comprima él mismo (`dxt_compress`): 4 veces menos VRAM, sin herramienta en PC.
+   Aplicarlo solo a texturas RGBA8 con datos, lados múltiplos de 4 y que **no** sean destino de dibujo. Muchos motores (MonoGame/FNA)
+   crean la textura vacía y la rellenan con `glTexSubImage2D` del rectángulo entero: ahí también se re-especifica en DXT5. Una
+   actualización parcial posterior de una textura comprimida: volver a RGBA8 antes de aplicarla. Interruptor para comparar
+   (`CARRION_SINDXT`). En Carrion: VRAM libre en juego de 0,2 MiB a ~25 MiB; a simple vista, el arte pixelado no cambia.
+- Además: el pool de VRAM de `vglInitWithCustomSizes` subido de 96 a 106 MiB sin problemas.
+- Cómo se encontró: volcado (escritura en 0x4500 = máscara de glClear, en `vglSetUniformData` porque
+  `sceGxmReserveVertexDefaultUniformBuffer` falla sin comprobarse) -> traza de GL en el arnés de PC (creaciones, tamaños, qué
+  destino se dibuja en cada frame) -> prueba aislada en la Vita con marcas en disco antes y después de cada paso.
+- Código de referencia: `CarrionVita/vita/nativas.c` (`vfb_real`, `g_TexImage2D`, `g_TexSubImage2D`).
+
