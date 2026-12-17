@@ -43,7 +43,6 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [conocimiento/16_CONVERTIDOR_EN_PC.md](conocimiento/16_CONVERTIDOR_EN_PC.md) | 16 · Convertidor en PC: publicar sin repartir nada del juego |
 | [conocimiento/17_LECCIONES_FTLVITA.md](conocimiento/17_LECCIONES_FTLVITA.md) | 17 · Lecciones de FTLVita (FTL: Faster Than Light en Vita, ruta C++ limpia) |
 | [conocimiento/18_LECCIONES_SHOTGUNK_1.0.md](conocimiento/18_LECCIONES_SHOTGUNK_1.0.md) | 18 · Lecciones de ShotgunK Vita 1.0 (runtime C + Lua/LuaJIT, juego con mods) |
-| [conocimiento/20_PSVITAALIVE_CATALOGO.md](conocimiento/20_PSVITAALIVE_CATALOGO.md) | 20 · PSVitaAlive: la ficha JSON de un port (catálogo de apps) |
 | [conocimiento/19_LECCIONES_TRANSISTORVITA.md](conocimiento/19_LECCIONES_TRANSISTORVITA.md) | Lecciones de TransistorVita (Transistor, XNA/C# → C++ con vitaGL y Lua 5.1) |
 
 ### guias/
@@ -65,7 +64,6 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | `herramientas/vita/` | `deploy_port.sh`, `vita_pasos.sh`, `vita_reserva.sh`, `setup_wsl_agent.sh`, `bootstrap_noninteractive.py`, `mkpak2.py`, `modmgr.h`, `make_controls_ftlvita.py` (plantilla del mapa de controles) |
 | `herramientas/flash/` | Traductor AS3 → C++17 (`as3cpp`), runtime, extractor de fuentes |
 | `herramientas/convertidor/` | Convertidor de doble clic de ejemplo (`CONVERTIR.bat`) |
-| `herramientas/psvitaalive/` | `validar_app.py` (valida la ficha de PSVitaAlive) y `ejemplo_seasaltvita.json` |
 | `herramientas/sincronizar_repo.py` | Este mismo repositorio se genera con él desde la carpeta local |
 | `recursos/fuentes/` | 15 fuentes con licencia SIL OFL 1.1 para el menú MODS, con sus licencias |
 

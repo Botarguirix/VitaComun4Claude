@@ -27,6 +27,7 @@
 - Diagnosticar antes de arreglar. Desplegar, capturar y describir.
 - Pedir permiso antes de descargar (nombre, origen, tamaño).
 - No tocar `ur0:tai/config.txt` sin permiso. Los relojes los sube el usuario, avisando de calor y desgaste.
+- **Crear siempre un `docs/ROADMAP.md`** (regla del usuario, 17-12-2026) al empezar el proyecto, enlazado desde el `README`. Debe tener fases desglosadas, el estado de cada tarea con leyenda (✅ visto en la Vita · 🟡 hecho sin verificar · ⬜ sin empezar), las decisiones pendientes y los próximos pasos. Se actualiza en cada build verificada.
 - Las herramientas de prueba **no se tiran**: acaban siendo el menú de trucos.
 - Memoria: pico < 381 MiB de RAM y < 112 MiB de VRAM, comunicado en cada build.
 
