@@ -23,6 +23,7 @@ Leyenda: ★ imprescindible en todos · ○ solo según el proyecto.
 | Java portable (Temurin 17) | Ejecutar JPEXS | ○ Flash |
 | **JPEXS Free Flash Decompiler** (`ffdec`) | Extraer y decompilar SWF/AS3 (con `-deobfuscate max`) | ○ NEO Scavenger |
 | **UndertaleModTool CLI** (UTMT 0.9.2.0) | Volcar `data.win` de GameMaker (GML, sprites, salas) | ○ GameMaker |
+| **Ghidra 12.2** (Java 21 o más) | Desensamblar y decompilar binarios nativos (exe x64 de .NET AOT/CoreRT, ELF, `.so` de Android): funciones, tipos, referencias cruzadas. Sin ventana: `support\analyzeHeadless.bat <carpeta_proyecto> <nombre> -import <binario> -postScript <script>`; proyecto de Ghidra en `work/`, nunca en el repo | ○ binarios nativos (Carrion) |
 | **ffmpeg** | Convertir audio y vídeo | ○ |
 | Visor/compresores: 7-Zip, `unzip` | Abrir VPK (son ZIP), paquetes del juego | ○ |
 
@@ -101,6 +102,7 @@ Legend: ★ essential in every project · ○ only for some projects.
 | Portable Java (Temurin 17) | Runs JPEXS | ○ Flash |
 | **JPEXS Free Flash Decompiler** (`ffdec`) | Extract and decompile SWF/AS3 (with `-deobfuscate max`) | ○ NEO Scavenger |
 | **UndertaleModTool CLI** (UTMT 0.9.2.0) | Dump GameMaker `data.win` (GML, sprites, rooms) | ○ GameMaker |
+| **Ghidra 12.2** (Java 21+) | Disassemble and decompile native binaries (.NET AOT/CoreRT x64 exe, ELF, Android `.so`): functions, types, cross-references. Headless: `support\analyzeHeadless.bat <project_dir> <name> -import <binary> -postScript <script>`; keep the Ghidra project in `work/`, never in the repo | ○ native binaries (Carrion) |
 | **ffmpeg** | Audio and video conversion | ○ |
 | 7-Zip, `unzip` | Open VPKs (they are ZIPs) and game packages | ○ |
 
