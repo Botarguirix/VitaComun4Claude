@@ -4,3 +4,5 @@ reservas_local/
 .ultimo_sync
 sync_error.log
 __pycache__/
+.ultimo_sync_commit
+*.conflicto

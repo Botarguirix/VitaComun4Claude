@@ -5,6 +5,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Si necesitas… | Lee |
 |---|---|
 | **Empezar un port: prompt de arranque, plantilla y script** | [../PROMPT_INICIO.md](../PROMPT_INICIO.md) |
+| **Cambiar VitaComun desde cualquier PC o proyecto: los cambios se SUMAN, nunca se pisan** (git pull antes, `sincronizar_repo.py` mezcla) | [../PROMPT_INICIO.md#trabajar-en-varios-pc](../PROMPT_INICIO.md#trabajar-en-varios-pc) |
 | Arrancar un proyecto nuevo: viabilidad, ruta, reglas, forma de trabajar | [01_ARRANQUE_DE_PROYECTO.md](01_ARRANQUE_DE_PROYECTO.md) |
 | Elegir qué se podrá publicar (decidirlo al empezar) | [16_CONVERTIDOR_EN_PC.md](16_CONVERTIDOR_EN_PC.md) |
 | Preparar o recuperar un PC y compilar | [02_SETUP_PC_Y_COMPILAR.md](02_SETUP_PC_Y_COMPILAR.md) |

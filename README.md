@@ -72,7 +72,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | `herramientas/salas/salas_md.py` | Crea y rellena `docs/SALAS.md` (mapa, una fila por sala) con los logs del recorrido |
 | `herramientas/nuevo_proyecto.sh`, `plantilla_proyecto/` | Crea un port nuevo con la estructura común |
 | `herramientas/recomp_x64/` | Recompilador estático x86-64 → C (PE de Windows de 64 bits) |
-| `herramientas/sincronizar_repo.py` | Este mismo repositorio se genera con él desde la carpeta local |
+| `herramientas/sincronizar_repo.py` | Sincroniza una carpeta local con este repositorio **sumando** los cambios de todos los PC (nunca borra ni pisa: baja lo nuevo de GitHub y mezcla a tres bandas). Regla en [PROMPT_INICIO.md](PROMPT_INICIO.md#trabajar-en-varios-pc) |
 | `recursos/fuentes/` | 15 fuentes con licencia SIL OFL 1.1 para el menú MODS, con sus licencias |
 
 ## Licencias / Licenses

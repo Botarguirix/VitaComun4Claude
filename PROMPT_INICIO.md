@@ -126,4 +126,19 @@ Every performance or error log line must say what is bound and what is not, in b
 
 ## Trabajar en varios PC
 
-El repo público se genera desde una carpeta local con `herramientas/sincronizar_repo.py`, y **ese script borra del clon lo que no esté en la carpeta de origen**. Antes de sincronizar desde otro PC, hacer `git pull` de este repo y copiar lo nuevo a la carpeta local; si no, lo añadido aquí desaparece en la siguiente sincronización.
+**Regla: los cambios a VitaComun se SUMAN, nunca se pisan.** Lo que añade un PC o un proyecto no puede borrar ni
+reemplazar lo que añadió otro. Cada cambio nuevo se suma a lo que ya hay en GitHub.
+
+- **Desde un clon de git** (`_VitaComun` es el propio repositorio): `git pull` antes de tocar nada; después
+  `git add`, commit y `git pull --rebase` antes del `git push`. Si hay conflicto, se juntan las dos versiones a mano
+  (nunca `--ours`/`--theirs` a ciegas, nunca `push --force`).
+- **Desde una carpeta copiada** (`D:\Proyectos\_VitaComun` + `herramientas/sincronizar_repo.py`, también con el
+  gancho `--auto`): el script **suma** desde el 18-12-2026. Base = última sincronización de ese PC
+  (`.ultimo_sync_commit`). Por archivo: cambió solo en local → se sube; cambió solo en GitHub → se baja a la carpeta
+  local; cambió en los dos → `git merge-file` a tres bandas; si choca, se deja la versión de GitHub y la mezcla en
+  `<archivo>.conflicto` para juntarla a mano; está en GitHub y no en local → se baja (no se borra nunca). Del README
+  del repo solo se añaden los documentos nuevos. Los textos se comparan con LF (la carpeta de Windows puede tener CRLF).
+- **Borrar un archivo** de VitaComun es una decisión explícita del usuario: se borra en el clon de git con un commit
+  que lo diga, nunca porque falte en una carpeta.
+- Si un PC usa todavía la versión vieja del script (antes del 18-12-2026), en su siguiente sincronización borra lo de
+  los demás: actualizar primero el script (`git pull` del repo y copiar `herramientas/sincronizar_repo.py`).
