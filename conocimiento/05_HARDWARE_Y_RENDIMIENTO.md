@@ -34,6 +34,16 @@ Especificaciones y cifras base: [../HARDWARE_VITA.md](../HARDWARE_VITA.md).
 - `-Os`: 25 % más lento que `-O3`.
 - Leer y descomprimir texturas en dos núcleos a la vez: peor (compiten por memoria).
 - `HAVE_SHADER_CACHE` de vitaGL: solo para GLSL propio.
+- **`vglInit*` tarda ~4,1 s** (VaganteVita, 333 MHz): carga el compilador `libshacccg` aunque todos los shaders de función fija
+  salgan de la caché `ux0:data/shader_cache/v31` (se comprueba listando la carpeta: si no aparecen archivos nuevos, no se compila
+  nada). Quitarlo exige una vitaGL que arranque el compilador solo al fallar la caché (`start_shader_compiler` ya existe y
+  `ffp.c` lo llama al no encontrar el shader). El primer dibujo de cualquier tipo tarda además ~1,9 s: esconderlo tras una carga
+  en otro núcleo.
+- **Medir los pools de vitaGL** con `vglMemTotal`/`vglMemFree` (`VGL_MEM_VRAM`, `RAM`, `PHYCONT`, `BUDGET`). Con
+  `vglInitExtended(0, 960, 544, 16 MiB, …)`: VRAM 96 MiB, RAM 172 MiB, PHYCONT 26 MiB.
+- **vitaGL libera la VRAM frames después de `glDeleteTextures`**: para medir, presentar unos frames vacíos (~70 ms).
+- **DXT5 al vuelo, cifras de Vagante** (2393 imágenes, 98,3 MiB en RGBA): en RGBA no caben en 96 MiB de VRAM; en DXT5 ocupan
+  37 MiB y el pixel art se ve igual, pero comprimir en la consola cuesta 40 s → comprimir una vez y guardar en caché.
 - La opción ARM del AOT de consola: funciona pero no aporta.
 
 ## Presupuesto de enemigos

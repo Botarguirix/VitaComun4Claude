@@ -60,3 +60,7 @@ Tiempos orientativos (Valdis): ~35–40 s desde lanzar hasta la intro. Cada orde
 - No regenerar ni borrar configuraciones de emparejamiento existentes.
 - Con la pantalla apagada el juego se congela (vitaGL espera a la pantalla).
 - El agente no puede suspender la consola ni pulsar el botón PS.
+
+- **Subir a una ruta existente un archivo del mismo tamaño puede dejar el contenido anterior** (VaganteVita, 17-12: un `config.ini`
+  con `dxt = 1` llegó como `dxt = 0`). Para pruebas, subir archivos con nombre nuevo (`modo-<etiqueta>.cfg`) en vez de reescribir
+  uno fijo, y comprobar lo que leyó el juego en su registro.
