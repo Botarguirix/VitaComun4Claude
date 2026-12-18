@@ -71,3 +71,7 @@ Especificaciones y cifras base: [../HARDWARE_VITA.md](../HARDWARE_VITA.md).
   principal subir a la GPU ~1 ms por frame y las imágenes grandes por franjas (`glTexSubImage2D`, 32 KiB): una de 1 MiB de
   golpe costaba 8,5 ms y alargaba el frame. Más de ~3 ms extra en el hilo principal ya da frames de 20 ms. Recorrer un índice
   de miles de nombres (~7 ms) también, mejor en el hilo de carga. Leer con `sceIoPread` (sin lseek) para compartir el archivo.
+- **DXT5 sin el compresor de vitaGL** (VaganteVita, 18-12): comprimir en un hilo de carga con un compresor propio (por bloque,
+  los dos colores más alejados: bien para pixel art) y subir con `glCompressedTexImage2D(GL_COMPRESSED_RGBA_S3TC_DXT5_EXT)`
+  en orden estándar de bloques; vitaGL lo reordena. Guardar el resultado por grupo en ux0 y leerlo de una vez: 621 imágenes
+  en 0,6 s (5 MiB) en vez de 2,5 s de PNG; VRAM a 2/5. La primera vez cuesta (3,4 s de compresión para 352 imágenes).
