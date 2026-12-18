@@ -67,3 +67,7 @@ Especificaciones y cifras base: [../HARDWARE_VITA.md](../HARDWARE_VITA.md).
 - Una textura subida **a mitad de frame** puede quedar vacía en la GPU: volver a subirla al empezar el siguiente.
 - Máximo 4096 px por lado.
 - Cierres por error de GPU vistos con el reloj subido en PSVshell (⚠️ causa sin confirmar; aparcado).
+- **Carga en segundo plano sin tirones** (VaganteVita, `ResourceManager`): leer y descodificar en otro núcleo; en el hilo
+  principal subir a la GPU ~1 ms por frame y las imágenes grandes por franjas (`glTexSubImage2D`, 32 KiB): una de 1 MiB de
+  golpe costaba 8,5 ms y alargaba el frame. Más de ~3 ms extra en el hilo principal ya da frames de 20 ms. Recorrer un índice
+  de miles de nombres (~7 ms) también, mejor en el hilo de carga. Leer con `sceIoPread` (sin lseek) para compartir el archivo.

@@ -8,8 +8,6 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 > Solo documentación y herramientas **genéricas**: ni datos, ni código decompilado, ni arte de ningún juego. Los datos de consolas y direcciones de red son locales y no se publican.
 > Documentation and **generic** tools only: no game data, decompiled code or game art. Console/network details are kept local.
 
-**Empezar un port / Start a port:** [PROMPT_INICIO.md](PROMPT_INICIO.md) (prompt de arranque / starting prompt) + `bash herramientas/nuevo_proyecto.sh <CarpetaVita> "<Juego>" <consola>` ([plantilla_proyecto/](plantilla_proyecto/LEEME.md)).
-
 **Cómo usarlo con Claude / How to use it with Claude:** *"Lee `conocimiento/00_INDICE.md` y las guías que apliquen antes de empezar."* / *"Read `conocimiento/00_INDICE.md` and the guides that apply before starting."*
 
 ## Documentos / Documents
@@ -18,7 +16,6 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 
 | Archivo | Contenido |
 |---|---|
-| [PROMPT_INICIO.md](PROMPT_INICIO.md) | Prompt de inicio de cada port y reglas comunes · Starting prompt and shared rules |
 | [HERRAMIENTAS.md](HERRAMIENTAS.md) | Todas las herramientas de todos los proyectos (ES/EN) · All tools used across projects |
 | [ENTORNO.md](ENTORNO.md) | PC + Vita: instalación y problemas conocidos |
 | [HARDWARE_VITA.md](HARDWARE_VITA.md) | Límites y mediciones reales de la consola |
@@ -55,8 +52,6 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [guias/ESTRUCTURA_REPOS.md](guias/ESTRUCTURA_REPOS.md) | Guía base para publicar un port de PS Vita |
 | [guias/INSTALAR_PC_NUEVO_VALDIS.md](guias/INSTALAR_PC_NUEVO_VALDIS.md) | Montar el entorno completo en un PC nuevo (solo con Claude instalado) |
 | [guias/LECCIONES_PORT_FLASH_NEOSCAVENGER.md](guias/LECCIONES_PORT_FLASH_NEOSCAVENGER.md) | Lecciones del port de NEO Scavenger (Flash/AS3 → C++ → PS Vita) |
-| [guias/LOGROS_LOCALES.md](guias/LOGROS_LOCALES.md) | Logros locales en los ports de PS Vita |
-| [guias/RENDIMIENTO_60FPS.md](guias/RENDIMIENTO_60FPS.md) | Rendimiento: llegar a 60 fps |
 | [guias/LIVEAREA.md](guias/LIVEAREA.md) | Icono y LiveArea de un port a PS Vita (guía base) |
 | [guias/PATRON_CONTROLES_RATON_A_VITA.md](guias/PATRON_CONTROLES_RATON_A_VITA.md) | NEO Scavenger PS Vita — Controles (táctil, panel trasero y mando) |
 | [guias/PUBLICAR_EJEMPLO_VALDIS.md](guias/PUBLICAR_EJEMPLO_VALDIS.md) | Publicar en GitHub (GitHub Desktop) y crear el Release |
@@ -69,8 +64,6 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | `herramientas/vita/` | `deploy_port.sh`, `vita_pasos.sh`, `vita_reserva.sh`, `setup_wsl_agent.sh`, `bootstrap_noninteractive.py`, `mkpak2.py`, `modmgr.h`, `make_controls_ftlvita.py` (plantilla del mapa de controles) |
 | `herramientas/flash/` | Traductor AS3 → C++17 (`as3cpp`), runtime, extractor de fuentes |
 | `herramientas/convertidor/` | Convertidor de doble clic de ejemplo (`CONVERTIR.bat`) |
-| `herramientas/nuevo_proyecto.sh`, `plantilla_proyecto/` | Crea un port nuevo con la estructura común |
-| `herramientas/recomp_x64/` | Recompilador estático x86-64 → C (PE de Windows de 64 bits) |
 | `herramientas/sincronizar_repo.py` | Este mismo repositorio se genera con él desde la carpeta local |
 | `recursos/fuentes/` | 15 fuentes con licencia SIL OFL 1.1 para el menú MODS, con sus licencias |
 

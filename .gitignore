@@ -1,6 +1,0 @@
-# Archivos de este PC (consolas, IP, reservas): nunca al repo público
-LOCAL_*.md
-reservas_local/
-.ultimo_sync
-sync_error.log
-__pycache__/

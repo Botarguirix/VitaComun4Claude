@@ -28,3 +28,8 @@ Antes de entregar un VPK, mirar dentro con `unzip -l`: solo `eboot.bin`, `sce_sy
 - Antes de cada instalación: copiar partidas y ajustes a `build/save_vita_bak_<fecha_hora>/`.
 - Respaldo jugable: carpetas ordenadas con los VPK por versión y los archivos necesarios, **sin partidas** si no se piden. Es para uso personal.
 - Lo que git no guarda y conviene respaldar aparte: arte personal, `tools/local.env`, configuración del agente.
+
+- **Live Area, comprobado en VaganteVita (18-12-2026):** `icon0` 128×128, `pic0` 960×544, `bg` 840×500 y `startup` 280×158,
+  todos PNG de 8 bits con paleta (PIL: `quantize(256)`). Tras reinstalar, la Live Area abierta sigue mostrando lo anterior:
+  cerrarla (despegar la esquina) y volver a abrirla; subir `content-rev` en `template.xml`. Con vita-agent se toca con
+  `touch swipe --from x y --to x y --duration-ms 80 --coordinate-space screenshot --width 960 --height 544`.

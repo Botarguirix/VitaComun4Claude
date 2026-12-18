@@ -4,7 +4,6 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 
 | Si necesitas… | Lee |
 |---|---|
-| **Empezar un port: prompt de arranque, plantilla y script** | [../PROMPT_INICIO.md](../PROMPT_INICIO.md) |
 | Arrancar un proyecto nuevo: viabilidad, ruta, reglas, forma de trabajar | [01_ARRANQUE_DE_PROYECTO.md](01_ARRANQUE_DE_PROYECTO.md) |
 | Elegir qué se podrá publicar (decidirlo al empezar) | [16_CONVERTIDOR_EN_PC.md](16_CONVERTIDOR_EN_PC.md) |
 | Preparar o recuperar un PC y compilar | [02_SETUP_PC_Y_COMPILAR.md](02_SETUP_PC_Y_COMPILAR.md) |
@@ -25,9 +24,6 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Motor limpio ya hecho (ftl-psp) + backend Vita, táctil, fuentes TTF, E/S del PAK, IME | [17_LECCIONES_FTLVITA.md](17_LECCIONES_FTLVITA.md) |
 | Runtime con mods, instalador de zips, publicar público vs privado (ShotgunK) | [18_LECCIONES_SHOTGUNK_1.0.md](18_LECCIONES_SHOTGUNK_1.0.md) |
 | Port con motor propio por datos (XNA/C# → C++): derechos al publicar, dos VPK, LiveArea y su caché, git y releases | [19_LECCIONES_TRANSISTORVITA.md](19_LECCIONES_TRANSISTORVITA.md) |
-| Logros locales (sin Steam ni trofeos) | [../guias/LOGROS_LOCALES.md](../guias/LOGROS_LOCALES.md) |
-| Llegar a 60 fps: guía común | [../guias/RENDIMIENTO_60FPS.md](../guias/RENDIMIENTO_60FPS.md) |
-| Traducir un `.exe` de Windows de 64 bits a C | [../herramientas/recomp_x64/LEEME.md](../herramientas/recomp_x64/LEEME.md) |
 | Táctil en juegos de mando (zonas, doble toque, MODS) | [../guias/TOUCH_MENUS_Y_COMBATE.md](../guias/TOUCH_MENUS_Y_COMBATE.md) |
 
 Documentos que ya existían: [../HARDWARE_VITA.md](../HARDWARE_VITA.md), [../ENTORNO.md](../ENTORNO.md), [../guias/LIVEAREA.md](../guias/LIVEAREA.md), [../guias/ESTRUCTURA_REPOS.md](../guias/ESTRUCTURA_REPOS.md).
@@ -37,4 +33,4 @@ Documentos que ya existían: [../HARDWARE_VITA.md](../HARDWARE_VITA.md), [../ENT
 
 Leyenda: ✅ visto en la consola · 🖥️ solo en PC · ⚠️ estimación o sin confirmar.
 
-Cómo pedirlo en una sesión nueva: *"Lee `../_VitaComun/PROMPT_INICIO.md` y `../_VitaComun/conocimiento/00_INDICE.md` y las guías que apliquen antes de empezar."* (`_VitaComun` vive junto a los proyectos, en la misma carpeta).
+Cómo pedirlo en una sesión nueva: *"Lee `D:\Proyectos\_VitaComun\conocimiento\00_INDICE.md` y las guías que apliquen antes de empezar."*
