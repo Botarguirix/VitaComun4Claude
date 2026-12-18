@@ -69,6 +69,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | `herramientas/vita/` | `deploy_port.sh`, `vita_pasos.sh`, `vita_reserva.sh`, `setup_wsl_agent.sh`, `bootstrap_noninteractive.py`, `mkpak2.py`, `modmgr.h`, `make_controls_ftlvita.py` (plantilla del mapa de controles) |
 | `herramientas/flash/` | Traductor AS3 → C++17 (`as3cpp`), runtime, extractor de fuentes |
 | `herramientas/convertidor/` | Convertidor de doble clic de ejemplo (`CONVERTIR.bat`) |
+| `herramientas/salas/salas_md.py` | Crea y rellena `docs/SALAS.md` (mapa, una fila por sala) con los logs del recorrido |
 | `herramientas/nuevo_proyecto.sh`, `plantilla_proyecto/` | Crea un port nuevo con la estructura común |
 | `herramientas/recomp_x64/` | Recompilador estático x86-64 → C (PE de Windows de 64 bits) |
 | `herramientas/sincronizar_repo.py` | Este mismo repositorio se genera con él desde la carpeta local |

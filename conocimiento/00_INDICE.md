@@ -25,7 +25,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Motor limpio ya hecho (ftl-psp) + backend Vita, táctil, fuentes TTF, E/S del PAK, IME | [17_LECCIONES_FTLVITA.md](17_LECCIONES_FTLVITA.md) |
 | Runtime con mods, instalador de zips, publicar público vs privado (ShotgunK) | [18_LECCIONES_SHOTGUNK_1.0.md](18_LECCIONES_SHOTGUNK_1.0.md) |
 | Port con motor propio por datos (XNA/C# → C++): derechos al publicar, dos VPK, LiveArea y su caché, git y releases | [19_LECCIONES_TRANSISTORVITA.md](19_LECCIONES_TRANSISTORVITA.md) |
-| **Teletransporte a cualquier sala y recorrido de todas las salas** (`warp.txt`, `tour.txt`, capturas por sala) | [../guias/TELETRANSPORTE_Y_RECORRIDO_DE_SALAS.md](../guias/TELETRANSPORTE_Y_RECORRIDO_DE_SALAS.md) |
+| **Teletransporte a cualquier sala y recorrido de todas las salas** (`warp.txt`, `tour.txt`, capturas por sala; listado `docs/SALAS.md` con `herramientas/salas/salas_md.py`) | [../guias/TELETRANSPORTE_Y_RECORRIDO_DE_SALAS.md](../guias/TELETRANSPORTE_Y_RECORRIDO_DE_SALAS.md) |
 | Logros locales (sin Steam ni trofeos) | [../guias/LOGROS_LOCALES.md](../guias/LOGROS_LOCALES.md) |
 | Llegar a 60 fps: guía común | [../guias/RENDIMIENTO_60FPS.md](../guias/RENDIMIENTO_60FPS.md) |
 | Traducir un `.exe` de Windows de 64 bits a C | [../herramientas/recomp_x64/LEEME.md](../herramientas/recomp_x64/LEEME.md) |

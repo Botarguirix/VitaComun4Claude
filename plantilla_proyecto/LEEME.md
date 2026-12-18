@@ -7,6 +7,7 @@ Esqueleto común para cada port. No se usa a mano: `herramientas/nuevo_proyecto.
 | `CLAUDE.md` | Lo primero que lee Claude: reglas, consola, dónde está todo |
 | `docs/ROADMAP.md` | Estado vivo, cifras medidas, lista ✅/🖥️/⬜ y "Qué falta" |
 | `docs/VIABILIDAD.md` | Informe antes de escribir código (motor, cifras, camino, riesgos) |
+| `docs/SALAS.md` | Una fila por sala/nivel con estado ✅/⚠️/❌/⬜, carga, fps y notas (`herramientas/salas/salas_md.py`) |
 | `docs/TESTING.md` | Herramientas de prueba y cómo se verifica |
 | `tools/local.env.example` | Copiar a `tools/local.env` (ignorado): lanzador del agente, consola, rutas |
 | `tools/va.sh` | Atajo al agente de la Vita desde Git Bash |

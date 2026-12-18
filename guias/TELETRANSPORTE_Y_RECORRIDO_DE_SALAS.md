@@ -67,6 +67,16 @@ Lecciones:
 - Sala lenta si baja de 58 fps o pierde más del 2 % de frames; etiquetar la causa (`[CPU-bound]`, `[GPU-bound]`...).
 - El jugador aparece donde estaba en la sala anterior: puede caer en pinchos o dentro de una pared. Para medir carga y
   rendimiento basta; para probar jugabilidad, usar el punto de entrada de la sala o `godmode`.
+- **Muertes y menús paran el recorrido**: el GAME OVER suele ser otro frame/sala donde el gancho no corre. El script del PC
+  debe detectar "sin sala nueva en N s" y pulsar para volver a la partida; el recorrido sigue solo (ESA: 10 muertes en 254 salas).
+- **No medir con el agente ocupado**: descargar el registro cada 3 s y hacer capturas bajó la mediana de 60 a 57,5 fps
+  (ESA ✅). Hacer dos pasadas: una **solo de medida** (mirar el registro una vez por minuto) y otra **de capturas**.
+- **Archivos de control con sufijo** (`tour_<hora>.txt`) y el runtime coge el de nombre mayor: el agente no vuelve a
+  escribir una ruta ya usada, y vaciar `tour.txt` al final dejó la siguiente pasada leyendo un archivo vacío (0 salas).
+- **Eventos de escena por sala**: muchos eventos comparan la sala actual y un contador de fase/tiempo de la sala. Al llegar
+  por teletransporte saltan solos (ESA: el diálogo final de la IA en 6-23 con contador 80) y pueden dejar la partida en un
+  estado raro (cuadro de diálogo fijo, vida a 0) para las salas siguientes. Sacar la lista de esos eventos del código
+  (buscar el patrón `sala == X && sala == Y`) y probar esas salas aparte, o reiniciar la partida antes de ellas.
 
 ## 4. Capturas por sala desde el PC (vita-agent)
 
@@ -81,6 +91,27 @@ Un mosaico de miniaturas (PIL, 320×181 por sala) permite revisar 250 salas en p
 Generarlo de los datos del juego (nombres de archivo o tabla de salas del ejecutable), nunca a mano, y guardarlo en
 `docs/SALAS.md` del proyecto con una fila por sala: estado, carga, fps, peor frame y notas. Las salas que existen en los
 datos pero que ningún código carga (restos del desarrollo) van aparte, explicando por qué no se recorren.
+
+Formato común (plantilla `plantilla_proyecto/docs/SALAS.md`, ya incluida en los proyectos nuevos):
+
+1. Cabecera: de dónde sale el listado y **cómo se carga una sala** (variable, grupo o función que dispara el cambio).
+2. Leyenda ✅ visto en la Vita (carga y 60 fps) · ⚠️ carga pero baja de 60 fps · ❌ falla · ⬜ sin probar.
+3. Mapa en cuadrícula si los nombres son `X-Y` (`#` existe, `·` vacío): se ve de un vistazo qué zona falta.
+4. Tabla `| # | Sala | Estado | Carga | fps | Peor frame | Notas |`, una fila por sala.
+5. Salas que no se recorren, y **salas especiales** (diálogos, jefes, secretos, teletransportes del juego): saltar a
+   una de estas por teletransporte dispara su escena fuera de orden.
+
+Generarla y rellenarla con `herramientas/salas/salas_md.py` (sin dependencias):
+
+```bash
+ls Data/*.arr > work/salas.txt                     # o la tabla de salas sacada del ejecutable
+python ../_VitaComun/herramientas/salas/salas_md.py crear work/salas.txt docs/SALAS.md --juego "Mi juego" --excluir 'x.*'
+python ../_VitaComun/herramientas/salas/salas_md.py rellenar docs/SALAS.md capturas/vita/recorrido_*.txt
+```
+
+`rellenar` lee las líneas `[recorrido] i/n sala NOMBRE: carga … ms, … fps, … peor … ms, … [ok]` (formato del §3);
+`[ok]` → ✅, otra etiqueta (`[CPU-bound]`…) → ⚠️ con la etiqueta en Notas, `sala NOMBRE: FALLA motivo` → ❌. Gana el
+último log y la columna Notas no se pisa. Ejemplo real: `EnviromentalStationAlphaVita/docs/SALAS.md`.
 
 ## 6. Ejemplo completo: Environmental Station Alpha (Clickteam + Chowdren, recompilado x86-64 → C) ✅ 18-12-2026
 
