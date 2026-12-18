@@ -9,6 +9,20 @@ tools/utmt_cli/UndertaleModCli.exe dump "<steam>/data.win" -o decomp -c UMT_DUMP
 ```
 Valdis: salen 6072 archivos GML en `decomp/CodeEntries/` en pocos minutos. Nombres: `gml_Object_<obj>_<Evento>_<n>`, `gml_Script_<nombre>`, `gml_RoomCC_<sala>_<id>_Create` (código por instancia colocada).
 
+## Juegos nativos (C/C++): Ghidra siempre disponible
+Regla del usuario: **siempre se pueden usar herramientas como Ghidra** sobre el ejecutable de la copia legal del usuario. Úsalas antes de inventar
+o adivinar valores. Lo que sale de ellas (pseudocódigo, ensamblador, valores) se queda en `work/` y no se sube.
+- **Ghidra en modo sin ventana** (`support/analyzeHeadless`): `-process <exe> -noanalysis -readOnly -scriptPath <tools/ghidra>
+  -postScript <Script>.java <salida> <Clase::función...>`. Un proyecto ya analizado se reutiliza en cada consulta (segundos, no minutos).
+- **Si el juego trae PDB** (Vagante), da los nombres de clases, campos, enumeraciones y funciones. El pseudocódigo de Ghidra pierde
+  desplazamientos (`this->_padding_`); el **ensamblador anotado con el PDB** los recupera. VaganteVita tiene un lector propio de PDB
+  (`tools/pdb/pdb_types.py`: estructuras, `--buscar`, `--enum`) y un anotador (`tools/pdb/anotar_asm.py`).
+- **Constantes en coma flotante**: el código las lee de direcciones (`MOVSS XMM0,[0x00b1ffdc]`): leerlas del propio `.exe`
+  (cabecera PE → sección → desplazamiento).
+- **Leer las ramas a mano**: un anotador lineal mezcla los valores de todas las ramas. Para fijar una cifra, seguir los saltos en el
+  ensamblador (ejemplo en Vagante: aceleración 0,6 en suelo, 0,2 al girar, 0,25 en el aire; rozamiento ×0,8 y ×0,9).
+- **Mensajes de registro del propio juego** (p. ej. `generateFloor SEED=`) señalan dónde está cada sistema.
+
 ## Inspeccionar sin decompilar
 Merece la pena escribir un volcador propio del formato (en Valdis, `vsdinfo game.vsd`): `objects`, `rooms`, `roominst SALA`, `roompos SALA`, `findobj A B C` (en qué salas está cada objeto y con qué sprite), `strings`, `vars`, `funcs`, `events`, `collisions`, `code NOMBRE`, `spritepages`, `sounds`, `bg N`, `roombgs SALA`.
 
