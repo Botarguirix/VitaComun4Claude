@@ -37,6 +37,7 @@ Leyenda: ✅ medido en consola (proyecto y fecha) · 📄 dato de documentación
 
 ## Lecciones (evitan horas)
 - `vita-elf-create.exe` (Windows) a veces se cae con **0xC0000374** según la disposición del binario: cambiar optimización (`-O2` en vez de `-O3`) o añadir relleno.
+  - Causa vista en VaganteVita (build 103): el segmento de código justo por debajo de 1 MiB (0xff8fc); los datos que añade la herramienta lo pasan por encima del segmento siguiente (0x81100000). Mirar con `vita-elf-create -v` el tamaño del segmento 0; arreglo: un relleno que se use de verdad (leído con `volatile`, si no el compilador lo quita) para pasar de 1 MiB.
 - Plugins del agente: hace falta `make` de MSYS2 en el PATH, el fuente de Mbed TLS 3.6.7 y `libk` (vdpm).
 - `vdpm` hay que lanzarlo dentro de MSYS2 (`C:/msys64/usr/bin/bash -lc ...`).
 - En Git Bash los ejecutables de VitaSDK pueden salir con 127 por DLL: lanzarlos desde `cmd`/PowerShell o con el PATH de MSYS2.

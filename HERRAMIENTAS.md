@@ -60,8 +60,6 @@ Leyenda: ★ imprescindible en todos · ○ solo según el proyecto.
 | `convertidor/ejemplo_momodora/` | Convertidor de doble clic (`CONVERTIR.bat`) |
 | `convertidor/cab_lzx/` | Saca archivos del CAB con LZX que llevan dentro los `.exe` de GameMaker; en PC y en la Vita (Aquatic) |
 | `recursos/fuentes/` | 15 fuentes OFL para el menú MODS |
-| `nuevo_proyecto.sh` + `plantilla_proyecto/` | Crea un port nuevo con la estructura común, `local.env`, agente en WSL y reserva de consola. Prompt de arranque: [PROMPT_INICIO.md](PROMPT_INICIO.md) |
-| `recomp_x64/` | Recompilador estático x86-64 → C para `.exe` de Windows de 64 bits (ESA): [LEEME](herramientas/recomp_x64/LEEME.md) |
 
 ### 5. Código y librerías que se reutilizan
 - **stb_truetype**, **stb_vorbis**, **stb_image** (dominio público): fuentes TTF, audio Ogg, imágenes.
@@ -77,15 +75,6 @@ Leyenda: ★ imprescindible en todos · ○ solo según el proyecto.
 | Rivals of Aether, Touhou Luna Nights | GameMaker YYC: ejecutable traducido entero + runtime nativo |
 | NEO Scavenger | Flash: JPEXS + `as3cpp` (AS3 → C++) |
 | **FTLVita** | Motor limpio de PSP (**ftl-psp**, de Monk1mmmmm): backend Vita en C++, conversor Python (`convert.py --hd`), script de enlace propio (`ld --verbose` → `vita_gap.ld`) |
-| **Environmental Station Alpha** | Chowdren (MMF2 → C++ x86-64, SDL2 + D3D9 + XAudio2): `recomp_x64/` (x86-64 → C), objdump en WSL, Ghidra opcional; capa propia de KERNEL32, D3D9 falso sobre vitaGL, XAudio2 sobre sceAudioOut |
-| **12 is Better Than 6** | GameMaker 1.4 bytecode 16: motor copiado de Sea Salt, UTMT, `vpk_personal.py`, `extract_exe_icon.py` |
-| **Sea Salt** | GameMaker 2 bytecode 17: runner propio + código nativo, UTMT, `convertir.py`, `shaders_vita.py` |
-| **Dungeon Deathball (DDVita)** | Unity (datos legibles): motor propio en C++17 que lee `*_Data/` y `UnityPlayer.dll` en la consola |
-| **ShotgunK (ShotKVita / ShotgunK2Vita)** | Runtime C + Lua/LuaJIT, CMake, Vita3K para pruebas, iteraciones versionadas (`artifacts/iterations/`) |
-| **Touhou 12.3 (Touhou123Vita)** | Recompilación estática x86 32 bits → C (`recomp/`), trabajo repartido con Codex (`AGENTS.md`) |
-| **YOMI Hustle (YOMIHVita)** | Godot: núcleo portable C++17 sin Godot (FixedMath), pruebas *golden*, Claude + Codex por ramas |
-| **Valdis Story** | GameMaker 1.x bytecode: runner propio + AOT (`vsconv`, `vsaot`) |
-| **Rivals of Aether** | GameMaker 2.2 YYC: ejecutable entero traducido x86 → C + runtime nativo; UTMT CLI en `tools/utmt_cli/` |
 
 ### 7. Publicar
 `gh release create …` (VPK sin datos ni arte del juego), README bilingüe con `docs/controls.png`, `.gitignore` para `local/`, `build/`, `*.PAK`. Ver [guias/ESTRUCTURA_REPOS.md](guias/ESTRUCTURA_REPOS.md).
@@ -150,8 +139,6 @@ Legend: ★ essential in every project · ○ only for some projects.
 | `convertidor/ejemplo_momodora/` | Double-click converter (`CONVERTIR.bat`) |
 | `convertidor/cab_lzx/` | Extracts files from the LZX CAB inside GameMaker `.exe` installers; on PC and on the Vita (Aquatic) |
 | `recursos/fuentes/` | 15 OFL fonts for the MODS menu |
-| `nuevo_proyecto.sh` + `plantilla_proyecto/` | Creates a new port with the shared layout, `local.env`, WSL agent and console reservation. Starting prompt: [PROMPT_INICIO.md](PROMPT_INICIO.md) |
-| `recomp_x64/` | Static x86-64 → C recompiler for 64-bit Windows `.exe` files (ESA): [LEEME](herramientas/recomp_x64/LEEME.md) |
 
 ### 5. Reused code and libraries
 - **stb_truetype**, **stb_vorbis**, **stb_image** (public domain): TTF fonts, Ogg audio, images.
@@ -167,15 +154,6 @@ Legend: ★ essential in every project · ○ only for some projects.
 | Rivals of Aether, Touhou Luna Nights | GameMaker YYC: whole executable translated + native runtime |
 | NEO Scavenger | Flash: JPEXS + `as3cpp` (AS3 → C++) |
 | **FTLVita** | Clean PSP engine (**ftl-psp** by Monk1mmmmm): C++ Vita backend, Python converter (`convert.py --hd`), custom link script (`ld --verbose` → `vita_gap.ld`) |
-| **Environmental Station Alpha** | Chowdren (MMF2 → x86-64 C++, SDL2 + D3D9 + XAudio2): `recomp_x64/` (x86-64 → C), objdump in WSL, optional Ghidra; own KERNEL32 layer, fake D3D9 over vitaGL, XAudio2 over sceAudioOut |
-| **12 is Better Than 6** | GameMaker 1.4 bytecode 16: engine copied from Sea Salt, UTMT |
-| **Sea Salt** | GameMaker 2 bytecode 17: own runner + native code, UTMT |
-| **Dungeon Deathball (DDVita)** | Unity (readable data): own C++17 engine reading `*_Data/` on the console |
-| **ShotgunK** | C runtime + Lua/LuaJIT, CMake, Vita3K for tests |
-| **Touhou 12.3** | Static x86 32-bit → C recompilation, shared with Codex |
-| **YOMI Hustle** | Godot: portable C++17 core without Godot (FixedMath), golden tests |
-| **Valdis Story** | GameMaker 1.x bytecode: own runner + AOT |
-| **Rivals of Aether** | GameMaker 2.2 YYC: whole executable translated x86 → C + native runtime |
 
 ### 7. Publishing
 `gh release create …` (VPK without game data or art), bilingual README with `docs/controls.png`, `.gitignore` for `local/`, `build/`, `*.PAK`. See [guias/ESTRUCTURA_REPOS.md](guias/ESTRUCTURA_REPOS.md).

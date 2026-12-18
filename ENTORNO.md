@@ -32,7 +32,7 @@ Notas: desde Git Bash, `wsl.exe` puede no devolver salida; usar PowerShell (`Sta
 ## Problemas conocidos y solución
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `vita-elf-create` 0xC0000374 | Bug según disposición del binario | `-O2` o relleno |
+| `vita-elf-create` 0xC0000374 | Segmento de código justo por debajo de 1 MiB (ver `-v`) | relleno usado (`volatile`) para pasar de 1 MiB, o `-O2` |
 | `make: no se reconoce` al compilar el agente | Falta `make` en PATH | Añadir `C:/msys64/usr/bin` |
 | `vdpm: VITASDK must be an absolute...` | Lanzado desde Git Bash | Lanzar en `C:/msys64/usr/bin/bash -lc` |
 | `wsl` responde «requiere el componente opcional» | WSL sin activar | `wsl --install --no-distribution` + reiniciar |
