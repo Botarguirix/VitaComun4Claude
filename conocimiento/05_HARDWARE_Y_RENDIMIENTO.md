@@ -34,11 +34,15 @@ Especificaciones y cifras base: [../HARDWARE_VITA.md](../HARDWARE_VITA.md).
 - `-Os`: 25 % más lento que `-O3`.
 - Leer y descomprimir texturas en dos núcleos a la vez: peor (compiten por memoria).
 - `HAVE_SHADER_CACHE` de vitaGL: solo para GLSL propio.
-- **`vglInit*` tarda ~4,1 s** (VaganteVita, 333 MHz): carga el compilador `libshacccg` aunque todos los shaders de función fija
-  salgan de la caché `ux0:data/shader_cache/v31` (se comprueba listando la carpeta: si no aparecen archivos nuevos, no se compila
-  nada). Quitarlo exige una vitaGL que arranque el compilador solo al fallar la caché (`start_shader_compiler` ya existe y
-  `ffp.c` lo llama al no encontrar el shader). El primer dibujo de cualquier tipo tarda además ~1,9 s: esconderlo tras una carga
-  en otro núcleo.
+- **`vglInit*` lento = reservar RAM, no shaders** (VaganteVita, marcas dentro de vitaGL, 333 MHz): `sceKernelAllocMemBlock`
+  cuesta **~17 ms por MiB** (pool RAM de 172 MiB 3,06 s; PHYCONT 26 MiB 0,46 s). `vglInitExtended` reserva por defecto casi
+  toda la RAM libre. Medir cuánto se usa (`vglMemFree`) y pedir solo eso con `vglInitWithCustomThreshold` (umbral de RAM =
+  libre − lo deseado; umbral de PHYCONT = todo lo libre → sin pool). VaganteVita: 4,1 s → 1,26 s. Cargar `libshacccg` costaba
+  solo ~0,4 s (se puede retrasar con un parche: arrancarlo al fallar la caché de shaders).
+- **Un hilo de carga que reserva memoria sin parar puede dejar bloqueado al principal** (VaganteVita: el primer dibujo y abrir la
+  música esperaban ~1,9 s, exactamente hasta que el hilo del núcleo 1 terminaba, aun con el principal fijo en el núcleo 0;
+  causa probable: el cerrojo de `malloc`). Hacer en el hilo principal lo que reserva memoria (calentamiento, música) **antes**
+  de lanzar la carga. Y fijar el hilo principal al núcleo 0 (`sceKernelChangeThreadCpuAffinityMask`).
 - **Medir los pools de vitaGL** con `vglMemTotal`/`vglMemFree` (`VGL_MEM_VRAM`, `RAM`, `PHYCONT`, `BUDGET`). Con
   `vglInitExtended(0, 960, 544, 16 MiB, …)`: VRAM 96 MiB, RAM 172 MiB, PHYCONT 26 MiB.
 - **vitaGL libera la VRAM frames después de `glDeleteTextures`**: para medir, presentar unos frames vacíos (~70 ms).
