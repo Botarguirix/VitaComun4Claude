@@ -1,0 +1,94 @@
+# Teletransporte y recorrido de salas (todas las salas, una por una)
+
+Herramienta de prueba común a Valdis, Momodora, Vagante y Environmental Station Alpha. Sirve para:
+- llegar a cualquier sala sin jugar (`warp.txt`);
+- **recorrer todas las salas** midiendo carga, fps, peor frame y frames perdidos, con una captura por sala (`tour.txt`);
+- encontrar salas que fallan, cargan lento o bajan de 60 fps, y tener el listado ✅/⚠️/❌ por sala en el roadmap.
+
+Leyenda: ✅ visto en la consola · 🖥️ solo en PC · ⚠️ sin confirmar.
+
+## 1. Convención (igual en todos los proyectos)
+
+Archivos de texto en la carpeta de datos o partidas del port; se leen una vez al entrar en el juego:
+
+| Archivo | Formato | Efecto |
+|---|---|---|
+| `warp.txt` | `DESTINO` (o `SALA FRAMES DESTINO` en Valdis) | Salta a la sala tras unos frames de juego |
+| `tour.txt` | `FRAMES n`, `DESDE i`, `todas` o una sala por línea | Visita cada sala, mide `n` frames y escribe una línea `[recorrido]` |
+
+Línea de registro por sala (formato común, para comparar builds y proyectos):
+
+```
+[recorrido] 12/254 sala 9-4: carga 77 ms, 60.1 fps, media 16.65 ms, peor 32.48 ms, 1 frames perdidos (>25 ms) [ok]
+```
+
+- `DESDE i` permite seguir tras un cierre: el registro dice en qué sala iba.
+- Añadir sufijos si el agente no deja recrear una ruta (`warp_0941.txt`), ver [06](../conocimiento/06_PRUEBAS_Y_VERIFICACION.md).
+- Tras el recorrido, **vaciar `tour.txt`** en la consola, o el juego vuelve a recorrer al arrancar.
+
+## 2. Cómo encontrar qué dispara el cambio de sala
+
+El objetivo es reproducir exactamente lo que hace el propio juego al cambiar de sala, no inventar un camino nuevo:
+
+1. **Buscar el nombre de los archivos o recursos de sala** (`.arr`, `.room`, `rm_`, `level_`) en el ejecutable y en los datos.
+   Si el nombre se arma en tiempo de ejecución, buscar las piezas (`"./Data\"`, `".arr"`, `"-"`): suelen ser cadenas globales
+   con un inicializador estático. La función que las concatena es **el cargador**.
+2. **Ver de dónde salen los números del nombre**: variables globales, un campo del objeto mundo, un índice de sala.
+3. **Ver qué condición protege al cargador**: un flag, un grupo de eventos, un estado "cargando".
+4. **Buscar teletransportes del propio juego** (puertas, ascensores, warps de jefe): escriben esas mismas variables y
+   activan esa misma condición. Son la receta exacta y se copian tal cual.
+5. **Ver qué pone el juego al acabar** (el flag vuelve a 0, cambia el estado): sirve para saber cuándo empezar a medir.
+6. **Enganchar una función que se ejecute en cada frame** y reciba el objeto mundo o frame (un evento cualquiera de la lista
+   de eventos, el `step` del jugador, el bucle de la sala): allí va la máquina de estados del recorrido.
+
+### Por motor
+
+| Motor | Disparador típico | Ejemplo |
+|---|---|---|
+| GameMaker (runner propio) | `room_goto(sala)`; esperar al evento Room Start; para salas de juego, pasar antes por una que cree al jugador | Valdis, Momodora ✅ |
+| C++ nativo con PDB | La función de carga de nivel, localizada por los nombres del PDB | Vagante ⚠️ (detalle en su proyecto; no revisado aquí) |
+| Clickteam Fusion convertido con Chowdren | Valores globales (doubles en `[frame+0x102d8]`) + **grupo de eventos** (un byte del frame) | ESA ✅ (abajo) |
+
+## 3. Máquina de estados (copiar)
+
+```
+ESPERA   120 frames de juego (que el jugador y la sala existan)
+SALTA    escribir destino + activar el disparador del juego; apuntar hora
+CARGA    esperar a que el juego baje el flag (o 600 frames: aviso "no termino de cargar")
+MIDE     descartar 10 frames; medir n frames: media, peor, perdidos (>25 ms); escribir [recorrido]; siguiente sala
+FIN      "[recorrido] fin"
+```
+
+Lecciones:
+- **Umbral de frame perdido: >25 ms, no >16,7 ni >17,5.** Medido desde un gancho de la lógica, el intervalo entre frames
+  oscila alrededor de 16,7 ms con vsync. Con 17,5 ms una sala perfecta a 60,1 fps marcaba 66 "frames lentos" (ESA).
+- Descartar los primeros frames tras la carga: el primer frame de la sala nueva arrastra el tiempo de carga.
+- Medir **la carga aparte** (el intervalo mayor entre el salto y el fin del flag): es la cifra que nota el jugador.
+- Sala lenta si baja de 58 fps o pierde más del 2 % de frames; etiquetar la causa (`[CPU-bound]`, `[GPU-bound]`...).
+- El jugador aparece donde estaba en la sala anterior: puede caer en pinchos o dentro de una pared. Para medir carga y
+  rendimiento basta; para probar jugabilidad, usar el punto de entrada de la sala o `godmode`.
+
+## 4. Capturas por sala desde el PC (vita-agent)
+
+Un script en el PC lee el registro cada ~3 s y, cuando aparece `[recorrido] entra ... sala X`, espera 2 s y hace
+`screen capture --output capturas/vita/salas/X.jpg`. Así queda una imagen por sala para revisar a ojo (salas negras,
+texturas que faltan, objetos fuera de sitio). Ejemplo: `EnviromentalStationAlphaVita/tools/recorrido.sh`.
+
+Un mosaico de miniaturas (PIL, 320×181 por sala) permite revisar 250 salas en pocas imágenes.
+
+## 5. Listado de salas
+
+Generarlo de los datos del juego (nombres de archivo o tabla de salas del ejecutable), nunca a mano, y guardarlo en
+`docs/SALAS.md` del proyecto con una fila por sala: estado, carga, fps, peor frame y notas. Las salas que existen en los
+datos pero que ningún código carga (restos del desarrollo) van aparte, explicando por qué no se recorren.
+
+## 6. Ejemplo completo: Environmental Station Alpha (Clickteam + Chowdren, recompilado x86-64 → C) ✅ 18-12-2026
+
+- Todo el mapa es **un solo frame** de Clickteam; cada sala es `Data/X-Y.arr` (254 salas en una cuadrícula de 32×25).
+- Cargador (rva `0x137310`): `"./Data\" + global[0] + "-" + global[1] + ".arr"`; solo corre si el byte del grupo de
+  eventos `[frame+0x105be]` está activo, y al terminar lo pone a 0 (rva `0x14c1e8`).
+- Teletransporte del propio juego (rva `0x2b3680`): `global[0]=18; global[1]=9; activar [frame+0x105be]`.
+- Ese mismo evento se llama en cada frame desde la lista de eventos con `rcx = frame`: se engancha (`hooks.tsv`) y la
+  máquina de estados vive en `runtime/trucos.c`.
+- Lo encontrado de paso: el perfilador señaló que cada cambio de sala tardaba 9–12 s por un `ReadFile` sin búfer
+  (Chowdren lee los `.arr` en trozos de pocos bytes); con búfer de 64 KB, 0,08–0,5 s.
