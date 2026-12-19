@@ -172,3 +172,15 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - **También:** mezclar a la frecuencia de los sonidos del juego (44 100 Hz) en vez de remuestrear a 48 000 con la muestra más
   cercana; dar a la salida margen para los picos de la mezcla del juego (en ESA, bloque de 1024 muestras, 23 ms).
 - Código de referencia: `EnviromentalStationAlphaVita/runtime/xaudio2.c` y `audio_out_vita.c`.
+
+## Pantalla entera de un color plano (franjas) en ciertas zonas: efecto de distorsión sin emular · ESA (Chowdren, D3D9), 18-12-2026 ✅
+- **Síntoma:** en algunas salas (agua, pantano) toda la pantalla sale de un color plano con franjas (verde oliva en ESA).
+- **Causa:** el juego dibuja la sala en un destino, la copia con `StretchRect` a una "textura de fondo" y dibuja encima un
+  rectángulo con un sombreador de píxeles que desplaza ese fondo según un mapa (`_texture` = mapa de distorsión,
+  `_background_texture` = fondo). Con `StretchRect` vacío y los sombreadores ignorados se ve el mapa.
+- **Cómo verlo:** traza de las llamadas D3D9 de un solo frame (archivo de control) y volcado del código de cada
+  `CreatePixelShader`. El bytecode de HLSL trae la tabla de constantes con nombres (`CTAB`): basta un desensamblador mínimo
+  de `ps_3_0` para traducirlo a GLSL instrucción a instrucción (ojo: `dp2add a.x, b.z, 0` = 2·a·b).
+- **Arreglo:** `StretchRect` con `glCopyTexSubImage2D` desde el FBO de origen; reconocer cada sombreador por los nombres de
+  su `CTAB` y su tamaño, y usar el programa GLSL solo para ese; los demás, camino fijo, y dejar en el registro los desconocidos.
+- Código de referencia: `EnviromentalStationAlphaVita/runtime/render_vgl.c` (`r_stretch`, `dibuja_distorsion`) y `d3d9.c` (`trazad3d`).
