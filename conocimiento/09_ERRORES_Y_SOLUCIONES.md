@@ -159,3 +159,16 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
   destino se dibuja en cada frame) -> prueba aislada en la Vita con marcas en disco antes y después de cada paso.
 - Código de referencia: `CarrionVita/vita/nativas.c` (`vfb_real`, `g_TexImage2D`, `g_TexSubImage2D`).
 
+
+## Sonido a trozos y "distorsionado" con XAudio2 emulado · ESA (Chowdren), 18-12-2026 ✅
+- **Síntoma:** el sonido se oye distorsionado y con chasquidos, sin muestras recortadas y con la mezcla muy por debajo de 1 ms.
+- **Causa:** el juego (Chowdren) mezcla todo él mismo y lo manda por **una sola voz** de XAudio2 (44 100 Hz float, buffers
+  de 1024 muestras, 2 en cola) que rellena en `OnBufferEnd`. En `IXAudio2VoiceCallback` (sin IUnknown) los huecos son:
+  **0** OnVoiceProcessingPassStart, **1** PassEnd, **2** OnStreamEnd, **3** OnBufferStart, **4** OnBufferEnd, **5** OnLoopEnd,
+  **6** OnVoiceError. El runtime llamaba al 3 (vacío en el juego): el juego solo rellenaba desde su bucle, una vez por frame,
+  y el 77 % de las muestras salía en silencio.
+- **Cómo verlo:** registrar las rva de los 7 huecos del callback al crear la voz (los vacíos apuntan todos a la misma función),
+  el tamaño de cada `SubmitSourceBuffer` y un contador de "voz en marcha con la cola vacía" por intervalo.
+- **También:** mezclar a la frecuencia de los sonidos del juego (44 100 Hz) en vez de remuestrear a 48 000 con la muestra más
+  cercana; dar a la salida margen para los picos de la mezcla del juego (en ESA, bloque de 1024 muestras, 23 ms).
+- Código de referencia: `EnviromentalStationAlphaVita/runtime/xaudio2.c` y `audio_out_vita.c`.
