@@ -77,6 +77,16 @@ Lecciones:
   por teletransporte saltan solos (ESA: el diálogo final de la IA en 6-23 con contador 80) y pueden dejar la partida en un
   estado raro (cuadro de diálogo fijo, vida a 0) para las salas siguientes. Sacar la lista de esos eventos del código
   (buscar el patrón `sala == X && sala == Y`) y probar esas salas aparte, o reiniciar la partida antes de ellas.
+- **Una rareza vista tras un teletransporte puede no ser un fallo del port**: el estado de la partida queda forzado. En ESA
+  el título del GAME OVER salía boca abajo en las muertes del recorrido, pero con una muerte normal (partida guardada, vida
+  a 0) salía derecho: el juego tiene las dos imágenes y elige por estado. Antes de arreglar nada, **reproducir el caso por
+  el camino normal** (cargar partida y morir/avanzar de verdad) y compararlo con una captura del juego real.
+- **Original contra traducido en el PC** (arnés híbrido): si una imagen, un cálculo o un sonido salen mal, volcar el mismo
+  dato ejecutando el código original de x86-64 y el traducido y comparar con `cmp`. Si son idénticos, el traductor es fiel
+  y el fallo está en los datos, en el estado de la partida o en la capa de Windows/D3D9 emulada.
+- **El modo dios y los volcados olvidados falsean las pruebas**: un `dios.txt` que se queda en la consola repone la vida en
+  todas las pruebas siguientes y una muerte nunca llega. `recorrido.sh` aparta ya los archivos de control de depuración, y
+  `deploy.sh` debe **parar con aviso** si la subida o la instalación fallan (si no, se mide la versión anterior sin saberlo).
 
 ## 4. Capturas por sala desde el PC (vita-agent)
 
