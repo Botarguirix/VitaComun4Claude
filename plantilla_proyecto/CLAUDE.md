@@ -17,6 +17,7 @@ Reglas y conocimiento comunes: `../_VitaComun/PROMPT_INICIO.md` y `../_VitaComun
 - Title ID: @@TITLEID@@. Datos en la consola: `ux0:data/@@CARPETA@@/`.
 
 ## Reglas del encargo
+- **Conversión de archivos**: la hace el VPK o la propia Vita a partir de los originales copiados tal cual (caché en la consola); ningún conversor de PC cuyo resultado vaya a la Vita o al VPK. Excepción: el código traducido (VPK personal). Ver `../_VitaComun/conocimiento/16_CONVERTIDOR_EN_PC.md`.
 - Lo más fiel posible al original; 60 fps; RAM < 381 MiB (DMR), VRAM < 112 MiB, informadas en cada build; audio < 1 ms por frame.
 - Relojes 500/222 MHz: los sube el usuario (avisar de calor y desgaste). 4 núcleos con CapUnlocker.
 - Logs de rendimiento y error con `[CPU-bound]`/`[GPU-bound]`/`[VMEM-bound]`/`[RAM-bound]`/`[bandwidth-bound]` y la causa.

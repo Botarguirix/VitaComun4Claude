@@ -1,5 +1,21 @@
 # 16 · Convertidor en PC: publicar sin repartir nada del juego
 
+> ## Regla (20-12-2026, pedida por el usuario): **la conversión de archivos la hace el VPK o la propia Vita, con los archivos originales**
+> - Todo archivo del juego que haya que convertir (texturas, sonido, mapas, fuentes, vídeo, tablas…) lo
+>   convierte **el propio VPK o la propia Vita**, al primer arranque o al cargarlo, **a partir de los archivos originales** que la
+>   persona copia **tal cual** a la consola.
+> - **Prohibido:** un conversor de PC cuyo resultado se copie a la Vita o se meta en el VPK (carpetas tipo `para_la_vita/`,
+>   `.gxt`/`.pak` generados en el PC), y repartir archivos convertidos.
+> - **Cómo cumplirla:** el runner convierte con una **caché** en `ux0:data/<juego>/cache/` (se regenera si falta o si cambia el
+>   hash del original), con progreso en pantalla; la caché es de cada persona y no se comparte.
+> - **Única excepción reconocida: el código ejecutable.** Traducir o recompilar la lógica (AOT, recompilación estática) necesita
+>   el compilador en el PC y no cabe en la Vita. Ese VPK lleva código derivado del juego: **uso personal, nunca se publica** (tabla de
+>   abajo). Aun así, el traductor lee el ejecutable original de cada persona y no se reparte nada traducido.
+> - Si un formato no se puede convertir en la Vita en un tiempo razonable, **preguntar al usuario antes de decidir** otra cosa.
+>
+> Esto **sustituye** al paso 6 de la lista de abajo ("Datos: convierte y deja todo en `work/para_la_vita/`"): ese paso pasa a ser
+> "copiar los originales tal cual". Lo demás de este documento (traducir el código en el PC, hash de la versión, clon limpio) sigue igual.
+
 Pedido del usuario (8-12-2026): que quien quiera jugar **traduzca desde sus propios archivos originales**. Vale para proyectos nuevos
 y actuales cuyo VPK lleve código o datos derivados del juego.
 
@@ -34,7 +50,7 @@ Es un ejemplo, **no una plantilla genérica**: para otro juego hay que cambiar l
 | 3. Copia del juego | La busca en Steam o la pide; comprueba SHA-256 | App ID, depot, archivos que la identifican y hash |
 | 4. Traducir | Genera la lógica; si se cortó, la repite | El comando del traductor |
 | 5. VPK | `cmake` para la Vita con avance visible | Carpeta del CMake |
-| 6. Datos | Convierte y deja todo en `work/para_la_vita/` con un `LEEME.txt` | Conversores y archivos a copiar |
+| 6. Datos | ~~Convierte y deja todo en `work/para_la_vita/`~~ **Anulado el 20-12-2026** (ver la regla de arriba): se copian los originales tal cual y convierte la Vita. Queda un `LEEME.txt` con qué copiar y adónde | Lista de archivos a copiar |
 
 ## Reglas
 - No descarga el juego ni envía nada. No instala sin preguntar.

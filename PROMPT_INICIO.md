@@ -100,6 +100,7 @@ Every performance or error log line must say what is bound and what is not, in b
 |---|---|---|
 | Idioma | Hablar en **español**, con palabras sencillas | [01](conocimiento/01_ARRANQUE_DE_PROYECTO.md) |
 | Legalidad | Solo copias legales; guardar App ID, build y SHA-256 desde el día 1. **Nada del juego** (ni datos, ni código traducido, ni arte) en git ni en un VPK público | [01](conocimiento/01_ARRANQUE_DE_PROYECTO.md), [ESTRUCTURA_REPOS](guias/ESTRUCTURA_REPOS.md) |
+| Conversión | **La conversión de archivos la hace el VPK o la propia Vita con los originales copiados tal cual** (caché en `ux0:data/<juego>/cache/`); nada de los datos convertido en el PC va a la Vita ni al VPK. Única excepción: el código traducido (VPK personal, no se publica) | [16](conocimiento/16_CONVERTIDOR_EN_PC.md) |
 | Separación | Cada proyecto toca solo su carpeta; de los demás, solo se lee. Lo común va a `_VitaComun` | — |
 | Prioridad | Estabilidad y juego 1:1 terminado antes que extras. 60 fps; 30 de dibujo solo con lógica a 60 | [01](conocimiento/01_ARRANQUE_DE_PROYECTO.md), [13](conocimiento/13_COMPARATIVA_DE_PROYECTOS.md) |
 | Verdad | Nunca "funciona" sin verlo en la Vita. Lista ✅ consola · 🖥️ solo PC · ⬜ sin probar | [06](conocimiento/06_PRUEBAS_Y_VERIFICACION.md) |
