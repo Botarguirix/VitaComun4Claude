@@ -5,9 +5,8 @@ Uso:  python herramientas/sincronizar_repo.py            (prepara y muestra los 
 
       python herramientas/sincronizar_repo.py --auto     (para el gancho de Claude Code: solo actúa si algo cambió desde la última vez, y sube)
 
-Qué hace: SUMA los cambios de este PC y los del repositorio (nunca borra ni pisa lo que subió otro PC: lo baja a
-local o lo mezcla a tres bandas), sin los archivos privados (LOCAL_*.md, reservas_local/), cambia los enlaces a
-ellos, añade al README los documentos nuevos y se detiene si encuentra
+Qué hace: copia _VitaComun a un clon local, SIN los archivos privados (LOCAL_*.md, reservas_local/),
+cambia los enlaces a ellos, regenera README.md (índice de todos los MD) y se detiene si encuentra
 direcciones IP privadas, correos o el nombre de usuario de Windows. El repositorio es público.
 Sync of the private-free copy of _VitaComun to the public GitHub repo; --push commits and pushes.
 """
@@ -16,7 +15,7 @@ import glob, os, re, shutil, subprocess, sys
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DST = os.environ.get('VC4_CLON', os.path.join(os.path.dirname(SRC), 'VitaComun4Claude'))
 REPO = 'Botarguirix/VitaComun4Claude'
-SKIP_FILES = re.compile(r'^(LOCAL_.*\.md|\.ultimo_sync|\.ultimo_sync_commit|sync_error\.log)$')
+SKIP_FILES = re.compile(r'^(LOCAL_.*\.md|\.ultimo_sync|sync_error\.log)$')
 SKIP_DIRS = {'reservas_local', '.git', '__pycache__'}
 SENSITIVE = [r'192\.168\.1\.\d+', r'PCH0\d+[A-Z0-9]+', r'@gmail', r'C:\\Users\\[A-Za-z]', r'IMEI[: ]+\d{6}']
 DESC = {
@@ -46,7 +45,7 @@ OUTRO = '''
 | `herramientas/vita/` | `deploy_port.sh`, `vita_pasos.sh`, `vita_reserva.sh`, `setup_wsl_agent.sh`, `bootstrap_noninteractive.py`, `mkpak2.py`, `modmgr.h`, `make_controls_ftlvita.py` (plantilla del mapa de controles) |
 | `herramientas/flash/` | Traductor AS3 → C++17 (`as3cpp`), runtime, extractor de fuentes |
 | `herramientas/convertidor/` | Convertidor de doble clic de ejemplo (`CONVERTIR.bat`) |
-| `herramientas/sincronizar_repo.py` | Sincroniza la carpeta local con este repositorio sumando los cambios de todos los PC (nunca borra ni pisa) |
+| `herramientas/sincronizar_repo.py` | Este mismo repositorio se genera con él desde la carpeta local |
 | `recursos/fuentes/` | 15 fuentes con licencia SIL OFL 1.1 para el menú MODS, con sus licencias |
 
 ## Licencias / Licenses
@@ -94,132 +93,47 @@ if not os.path.isdir(os.path.join(DST, '.git')):
     run('git', 'config', 'user.name', login[0], cwd=DST)
     run('git', 'config', 'user.email', f'{login[1]}+{login[0]}@users.noreply.github.com', cwd=DST)
 run('git', 'pull', '--ff-only', cwd=DST)
-# 1. sumar los cambios de los dos lados (nunca borrar ni pisar el trabajo de otro PC)
-#    base = estado del repositorio en la última sincronización de este PC (.ultimo_sync_commit); si no hay, el último
-#    commit "Sync from local". Por archivo: solo cambió local -> se sube; solo cambió el repo -> se baja a local;
-#    cambiaron los dos -> git merge-file (si choca: se deja la versión del repo y SRC/<archivo>.conflicto para revisar);
-#    está en el repo y no en local -> se baja (no se borra nunca).
-NP = '(archivo local, no publicado)'
-
-
-def publico(s):
-    s = re.sub(r'\[([^\]]*)\]\((?:\.\./)?LOCAL_(?:ESTE_PC|VITAS)\.md\)', r'\1 ' + NP, s)
-    s = re.sub(r'(?:\.\./)?LOCAL_(?:ESTE_PC|VITAS)\.md', NP, s)
-    return s.replace(NP + ' ' + NP, NP).replace('Datos propios de este PC (consolas, direcciones): ', '').replace(' — **no publicar**.', '.')
-
-
-TEXTO = ('.md', '.sh', '.py', '.h', '.c', '.txt', '.json', '.tsv', '.bat', '.example', '.gitignore', '.gitattributes')
-
-
-def lf(rel, b):
-    """el repositorio guarda los textos con LF; una carpeta de Windows puede tenerlos con CRLF: se comparan en LF"""
-    return b.replace(b'\r\n', b'\n') if b is not None and rel.endswith(TEXTO) else b
-
-
-def leer_local(rel):
-    p = os.path.join(SRC, rel)
-    if not os.path.isfile(p):
-        return None
-    b = lf(rel, open(p, 'rb').read())
-    if rel.endswith(('.md', '.sh')):
-        try:
-            b = publico(b.decode('utf-8')).encode('utf-8')
-        except UnicodeDecodeError:
-            pass
-    return b
-
-
-def leer(path):
-    return open(path, 'rb').read() if os.path.isfile(path) else None
-
-
-def escribir(path, b):
-    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
-    open(path, 'wb').write(b)
-
-
-BASEF = os.path.join(SRC, '.ultimo_sync_commit')
-base = open(BASEF).read().strip() if os.path.exists(BASEF) else ''
-if not base:
-    base = run('git', 'log', '-1', '--format=%H', '--grep=Sync from local', cwd=DST).strip()
-
-
-def en_base(rel):
-    if not base:
-        return None
-    r = subprocess.run(['git', 'show', f'{base}:{rel}'], cwd=DST, capture_output=True)
-    return r.stdout if r.returncode == 0 else None
-
-
-locales = set()
+# 1. copiar (sin lo privado) y borrar lo que ya no existe en el origen
+keep = set()
 for root, dirs, files in os.walk(SRC):
     dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
     for f in files:
-        if (SKIP_FILES.match(f) and root == SRC) or f.endswith('.conflicto'):
+        if SKIP_FILES.match(f) and root == SRC:
             continue
-        locales.add(os.path.relpath(os.path.join(root, f), SRC).replace('\\', '/'))
-remotos = set(run('git', 'ls-files', cwd=DST).split('\n')) - {''}
-informe = []
-for rel in sorted((locales | remotos) - {'README.md'}):
-    L, R, B = leer_local(rel), lf(rel, leer(os.path.join(DST, rel))), lf(rel, en_base(rel))
-    if L == R:
+        rel = os.path.relpath(os.path.join(root, f), SRC)
+        keep.add(rel)
+        os.makedirs(os.path.dirname(os.path.join(DST, rel)) or DST, exist_ok=True)
+        shutil.copyfile(os.path.join(root, f), os.path.join(DST, rel))
+keep.add('README.md')
+for root, dirs, files in os.walk(DST):
+    dirs[:] = [d for d in dirs if d != '.git']
+    for f in files:
+        rel = os.path.relpath(os.path.join(root, f), DST)
+        if rel not in keep:
+            os.remove(os.path.join(DST, rel))
+# 2. enlaces a archivos privados
+for p in glob.glob(os.path.join(DST, '**', '*.*'), recursive=True):
+    if not p.endswith(('.md', '.sh')):
         continue
-    if R is None:                                   # nuevo en local (o borrado en el repo: se vuelve a poner)
-        escribir(os.path.join(DST, rel), L)
-        informe.append(('sube' if B is None else 'repone', rel))
-    elif L is None:                                 # solo en el repo: se baja (otro PC lo añadió)
-        escribir(os.path.join(SRC, rel), R)
-        informe.append(('baja', rel))
-    elif B == R:                                    # solo cambió en local
-        escribir(os.path.join(DST, rel), L)
-        informe.append(('sube', rel))
-    elif B == L:
-        # solo cambió en el repo: se baja a local (si el local tiene enlaces LOCAL_, se deja aparte para revisar)
-        if lf(rel, leer(os.path.join(SRC, rel))) == L:
-            escribir(os.path.join(SRC, rel), R)
-            informe.append(('baja', rel))
-        else:
-            escribir(os.path.join(SRC, rel + '.conflicto'), R)
-            informe.append(('revisar (enlaces privados)', rel))
-    else:                                           # cambió en los dos: mezcla a tres bandas
-        import tempfile
-        with tempfile.TemporaryDirectory() as td:
-            pl, pb, pr = (os.path.join(td, n) for n in ('local', 'base', 'repo'))
-            escribir(pl, L); escribir(pb, B or b''); escribir(pr, R)
-            m = subprocess.run(['git', 'merge-file', '-p', '-L', 'local', '-L', 'base', '-L', 'repo', pl, pb, pr],
-                               capture_output=True)
-        if m.returncode == 0:
-            escribir(os.path.join(DST, rel), m.stdout)
-            if lf(rel, leer(os.path.join(SRC, rel))) == L:
-                escribir(os.path.join(SRC, rel), m.stdout)
-            informe.append(('mezcla', rel))
-        else:
-            escribir(os.path.join(SRC, rel + '.conflicto'), m.stdout)
-            informe.append(('CONFLICTO: se deja la del repo, ver .conflicto', rel))
-for a, r in informe:
-    print(f'  {a}: {r}')
-# 2. README: se respeta el del repositorio y solo se añaden los documentos que aún no enlaza
+    s = o = open(p, encoding='utf-8').read()
+    s = re.sub(r'\[([^\]]*)\]\((?:\.\./)?LOCAL_(?:ESTE_PC|VITAS)\.md\)', r'\1 (archivo local, no publicado)', s)
+    s = re.sub(r'(?:\.\./)?LOCAL_(?:ESTE_PC|VITAS)\.md', '(archivo local, no publicado)', s)
+    NP = '(archivo local, no publicado)'
+    s = s.replace(NP + ' ' + NP, NP).replace('Datos propios de este PC (consolas, direcciones): ', '').replace(' — **no publicar**.', '.')
+    if s != o:
+        open(p, 'w', encoding='utf-8', newline='').write(s)
+# 3. README (índice de todos los MD)
 os.chdir(DST)
-docs = [p for p in ('HERRAMIENTAS.md', 'ENTORNO.md', 'HARDWARE_VITA.md') if os.path.exists(p)]
-docs += sorted(glob.glob('conocimiento/*.md')) + sorted(glob.glob('guias/*.md'))
-if os.path.exists('README.md'):
-    rd = open('README.md', encoding='utf-8').read()
-    nuevos = [p.replace('\\', '/') for p in docs if p.replace('\\', '/') not in rd]
-    if nuevos:
-        rd = rd.rstrip('\n') + '\n\n### Nuevos / New\n\n| Archivo | Contenido |\n|---|---|\n' + ''.join(
-            f'| [{p}]({p}) | {DESC.get(p, head(p))} |\n' for p in nuevos)
-        open('README.md', 'w', encoding='utf-8', newline='\n').write(rd)
-else:
-    secs = [('Raíz / Root', docs[:3]), ('conocimiento/', sorted(glob.glob('conocimiento/*.md'))),
-            ('guias/', sorted(glob.glob('guias/*.md')))]
-    out = [INTRO]
-    for t2, fl in secs:
-        out.append(f'\n### {t2}\n\n| Archivo | Contenido |\n|---|---|\n')
-        for p in fl:
-            p = p.replace('\\', '/')
-            out.append(f'| [{p}]({p}) | {DESC.get(p, head(p))} |\n')
-    out.append(OUTRO)
-    open('README.md', 'w', encoding='utf-8', newline='\n').write(''.join(out))
+secs = [('Raíz / Root', [p for p in ('HERRAMIENTAS.md', 'ENTORNO.md', 'HARDWARE_VITA.md') if os.path.exists(p)]),
+        ('conocimiento/', sorted(glob.glob('conocimiento/*.md'))), ('guias/', sorted(glob.glob('guias/*.md')))]
+out = [INTRO]
+for t, fl in secs:
+    out.append(f'\n### {t}\n\n| Archivo | Contenido |\n|---|---|\n')
+    for p in fl:
+        p = p.replace('\\', '/')
+        out.append(f'| [{p}]({p}) | {DESC.get(p, head(p))} |\n')
+out.append(OUTRO)
+open('README.md', 'w', encoding='utf-8', newline='\n').write(''.join(out))
 # 4. comprobación de datos privados
 bad = []
 for p in glob.glob('**/*', recursive=True):
@@ -245,7 +159,6 @@ if ('--push' in sys.argv or AUTO) and st:
     run('git', 'add', '-A')
     run('git', 'commit', '-m', 'Sync from local _VitaComun', '-m', 'Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>')
     print(run('git', 'push').strip() or 'Subido.')
-open(BASEF, 'w').write(run('git', 'rev-parse', 'HEAD', cwd=DST).strip())
 if AUTO:
     open(STAMP, 'w').write(cur)
     if os.path.exists(os.path.join(SRC, 'sync_error.log')):

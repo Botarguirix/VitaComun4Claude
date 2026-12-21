@@ -75,3 +75,9 @@ Especificaciones y cifras base: [../HARDWARE_VITA.md](../HARDWARE_VITA.md).
   los dos colores más alejados: bien para pixel art) y subir con `glCompressedTexImage2D(GL_COMPRESSED_RGBA_S3TC_DXT5_EXT)`
   en orden estándar de bloques; vitaGL lo reordena. Guardar el resultado por grupo en ux0 y leerlo de una vez: 621 imágenes
   en 0,6 s (5 MiB) en vez de 2,5 s de PNG; VRAM a 2/5. La primera vez cuesta (3,4 s de compresión para 352 imágenes).
+- **El recorte (`glScissor`) de vitaGL no es gratis** (Rivals, 21-12, medido en una PCH-1101 a 222 MHz de GPU): cada `glScissor`,
+  `glEnable(GL_SCISSOR_TEST)` o `glDisable(GL_SCISSOR_TEST)`, aunque no cambie nada, vuelve a pintar una máscara de pantalla
+  completa en el siguiente dibujo: ~60 µs de GPU por dibujo. Guardar el último recorte y llamar solo si cambia (y tratar el
+  que abarca toda la superficie como «sin recorte»): de 17,1 a 9,5 ms de GPU por imagen en un menú con muchos recortes.
+- **Cada superficie de 960x540 cuesta ~1,35 ms de GPU solo por abrirla y cerrarla** (Rivals, 21-12): no pintar en las que se
+  borran antes de usarse y no copiar superficies enteras que nadie lee después ahorró 3 ms por imagen.
