@@ -34,6 +34,20 @@ Guía común para todos los ports (Dungeon Deathball Vita, Valdis Story PSVITA y
 - En la reescritura, la simulación informa a una interfaz `MetaSink`, y `Meta` (`port/src/app/meta.cpp`) guarda logros, estadísticas y progreso.
 - La simulación solo informa cuando `Game::meta` apunta a algo, que es la stage en juego. Las repeticiones y las pruebas no lo tocan, así que el resultado y el RNG no cambian.
 
+### Chowdren / Clickteam con recompilación estática (Environmental Station Alpha) ✅ 21-12-2026
+
+- El juego carga `steam_api64.dll` con `SDL_LoadObject` / `SDL_LoadFunction` y habla con `ISteamUserStats`, `ISteamApps` e
+  `ISteamFriends`. El port devuelve un "Steam local" (`runtime/steam_local.c`): `SetAchievement` guarda en
+  `ux0:data/esa/save/logros.txt`; lo demás, "sin datos".
+- **Menú del port con SELECT** (el juego no usa SELECT; START sigue siendo su pausa): "Logros: N de M" → lista. Mientras está
+  abierto, **el juego se congela**: en el `Present` se copia la imagen (`glCopyTexSubImage2D`) y un bucle propio dibuja esa imagen
+  + el menú hasta cerrarlo; al salir se espera a soltar los botones para que el juego no reciba la Cruz o el Círculo.
+- Fuente de la capa: **Pixelify Sans** (OFL, de `recursos/fuentes`), en un atlas Latin-1 con ¡ ¿ ñ y tildes.
+- Trampas vistas: los rectángulos de la capa tomaban el texel (0,0) del atlas de la fuente, que es transparente (cajas y paneles
+  invisibles): reservar un texel opaco y no dibujar los espacios. El agente de la Vita **no envía L ni R** al juego: un acorde con
+  L/R no se puede probar desde el PC (por eso, mejor SELECT). Archivo de prueba `logrotest_<sufijo>.txt` (el agente no reescribe rutas usadas).
+- Código: `EnviromentalStationAlphaVita/runtime/overlay.c`, `steam_local.c`, `tools/make_font_overlay.py`.
+
 ---
 
 ## 3. Lista de logros: ids, nombres y descripciones
@@ -105,3 +119,4 @@ Guía común para todos los ports (Dungeon Deathball Vita, Valdis Story PSVITA y
 
 - Valdis Story PSVITA: `runner/src/logros.cpp` (todo el sistema), `runner/src/debugtour.cpp` (menú MODS y lista), `docs/ROADMAP.md` punto 9.10.
 - Dungeon Deathball Vita: `port/src/app/meta.cpp`, `port/src/app/screens_meta.cpp`, `port/src/sim/meta.*`, `tools/export_achievements.py`, README sección "Logros y estadísticas".
+- Environmental Station Alpha Vita: `runtime/steam_local.c` (Steam local), `runtime/overlay.c` (aviso, menú del port con SELECT y lista, juego congelado).
