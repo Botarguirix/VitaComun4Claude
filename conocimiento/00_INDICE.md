@@ -14,6 +14,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | **Conectarte a la Vita con vita-agent y trabajar rápido** | [07_VITA_AGENT_RAPIDO.md](07_VITA_AGENT_RAPIDO.md) |
 | Empaquetar, publicar, respaldar | [08_EXPORTAR_Y_PUBLICAR.md](08_EXPORTAR_Y_PUBLICAR.md) |
 | Resolver un error ya visto | [09_ERRORES_Y_SOLUCIONES.md](09_ERRORES_Y_SOLUCIONES.md) |
+| **Turnos rotativos de Vitas entre ports: pedir, reservar, soltar y avisar** | [../guias/TURNOS_DE_VITAS.md](../guias/TURNOS_DE_VITAS.md) |
 | Añadir mejoras: trucos, mods, idioma, modos de juego nuevos | [10_MEJORAS_Y_MODOS.md](10_MEJORAS_Y_MODOS.md) |
 | Historia y cronología de Valdis | [11_HISTORIA_VALDIS.md](11_HISTORIA_VALDIS.md) |
 | Juegos YYC, atajos nativos, recortes de efectos (Momodora) | [12_LECCIONES_MOMODORA.md](12_LECCIONES_MOMODORA.md) |
