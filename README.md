@@ -44,6 +44,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [conocimiento/17_LECCIONES_FTLVITA.md](conocimiento/17_LECCIONES_FTLVITA.md) | 17 · Lecciones de FTLVita (FTL: Faster Than Light en Vita, ruta C++ limpia) |
 | [conocimiento/18_LECCIONES_SHOTGUNK_1.0.md](conocimiento/18_LECCIONES_SHOTGUNK_1.0.md) | 18 · Lecciones de ShotgunK Vita 1.0 (runtime C + Lua/LuaJIT, juego con mods) |
 | [conocimiento/19_LECCIONES_TRANSISTORVITA.md](conocimiento/19_LECCIONES_TRANSISTORVITA.md) | Lecciones de TransistorVita (Transistor, XNA/C# → C++ con vitaGL y Lua 5.1) |
+| [conocimiento/20_REGLAS_BASICAS.md](conocimiento/20_REGLAS_BASICAS.md) | 20 · Reglas básicas de todos los ports |
 
 ### guias/
 
@@ -54,6 +55,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [guias/LECCIONES_PORT_FLASH_NEOSCAVENGER.md](guias/LECCIONES_PORT_FLASH_NEOSCAVENGER.md) | Lecciones del port de NEO Scavenger (Flash/AS3 → C++ → PS Vita) |
 | [guias/LIVEAREA.md](guias/LIVEAREA.md) | Icono y LiveArea de un port a PS Vita (guía base) |
 | [guias/PATRON_CONTROLES_RATON_A_VITA.md](guias/PATRON_CONTROLES_RATON_A_VITA.md) | NEO Scavenger PS Vita — Controles (táctil, panel trasero y mando) |
+| [guias/PROMPT_PROYECTO_NUEVO.md](guias/PROMPT_PROYECTO_NUEVO.md) | Prompt para empezar un port nuevo |
 | [guias/PUBLICAR_EJEMPLO_VALDIS.md](guias/PUBLICAR_EJEMPLO_VALDIS.md) | Publicar en GitHub (GitHub Desktop) y crear el Release |
 | [guias/TOUCH_MENUS_Y_COMBATE.md](guias/TOUCH_MENUS_Y_COMBATE.md) | Táctil frontal en un port de juego de mandos (patrón de FTLVita) |
 | [guias/TURNOS_DE_VITAS.md](guias/TURNOS_DE_VITAS.md) | Turnos rotativos de Vitas entre ports |
