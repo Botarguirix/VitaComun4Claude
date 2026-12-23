@@ -5,7 +5,7 @@
 #   vita_reserva.sh soltar <numero> "<proyecto>"
 # No conecta con la consola ni la identifica: antes de usarla, "system snapshot" (ver (archivo local, no publicado)).
 D="$(cd "$(dirname "$0")/../.." && pwd)/reservas_local"
-CONSOLAS="42 48 57 61 62 63 79 85"
+CONSOLAS="42 48 57 61 62 63 73 79 85"
 mkdir -p "$D"
 valida() { case " $CONSOLAS " in *" $1 "*) ;; *) echo "consola desconocida: $1 (hay: $CONSOLAS)"; exit 2;; esac; }
 case "$1" in
