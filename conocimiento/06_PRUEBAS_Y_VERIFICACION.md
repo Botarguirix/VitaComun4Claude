@@ -52,3 +52,16 @@ Un VPK con código traducido puede **interpretarlo todo sin avisar en pantalla**
 - Tras cada prueba, buscar en el registro la línea que confirma el código nativo (en Valdis: `[aot] codigo nativo activo: 6072 de 6072 scripts`). Sin esa línea, no decir que se probó el AOT ni medir rendimiento.
 - No suponer que los datos de una consola son los de tu copia: comparar la huella SHA-256 (el tamaño igual no basta).
 - Al diseñar un runner o convertidor: dejar siempre en el registro si el código nativo se usa o no, y exigir la huella exacta de los datos al convertir.
+
+## Vita3K: un estado por proyecto (FTLVita, 22-12-2026) ✅
+
+**Regla del usuario: siempre separar los estados de Vita3K.** Cada proyecto lleva su propia carpeta con `emu` (el ejecutable y sus DLL), `fs` (el `pref-path`) y `config.yml`. No se reutiliza ni se modifica la copia de otro proyecto; de ella solo se copia lo imprescindible (p. ej. `libshacccg.suprx` a `fs/ur0/data/`).
+
+- Crear: copiar `emu`, poner en `config.yml` un `pref-path:` propio (`...\build\vita3k\fs\`), y dejar los datos del juego en `fs/ux0/data/<carpeta>/`.
+- Lanzar con `--frontend sdl` (ventana simple; con el Qt por defecto la ventana puede quedar a 0×0 sin verse). Instalar el VPK pasándolo como argumento; luego `-r <TITLEID>`.
+- El firmware se instala desde `PSVUPDAT.PUP` (el emulador lo toma de Descargas); tarda minutos.
+- Detener solo los PID que se lanzaron. Si hay otro Vita3K abierto (otro proyecto), no tocarlo.
+- Las herramientas de control de pantalla asocian «Vita3K.exe» a la primera copia que encuentran (la de otro proyecto): no sirven para ver tu ventana; que el usuario la mire.
+- Truco de diagnóstico: Vita3K registra cada `sceIoOpen`; un build con una marca (archivo vacío por línea de registro) permite seguir el avance del juego en su registro.
+- Visto en FTLVita: con vitaGL el juego se queda parado en la primera orden gráfica (`glClear`) en Vita3K, con la CPU a cero; en la consola real va a 60 fps. Un emulador que no arranca no prueba nada: la verificación final es la consola.
+- **Solución al bloqueo (FTLVita):** con Vita3K continuous 4713 y `backend-renderer: OpenGL` el juego arranca, se ve el menú y corre; la 4190 se colgaba en `glClear`.

@@ -11,6 +11,8 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Diseñar el runner o el traductor a código nativo (AOT) | [04_RUNNER_Y_AOT.md](04_RUNNER_Y_AOT.md) |
 | Usar bien el hardware y optimizar | [05_HARDWARE_Y_RENDIMIENTO.md](05_HARDWARE_Y_RENDIMIENTO.md) |
 | Probar en PC y demostrar que nada se rompió | [06_PRUEBAS_Y_VERIFICACION.md](06_PRUEBAS_Y_VERIFICACION.md) |
+| Probar con Vita3K (un estado por proyecto) | [06_PRUEBAS_Y_VERIFICACION.md](06_PRUEBAS_Y_VERIFICACION.md) |
+| **Instalar y usar vita-agent** (manejar la Vita desde el PC) | [../guias/VITA_AGENT.md](../guias/VITA_AGENT.md) |
 | **Conectarte a la Vita con vita-agent y trabajar rápido** | [07_VITA_AGENT_RAPIDO.md](07_VITA_AGENT_RAPIDO.md) |
 | Empaquetar, publicar, respaldar | [08_EXPORTAR_Y_PUBLICAR.md](08_EXPORTAR_Y_PUBLICAR.md) |
 | Resolver un error ya visto | [09_ERRORES_Y_SOLUCIONES.md](09_ERRORES_Y_SOLUCIONES.md) |

@@ -1,5 +1,7 @@
 # 07 · vita-agent: conectar y trabajar rápido
 
+> **¿Sin instalar o con dudas de cómo usarlo?** Guía completa paso a paso: [../guias/VITA_AGENT.md](../guias/VITA_AGENT.md).
+
 Cliente: vita-agent-use (commit `ae140b9`) en **WSL/Ubuntu** (usa `fcntl`: no va en Windows nativo). Plugins en la consola: `vita_agent_kernel.skprx`, `vita_agent_loader.suprx`, `vita_agent_shell.suprx` (ver [../ENTORNO.md](../ENTORNO.md)). Consolas y direcciones de este PC: (archivo local, no publicado).
 
 ## Antes de nada: ¿ya está montado?

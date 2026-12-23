@@ -56,6 +56,8 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [guias/PATRON_CONTROLES_RATON_A_VITA.md](guias/PATRON_CONTROLES_RATON_A_VITA.md) | NEO Scavenger PS Vita — Controles (táctil, panel trasero y mando) |
 | [guias/PUBLICAR_EJEMPLO_VALDIS.md](guias/PUBLICAR_EJEMPLO_VALDIS.md) | Publicar en GitHub (GitHub Desktop) y crear el Release |
 | [guias/TOUCH_MENUS_Y_COMBATE.md](guias/TOUCH_MENUS_Y_COMBATE.md) | Táctil frontal en un port de juego de mandos (patrón de FTLVita) |
+| [guias/TURNOS_DE_VITAS.md](guias/TURNOS_DE_VITAS.md) | Turnos rotativos de Vitas entre ports |
+| [guias/VITA_AGENT.md](guias/VITA_AGENT.md) | vita-agent: instalación y uso (controlar la Vita desde el PC) |
 
 ### herramientas/ y recursos/
 
