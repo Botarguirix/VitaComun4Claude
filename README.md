@@ -45,6 +45,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [conocimiento/18_LECCIONES_SHOTGUNK_1.0.md](conocimiento/18_LECCIONES_SHOTGUNK_1.0.md) | 18 · Lecciones de ShotgunK Vita 1.0 (runtime C + Lua/LuaJIT, juego con mods) |
 | [conocimiento/19_LECCIONES_TRANSISTORVITA.md](conocimiento/19_LECCIONES_TRANSISTORVITA.md) | Lecciones de TransistorVita (Transistor, XNA/C# → C++ con vitaGL y Lua 5.1) |
 | [conocimiento/20_REGLAS_BASICAS.md](conocimiento/20_REGLAS_BASICAS.md) | 20 · Reglas básicas de todos los ports |
+| [conocimiento/21_LECCIONES_STAROFPROVIDENCE.md](conocimiento/21_LECCIONES_STAROFPROVIDENCE.md) | 21 · Lecciones de Star of Providence (GameMaker, runner propio) |
 
 ### guias/
 
