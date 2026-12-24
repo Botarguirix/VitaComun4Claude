@@ -213,6 +213,8 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - Al copiar un motor de otro juego, buscar lo que escribe en variables globales por número de casilla: aquí los mandos de Momodora
   pisaban variables de Fighties y el juego no respondía a los botones.
 - Vita3K: `glReadPixels` da negro con `disable-surface-sync: true`; con `false`, las fotos salen bien.
+- Vita3K: parones de 0,2–2 s la primera vez que se entra en cada pantalla, hasta en funciones triviales: parece el emulador traduciendo el
+  código ARM. Para distinguirlo de un parón propio, repetir la acción en la misma partida: lo que quede la segunda vez es del juego.
 
 ## quickjs-ng con accesos recordados (inline caches) propios: tres fallos que no se ven — CrossCodeVita, 24-12-2026 (medido en PC; en consola sin medir)
 - Si se añade un bit propio a `JSObject`, hay que ponerlo a 0 en `JS_NewObjectFromShape`: la memoria reutilizada trae el del objeto anterior.
