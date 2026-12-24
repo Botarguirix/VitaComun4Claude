@@ -213,3 +213,12 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - Al copiar un motor de otro juego, buscar lo que escribe en variables globales por número de casilla: aquí los mandos de Momodora
   pisaban variables de Fighties y el juego no respondía a los botones.
 - Vita3K: `glReadPixels` da negro con `disable-surface-sync: true`; con `false`, las fotos salen bien.
+
+## quickjs-ng con accesos recordados (inline caches) propios: tres fallos que no se ven — CrossCodeVita, 24-12-2026 (medido en PC; en consola sin medir)
+- Si se añade un bit propio a `JSObject`, hay que ponerlo a 0 en `JS_NewObjectFromShape`: la memoria reutilizada trae el del objeto anterior.
+  Aquí invalidaba todos los accesos ~130 veces por imagen; el juego iba bien, solo más lento.
+- Los objetos con forma no compartida (`is_hashed == 0`: `Math`, espacios de nombres grandes) no se pueden recordar por forma. Arreglo:
+  recordar la posición y comprobar que en ella sigue el mismo nombre.
+- Al pasar una función a nativo, usar los **mismos** objetos de usar y tirar del juego: uno guardaba un dato de un choque para el siguiente.
+  La diferencia salió a los 1100 fotogramas de una pelea; con pruebas cortas no se veía.
+- El comando de prueba que pide `Math.random()` cambia la partida: para comparar dos versiones, el guion tiene que ser idéntico.
