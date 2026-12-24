@@ -202,3 +202,14 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 
 ## Vita3K: un archivo abierto con `freopen`/`printf` queda vacío si se cierra el emulador — AlinaoftheArenaVita, 24-12-2026 (visto en Vita3K)
 - Arreglo: por cada línea, `sceIoOpen` con `SCE_O_APPEND`, escribir y cerrar.
+
+## GameMaker 1.4.1657 (YYC, Mac i386) por la ruta mixta: diferencias con versiones posteriores — FightiesVita, 24-12-2026 (visto en PC y Vita3K)
+- La lógica lee las variables directamente en `[instancia+0] + 16 × casilla`: con 2215 variables son 35 KB por objeto. Arreglo: esa tabla es
+  una dirección virtual (bit alto) y cada objeto guarda solo las casillas que usa. De ~110 MB a 1,2 MB con 3700 objetos.
+- Los textos son `char*` sin contador (copiar = duplicar) y `YYGML_CallLegacyFunction` **libera el resultado anterior** al empezar: si no se
+  hace, la memoria sube en cada fotograma.
+- Al enlazar faltaban 54 funciones y ninguna herramienta avisó: comparar siempre las declaradas con las traducidas.
+- El código x86 (`__text`) no se lee nunca: su hueco sirve de montón y pila. Memoria del invitado: 20 MiB en vez de 34.
+- Al copiar un motor de otro juego, buscar lo que escribe en variables globales por número de casilla: aquí los mandos de Momodora
+  pisaban variables de Fighties y el juego no respondía a los botones.
+- Vita3K: `glReadPixels` da negro con `disable-surface-sync: true`; con `false`, las fotos salen bien.
