@@ -185,3 +185,9 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - `a[5] = x` con `a` más corta la convierte en tabla de propiedades. Si un reemplazo en C solo mira `fast_array`, la da por vacía
   sin avisar (aquí se perdían empujones entre enemigos).
 - Arreglo: si no es rápida, leer con `JS_GetPropertyUint32`. Las fotos salían iguales: lo cazó comparar posiciones con el juego original.
+
+## Agente de la Vita: `fs upload` no sobrescribe un archivo que ya existe — CrossCodeVita, 24-12-2026 (visto en la 76)
+- Síntoma: «Upload refused (stale, code -5)», también al repetir la orden. La consola conserva el archivo anterior: si el lanzador no lo comprueba,
+  se repite la prueba vieja y parece que el cambio no hace nada.
+- Arreglo: `fs trash --yes <ruta>` y después subir. Bajar el archivo y compararlo antes de abrir el programa.
+- No tocar el archivo de origen mientras se sube (ni crearle un enlace duro): al final puede salir «Upload source changed; commit was withheld» (causa probable, sin confirmar). Repetir la orden lo cerró.
