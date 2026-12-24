@@ -159,3 +159,14 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
   destino se dibuja en cada frame) -> prueba aislada en la Vita con marcas en disco antes y después de cada paso.
 - Código de referencia: `CarrionVita/vita/nativas.c` (`vfb_real`, `g_TexImage2D`, `g_TexSubImage2D`).
 
+
+## Hilos en C++: `std::mutex` que no bloquea y `fopen` desde varios hilos — CrossCodeVita, 24-12-2026 (visto en Vita3K; en consola sin comprobar)
+- Síntoma: cierres al azar, unas veces al cargar y otras en pleno combate, siempre con lecturas en direcciones casi nulas (0x4, 0xc, 0x2e).
+- **`std::mutex` no bloqueaba nada.** Al enlazar, `__gthread_active_p()` quedó en 0 (símbolo débil sin resolver) y `lock()` se salta
+  la llamada. Cómo verlo: `arm-vita-eabi-objdump -d` de una función que use el cerrojo: antes de `pthread_mutex_lock` hay
+  `movw r7,#0 / movt r7,#0 / cbz r7`. Arreglo: `pthread_mutex_t` y `pthread_mutex_lock` directos (que el salto desaparezca del código).
+- `std::condition_variable::wait_for` también se cerraba: sustituido por una espera corta (`usleep(5000)`) en el hilo de carga.
+- `fopen`/`fseek` desde varios hilos a la vez: cierre en `_lseek_r` (el descriptor llega nulo). Con `sceIoOpen`/`sceIoLseek`/`sceIoRead`
+  no ha vuelto a pasar. Causa exacta dentro de newlib sin confirmar.
+- Vita3K sale en negro en las capturas de ventana: antes de tocar el juego, probar una ventana OpenGL propia en el PC. Si tampoco sale,
+  es el PC (aquí `nvidia-smi --query-gpu=display_active` decía `Disabled`). Sirven las fotos que saca el propio juego con `glReadPixels`.
