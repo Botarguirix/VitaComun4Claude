@@ -173,3 +173,10 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
   no ha vuelto a pasar. Causa exacta dentro de newlib sin confirmar.
 - Vita3K sale en negro en las capturas de ventana: antes de tocar el juego, probar una ventana OpenGL propia en el PC. Si tampoco sale,
   es el PC (aquí `nvidia-smi --query-gpu=display_active` decía `Disabled`). Sirven las fotos que saca el propio juego con `glReadPixels`.
+
+## quickjs-ng 0.18.0: `splice` deja las listas lentas para siempre — CrossCodeVita, 24-12-2026 (medido en PC; en consola sin medir)
+- `Array.prototype.splice` borra el final con *delete*, y eso convierte la lista rápida (`fast_array`) en una tabla de propiedades.
+  No vuelve a ser rápida. Un juego que quita objetos de sus listas con `splice` acaba con casi todas sus listas lentas.
+- Cómo verlo: un aviso en `convert_fast_array_to_array` que diga qué función la llama.
+- Arreglo: en `js_array_slice`, si es `splice` y la lista es rápida, mover los valores en memoria y ajustar la cuenta, sin *delete*.
+- Comprobar siempre que el estado del juego (posiciones, vidas, azar) sigue idéntico con y sin el arreglo.
