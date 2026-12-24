@@ -180,3 +180,8 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - Cómo verlo: un aviso en `convert_fast_array_to_array` que diga qué función la llama.
 - Arreglo: en `js_array_slice`, si es `splice` y la lista es rápida, mover los valores en memoria y ajustar la cuenta, sin *delete*.
 - Comprobar siempre que el estado del juego (posiciones, vidas, azar) sigue idéntico con y sin el arreglo.
+
+## quickjs-ng: una lista con huecos deja de ser rápida y el código nativo la ve vacía — CrossCodeVita, 24-12-2026 (visto en PC)
+- `a[5] = x` con `a` más corta la convierte en tabla de propiedades. Si un reemplazo en C solo mira `fast_array`, la da por vacía
+  sin avisar (aquí se perdían empujones entre enemigos).
+- Arreglo: si no es rápida, leer con `JS_GetPropertyUint32`. Las fotos salían iguales: lo cazó comparar posiciones con el juego original.
