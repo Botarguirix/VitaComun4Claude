@@ -20,6 +20,8 @@ Licencia: las 15 declaran **SIL OFL 1.1** en sus metadatos (8-12-2026). Se puede
 - Las `.ttf` propias no se guardan en caché de atlas: la carpeta puede cambiar.
 - La altura se ajusta por el alto de mayúsculas y el ancho de la «n», para que las letras anchas no se salgan.
 - N depende de los archivos presentes: añadir o quitar fuentes cambia qué letra es cada número.
+- ⚠️ Las copias de `recursos/fuentes/` llevan **espacios** en el nombre y `vita-pack-vpk` se cae con ellos: en el proyecto usar `_` (`Jersey_15.ttf`) y enseñarlos como espacios.
+- En un runner: conservar avances y medidas de la fuente original y cambiar solo el dibujo de cada letra; así no se mueve ningún texto ni cambia la lógica. Liberar los atlas de las fuentes no elegidas ([22](22_LECCIONES_DEADESTATE.md)).
 
 ## Comprobar
 - Ver cada letra en los menús, con acentos, ñ, ¿ y ¡ (no todas traen todos los signos).

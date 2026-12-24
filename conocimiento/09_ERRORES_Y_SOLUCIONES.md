@@ -9,6 +9,7 @@ Buscar aquí el síntoma antes de investigar.
 | Ejecutable de PC sale sin imprimir (rc 127) | Faltan DLL | PATH con `msys64/ucrt64/bin` |
 | Segfault del traductor AOT sin mensaje | No existía la carpeta de salida | `mkdir -p` antes; el programa debe crearla |
 | Registro de compilación sin `EXIT` ni error | Proceso cortado (reinicio, suspensión) | PC despierto; relanzar |
+| `vita-pack-vpk` se cae (0xC0000005) al empaquetar fuentes | Nombres de archivo con espacios | Copiarlos con `_` ([14](14_FUENTES_EN_MODS.md)) |
 | Pruebas que "no cambian" tras editar | La compilación falló y se usó el binario viejo | Comprobar el código de salida |
 | `missing terminating " character` tras parchear | `sed`/heredoc convirtió `\n` dentro de una cadena C | Editar con la herramienta de edición o un script Python |
 | Recompila todo el AOT | Se tocó una cabecera incluida por el código generado | `extern` en un `.cpp` |
@@ -23,6 +24,8 @@ Buscar aquí el síntoma antes de investigar.
 | Subida "completa" pero el archivo no aparece | Ruta reutilizada | Nombre único y `fs move` |
 | Partidas desaparecidas | `fs trash` diferido | `fs move` a `pruebas/` |
 | Log congelado | Se descargó con el juego abierto | Cerrar y mover el log |
+| Subidas con `client_error` / `TLSV1_ALERT_UNKNOWN_CA` | La sesión del agente se descolgó | `session connect` con el mismo lanzador (no vuelve a emparejar) ([22](22_LECCIONES_DEADESTATE.md)) |
+| El juego se juega solo al abrirlo el usuario | Quedó `guion.txt` de una prueba automática | Apartarlo (y las opciones guardadas) al terminar cada tanda ([22](22_LECCIONES_DEADESTATE.md)) |
 | `0x8010113D` al instalar | PNG de LiveArea incorrectas | 8 bits, modo P, paleta de 768 |
 
 ## En el juego

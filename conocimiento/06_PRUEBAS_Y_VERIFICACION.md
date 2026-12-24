@@ -65,3 +65,7 @@ Un VPK con código traducido puede **interpretarlo todo sin avisar en pantalla**
 - Truco de diagnóstico: Vita3K registra cada `sceIoOpen`; un build con una marca (archivo vacío por línea de registro) permite seguir el avance del juego en su registro.
 - Visto en FTLVita: con vitaGL el juego se queda parado en la primera orden gráfica (`glClear`) en Vita3K, con la CPU a cero; en la consola real va a 60 fps. Un emulador que no arranca no prueba nada: la verificación final es la consola.
 - **Solución al bloqueo (FTLVita):** con Vita3K continuous 4713 y `backend-renderer: OpenGL` el juego arranca, se ve el menú y corre; la 4190 se colgaba en `glClear`.
+
+## Recortes que borran objetos y congelamientos (Dead Estate, 24-12-2026)
+- Si un recorte elimina instancias, repetir la huella **sin ese objeto** en las dos versiones: si coinciden, solo quita decoración. 🖥️
+- Congelamiento que no se reproduce: hilo vigilante que a los 4 s sin avanzar anota fase, pila de scripts y estado de los hilos. ⚠️ (instalado; no ha vuelto a ocurrir).

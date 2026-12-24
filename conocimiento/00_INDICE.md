@@ -30,6 +30,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Runtime con mods, instalador de zips, publicar público vs privado (ShotgunK) | [18_LECCIONES_SHOTGUNK_1.0.md](18_LECCIONES_SHOTGUNK_1.0.md) |
 | Port con motor propio por datos (XNA/C# → C++): derechos al publicar, dos VPK, LiveArea y su caché, git y releases | [19_LECCIONES_TRANSISTORVITA.md](19_LECCIONES_TRANSISTORVITA.md) |
 | Star of Providence: AOT que no ayuda, opciones dentro del menú del juego, modo vertical | [21_LECCIONES_STAROFPROVIDENCE.md](21_LECCIONES_STAROFPROVIDENCE.md) |
+| Dead Estate: fuentes en MODS sin mover textos, interruptores visuales, huellas al borrar objetos, `session connect` ante UNKNOWN_CA | [22_LECCIONES_DEADESTATE.md](22_LECCIONES_DEADESTATE.md) |
 | Táctil en juegos de mando (zonas, doble toque, MODS) | [../guias/TOUCH_MENUS_Y_COMBATE.md](../guias/TOUCH_MENUS_Y_COMBATE.md) |
 
 Documentos que ya existían: [../HARDWARE_VITA.md](../HARDWARE_VITA.md), [../ENTORNO.md](../ENTORNO.md), [../guias/LIVEAREA.md](../guias/LIVEAREA.md), [../guias/ESTRUCTURA_REPOS.md](../guias/ESTRUCTURA_REPOS.md).

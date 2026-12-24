@@ -47,3 +47,6 @@ Experiencia congelada (toda pasa por un script), armas con su hechizo base, dobl
 
 ### Pendientes comunes
 Randomizer y editor de inventario (antes hay que mapear las variables del juego y respetar sus límites).
+
+## Interruptores solo visuales (Dead Estate, 24-12-2026) 🖥️✅
+En MODS: apagar partículas, sangre, restos, luces, sombras y polvo (no ejecutar su dibujo). Demostrar con huellas que la lógica es igual con todo apagado. La combinación que abre MODS la decide el usuario por port (en Dead Estate, L+R+SELECT). Detalle en [22](22_LECCIONES_DEADESTATE.md).
