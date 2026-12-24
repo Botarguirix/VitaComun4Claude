@@ -29,3 +29,5 @@
 
 ## vita-agent
 - ⚠️ `TLSV1_ALERT_UNKNOWN_CA` en dos consolas que antes respondían: el agente no llega a enviar nada. No volver a emparejar sin preguntar al usuario.
+- ✅ Ante `TLSV1_ALERT_UNKNOWN_CA` con un PC ya emparejado, `session connect` (sin volver a emparejar) devolvió la conexión.
+- ✅ Si `screen capture` da `frame_unavailable` pero el juego corre, se puede seguir midiendo con `input submit` y el registro.
