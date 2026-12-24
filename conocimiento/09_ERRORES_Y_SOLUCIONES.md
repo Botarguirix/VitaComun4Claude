@@ -191,3 +191,14 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
   se repite la prueba vieja y parece que el cambio no hace nada.
 - Arreglo: `fs trash --yes <ruta>` y después subir. Bajar el archivo y compararlo antes de abrir el programa.
 - No tocar el archivo de origen mientras se sube (ni crearle un enlace duro): al final puede salir «Upload source changed; commit was withheld» (causa probable, sin confirmar). Repetir la orden lo cerró.
+
+## Traducir el C# de Unity (Mono) a C++: trampas del traductor — AlinaoftheArenaVita, 24-12-2026 (visto en PC y Vita3K)
+- Excepciones con `setjmp`: quitar el punto de captura de la lista **antes** de saltar. Si no, volver a lanzar desde un `catch`/`finally` salta a sí mismo para siempre.
+- `s ? *(int32_t*)p : *(uint32_t*)p` da siempre un valor sin signo: los negativos se guardaban como 4294967295. Convertir cada rama a `int64_t`.
+- `ByReference<T>` de mscorlib lanza «not supported» si se traduce tal cual (lo resuelve el JIT): rompe `Span` y `StringBuilder.AppendFormat`. Darle cuerpo propio.
+- Los números de Unity 2021 (Mono) salen con 7 cifras (`float`) y 15 (`double`); .NET moderno da otras. Comparar con `G7`/`G15`.
+- `AnimationCurve` en 2021.3: cada punto son 4 decimales + entero + 2 decimales (28 bytes).
+- Comprobación que lo cazó: ejecutar las clases originales con .NET en el PC, guardar el resultado y exigir el mismo texto al código traducido.
+
+## Vita3K: un archivo abierto con `freopen`/`printf` queda vacío si se cierra el emulador — AlinaoftheArenaVita, 24-12-2026 (visto en Vita3K)
+- Arreglo: por cada línea, `sceIoOpen` con `SCE_O_APPEND`, escribir y cerrar.
