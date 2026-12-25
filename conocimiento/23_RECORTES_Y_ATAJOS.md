@@ -1,0 +1,81 @@
+# 23 · Recortes y atajos: regla para llegar a los fps
+
+Regla del usuario (25-12-2026): **si un juego no llega a sus fps, se permite recortar partículas y efectos y usar atajos.** Vale para todos los ports.
+Reunido de Dead Estate, Touhou Luna Nights, Valdis Story, Momodora y CrossCode. Leyenda: ✅ medido en la Vita · 🖥️ solo en PC · ⚠️ sin medida aislada.
+
+## La regla
+1. **Se puede recortar:** partículas, estelas, humo, chispas, niebla, polvo, restos, sangre, luces, sombras, fondos animados, hierba y adornos, y la frecuencia con que se refresca el HUD.
+2. **Nunca se recorta:** controles, daño, choques, enemigos, puzles, ritmo ni velocidad del juego. Tampoco los **avisos de ataque** (destello previo, zona marcada, rayo): son efectos, pero el jugador los necesita.
+3. Todo recorte **se puede apagar** (variable en PC, archivo u opción en la Vita), para comparar siempre con el original.
+4. Los recortes que se noten van en el **menú MODS**, con «Original» disponible.
+5. Cada recorte se anota en el ROADMAP del proyecto, en «Cambios respecto al original».
+
+## Orden de trabajo (de menos a más visible)
+| Paso | Qué es | ¿Cambia lo que se ve? |
+|---|---|---|
+| 0 | **Medir en la Vita** qué pesa: lógica, dibujo o GPU. En PC las proporciones engañan | — |
+| 1 | No calcular ni dibujar lo que **no se ve** | No |
+| 2 | **Atajos exactos**: los trozos caros, rehechos en C++ con el mismo resultado | No |
+| 3 | **Refrescar menos veces**: HUD, manchas, textos ondulados, adornos lejanos | Apenas |
+| 4 | **Tope de partículas** | Un poco |
+| 5 | Simplificar o quitar efectos: una pasada en vez de tres, sombras, polvo | Sí |
+| 6 | Dibujar a 30 con la lógica a su ritmo; bajar la resolución de luces o de todo | Sí |
+
+Si manda la lógica [CPU-bound], el paso 6 no ayuda. Si manda la GPU [GPU-bound], los atajos de lógica no ayudan.
+
+## Recetas ya probadas
+
+### 1. Lo que no se ve
+| Receta | Proyecto | Resultado |
+|---|---|---|
+| Saltar dibujos fuera de cámara o con alfa 0 | Momodora ✅ | Salas de 50,5 → 0 % y 49,8 → 9 % de imágenes perdidas (con atajos incluidos) |
+| Lo mismo con las superficies y sus lotes | Dead Estate 🖥️ | 322 → 103 lotes por imagen |
+| No grabar las partículas de barrera fuera de pantalla | Momodora ✅ | Barreras 2,6 → 1,1 ms y 4,9 → 2,1 ms |
+| Saltar un efecto que otro borra entero (entrada del jefe) | Dead Estate ✅ | Jefes de 44–47 a 56–59 fps |
+| Hierba a más de 96 px: solo cuenta pasos | Momodora ✅ | Dentro de las salas de arriba |
+| Personajes lejanos 1 de cada 3 imágenes y decorado quieto unas 5 veces por segundo, **recibiendo el tiempo acumulado** | CrossCode ✅ | 52,3 → 39,9 ms en el bosque de otoño |
+| Lo mismo con plataformas, partículas y efectos continuos | CrossCode ✅ | Ciudad de Rhombus: 41,5 → 35,5 ms, 24 → 28 fps (una pasada, gente al azar) |
+
+### 2. Atajos exactos
+| Receta | Proyecto | Resultado |
+|---|---|---|
+| Que cada objeto no repase **todos** los demás: lista solo con lo que busca | Luna ✅ | Cuchillos: de 38 a 46 pasos/s en el pico |
+| Choques rehechos en C++ y descarte de los tipos que nunca se tocan | Luna ✅ | Lógica de 10,5 a 8,1 ms; cuchillos de 11,2 a 7,4 ms |
+| Guardar la caja de choque y usar una rejilla | Valdis ✅ | −8 a −13 %; entrar en salas grandes, 650 ms → menos de 2 imágenes |
+| Caja de píxeles de cada máscara | Momodora ✅ | 56–411 → 4–28 µs por choque |
+| Muchas piezas iguales en un solo envío | Momodora ✅ | Barreras 42 → 4,2 ms |
+| No leer píxeles de la GPU: tabla hecha de antemano | Dead Estate ✅ | Quita ~38 ms por sala |
+| No repetir lecturas de texto, condiciones o fuentes: recordarlas | CrossCode 🖥️, Dead Estate ✅ | Golpe en CrossCode, la mitad de coste; textos de Dead Estate, dibujo de 13 a 10 ms |
+| Mandar el dibujo desde otro núcleo | Dead Estate, CrossCode ✅ | Alivia el hilo del juego; si luego manda la GPU, los fps no suben |
+| Compilar con lo aprendido de una partida (PGO) | CrossCode ✅ | −22 a −30 % por imagen |
+
+### 3 a 5. Recortes que se notan
+| Receta | Proyecto | Resultado |
+|---|---|---|
+| **Tope de partículas por sistema:** más de 32, nace 1 de cada 2; más de 64, 1 de cada 4; nunca más de 96 | Dead Estate | ⚠️ |
+| Una partícula por celda en vez de cinco | Momodora ✅ | 2,2 → 0,27 ms |
+| Estelas de fuego: 1 de cada 4, y ninguna con más de 20 fuegos | Momodora ✅ | 51,5 → 1,7–8,2 % de imágenes perdidas |
+| Humo: una pieza por nube en vez de 2 o 3 | Momodora ✅ | 10,7 → 0–0,9 % |
+| Fondo animado: uno de cada dos haces | Luna ✅ | stage06 a 60 en sus 17 puntos |
+| Tope de 48 restos quietos en el suelo | Dead Estate ✅ | ~+3 fps |
+| HUD a 30 por segundo (la mirilla, siempre completa) | Dead Estate | ⚠️ |
+| Capa de sangre, 1 de cada 4 imágenes | Dead Estate | ⚠️ |
+| Polvo apagado | Dead Estate ✅ | +2–5 fps |
+| Si una imagen se pasa de tiempo, no dibujar la siguiente; **nunca dos seguidas** y con la lógica entera | Valdis ✅ | 43 → 52 pasos/s |
+
+### Tirones y carga
+- Leer texturas en otro núcleo y precargar salas vecinas (Valdis ✅: página de 70–100 a 4–12 ms). Si caben todas, cargarlas al arrancar (Momodora ✅).
+- Compilar los shaders al arrancar y precargar las páginas de cada piso (Dead Estate ✅: entrar al piso 2, de 736 a 156 ms).
+- Máximo 48 destinos de dibujo vivos ([12](12_LECCIONES_MOMODORA.md)).
+
+## Cómo demostrar que no se rompió nada
+- **Recorte apagado:** partida idéntica al original (huellas).
+- **Recorte solo visual encendido:** la huella de la lógica tiene que ser la misma. Si el recorte borra objetos, repetirla sin contar esos objetos.
+- **Si el recorte cambia el orden del azar** (CrossCode), la partida no sale calcada. Entonces comprobar que se repite, que coincide en PC y Vita3K, y comparar medias de varias semillas: cuántos objetos hay, si se acumulan, dónde están.
+- Mirar que el atajo **de verdad se activa** (contador en el registro) y las imágenes, no solo las huellas.
+- Medir en la Vita con el mismo recorrido y reloj: media, **imágenes que se pasan de tiempo** y peor imagen.
+
+## Lo que no sirvió
+- Bajar la calidad gráfica del juego cuando manda la lógica (Momodora).
+- Rehacer en C++ partículas ya baratas: dentro del ruido (Momodora). Rehacer algo que ya estaba hecho: mirar antes el registro (CrossCode).
+- Fiarse del PC: allí borrar un lienzo o un teñido puede pesar mucho y en la Vita nada (CrossCode).
