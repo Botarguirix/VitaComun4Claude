@@ -12,6 +12,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Decompilar, analizar y convertir los datos del juego | [03_DECOMPILACION_Y_DATOS.md](03_DECOMPILACION_Y_DATOS.md) |
 | Diseñar el runner o el traductor a código nativo (AOT) | [04_RUNNER_Y_AOT.md](04_RUNNER_Y_AOT.md) |
 | **No llega a los fps: qué se puede recortar y qué atajos usar (regla)** | [23_RECORTES_Y_ATAJOS.md](23_RECORTES_Y_ATAJOS.md) |
+| Menús como los del original, y cómo probarlos (lecciones de Vagante) | [24_LECCIONES_VAGANTE.md](24_LECCIONES_VAGANTE.md) |
 | Usar bien el hardware y optimizar | [05_HARDWARE_Y_RENDIMIENTO.md](05_HARDWARE_Y_RENDIMIENTO.md) |
 | Probar en PC y demostrar que nada se rompió | [06_PRUEBAS_Y_VERIFICACION.md](06_PRUEBAS_Y_VERIFICACION.md) |
 | Probar con Vita3K (un estado por proyecto) | [06_PRUEBAS_Y_VERIFICACION.md](06_PRUEBAS_Y_VERIFICACION.md) |

@@ -48,6 +48,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [conocimiento/21_LECCIONES_STAROFPROVIDENCE.md](conocimiento/21_LECCIONES_STAROFPROVIDENCE.md) | 21 · Lecciones de Star of Providence (GameMaker, runner propio) |
 | [conocimiento/22_LECCIONES_DEADESTATE.md](conocimiento/22_LECCIONES_DEADESTATE.md) | 22 · Lecciones de Dead Estate (GameMaker bytecode 17, runner propio) |
 | [conocimiento/23_RECORTES_Y_ATAJOS.md](conocimiento/23_RECORTES_Y_ATAJOS.md) | 23 · Recortes y atajos: regla para llegar a los fps |
+| [conocimiento/24_LECCIONES_VAGANTE.md](conocimiento/24_LECCIONES_VAGANTE.md) | 24 · Lecciones de Vagante: menús fieles y sus pruebas |
 
 ### guias/
 
