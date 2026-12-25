@@ -85,3 +85,10 @@ Especificaciones y cifras base: [../HARDWARE_VITA.md](../HARDWARE_VITA.md).
   de vitasdk; `scePerf` (contadores del procesador) no carga en consolas comerciales (`0x805a1000`); pedir memoria por adelantado
   (`__builtin_prefetch`) en recorridos de cientos de objetos dio solo un 0,4 %. Para diferencias pequeñas, alternar con y sin la
   mejora por bloques de imágenes en la misma partida: dos pasadas sueltas no bastan.
+- **Medidor por muestras en consola comercial** (CrossCode, 24-12): `sceKernelSuspendThreadForVM`, `sceKernelGetThreadContextForVM` y
+  `sceKernelResumeThreadForVM` (`-lSceKernelThreadMgr_stub`) sí funcionan sin permisos especiales. El primer dato de cada ficha es su
+  tamaño: 88 (registros) y 264 (coma flotante); con otro valor da `0x8002000B`. Posiciones: 1 estado, 2–14 r0–r12, 15 sp, 16 lr, 17 pc.
+  Con el hilo parado no reservar memoria ni escribir, y comprobar con `sceKernelFindMemBlockByAddr` todo puntero que se siga: sin eso
+  se bloqueó el juego. Frena alrededor de un 5 %.
+- **Medir recorridos largos**: el peor tramo de CrossCode (enemigos huyendo) empezaba después de donde acababan las pruebas cortas.
+- Si el control de la consola da `unknown ca` de repente, probar `session connect` antes de volver a emparejar.
