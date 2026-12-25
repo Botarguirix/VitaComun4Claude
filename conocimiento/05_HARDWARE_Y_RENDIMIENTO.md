@@ -81,3 +81,7 @@ Especificaciones y cifras base: [../HARDWARE_VITA.md](../HARDWARE_VITA.md).
   que abarca toda la superficie como «sin recorte»): de 17,1 a 9,5 ms de GPU por imagen en un menú con muchos recortes.
 - **Cada superficie de 960x540 cuesta ~1,35 ms de GPU solo por abrirla y cerrarla** (Rivals, 21-12): no pintar en las que se
   borran antes de usarse y no copiar superficies enteras que nadie lee después ahorró 3 ms por imagen.
+- **Tres vías que no hay que volver a probar a ciegas** (CrossCode, 24-12): `-mthumb` ya es lo que usa por defecto el compilador
+  de vitasdk; `scePerf` (contadores del procesador) no carga en consolas comerciales (`0x805a1000`); pedir memoria por adelantado
+  (`__builtin_prefetch`) en recorridos de cientos de objetos dio solo un 0,4 %. Para diferencias pequeñas, alternar con y sin la
+  mejora por bloques de imágenes en la misma partida: dos pasadas sueltas no bastan.
