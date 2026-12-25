@@ -88,4 +88,4 @@ Aviso: el cuelgue aparece lejos de la causa; la primera explicación (el persona
 - Confirmar que la versión nueva se instaló antes de creer una medida (un fallo de WSL dejó la vieja).
 - No editar un script mientras una pasada lo ejecuta: rompió la restauración de partidas. Trabajar con copias.
 - Recrear un archivo con el mismo nombre puede no escribirse: nombre único y comprobar con `fs list`.
-- `vita-elf-create` 0xC0000374: una causa vista es que sus datos no caben entre código y datos. `-Wl,--defsym=__sce_headroom=0x2000`.
+- `vita-elf-create` 0xC0000374: una causa vista es que sus datos no caben entre código y datos. `-Wl,--defsym=__sce_headroom=0x2000`. Visto también en CrossCode: el código acababa a 2,5 KB del bloque de datos (`readelf -lW`, líneas LOAD).
