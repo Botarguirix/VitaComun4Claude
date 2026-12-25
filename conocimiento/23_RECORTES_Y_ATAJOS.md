@@ -65,7 +65,7 @@ Si manda la lógica [CPU-bound], el paso 6 no ayuda. Si manda la GPU [GPU-bound]
 | Si una imagen se pasa de tiempo, no dibujar la siguiente; **nunca dos seguidas** y con la lógica entera | Valdis ✅ | 43 → 52 pasos/s |
 
 ### Tirones y carga
-- **Buscar tirones que se repiten** (CrossCode): con la partida grabada, si el tirón sale siempre en la misma imagen, se reproduce en el PC y se muestrea **solo esa imagen**. Así apareció el buscador de caminos de los enemigos: una sola búsqueda ocupaba unos 65 ms en la Vita. Rehecho en C++ y comparado búsqueda a búsqueda con el original (4.519, 0 distintas 🖥️).
+- **Buscar tirones que se repiten** (CrossCode): con la partida grabada, si el tirón sale siempre en la misma imagen, se reproduce en el PC y se muestrea **solo esa imagen**. Así apareció el buscador de caminos de los enemigos: una sola búsqueda ocupaba unos 65 ms en la Vita. Rehecho en C++ y comparado búsqueda a búsqueda con el original (4.519, 0 distintas 🖥️). En la Vita, a 444 MHz, la peor imagen de la huida bajó de 97 a 36 ms (una pasada).
 - Leer texturas en otro núcleo y precargar salas vecinas (Valdis ✅: página de 70–100 a 4–12 ms). Si caben todas, cargarlas al arrancar (Momodora ✅).
 - Compilar los shaders al arrancar y precargar las páginas de cada piso (Dead Estate ✅: entrar al piso 2, de 736 a 156 ms).
 - Máximo 48 destinos de dibujo vivos ([12](12_LECCIONES_MOMODORA.md)).
