@@ -224,3 +224,10 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - Al pasar una función a nativo, usar los **mismos** objetos de usar y tirar del juego: uno guardaba un dato de un choque para el siguiente.
   La diferencia salió a los 1100 fotogramas de una pelea; con pruebas cortas no se veía.
 - El comando de prueba que pide `Math.random()` cambia la partida: para comparar dos versiones, el guion tiene que ser idéntico.
+
+## GameMaker YYC desde la edición de Mac: tras guardar, el mando deja de responder (Fighties, 24-12-2026) 🖥️
+
+- **Síntoma:** el primer arranque va bien; con partida guardada, la portada ignora el mando.
+- **Causa:** la partida guarda la opción de «joystick» antiguo a 1 y en el ejecutable de Mac esa ruta está vacía.
+- **Arreglo:** fijar esa global a 0 en cada frame.
+- **Lección:** probar siempre el **segundo arranque**, con la partida que escribió el propio juego, y con mando (simulado en PC), no solo con teclado.
