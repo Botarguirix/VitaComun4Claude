@@ -1,6 +1,7 @@
 # 26 · Pantalla de carga y pantalla inicial (estándar)
 
-Regla del usuario (25-12-2026), para todos los ports. Primer port que la cumple: Touhou Luna Nights.
+Regla del usuario (25-12-2026), para todos los ports. Primer port que la cumple: Touhou Luna Nights (✅ visto en la
+consola: carga con imagen y versión, y menú inicial con volumen e idioma).
 
 ## 1. Pantalla de carga con imagen y versión
 
@@ -31,6 +32,8 @@ carga::cerrar();            // antes de cargar el juego: devuelve la memoria
 ```
 
 - La conversión va en otro hilo; el principal solo vuelve a componer cuando cambia el porcentaje o el paso.
+- Repartir la barra según lo que **tarda** cada parte, medido en la consola, y avisar desde todas. Si una no avisa, la barra parece
+  colgada (en Luna Nights se quedaba en el 3 % un tercio del tiempo).
 - Llamar a `sceKernelPowerTick` en cada vuelta para que la consola no se duerma.
 - Borrar la textura antes de iniciar el dibujo del juego.
 - **La imagen suele ser arte del juego: no va en git ni en un VPK para compartir.** Va en la carpeta de arte personal, ignorada por

@@ -55,8 +55,10 @@ Escribirlo en el informe de viabilidad y en el roadmap: qué convierte la Vita, 
 ## Ejemplo medido: Touhou Luna Nights (25-12-2026)
 
 - **Datos:** `data.win` de 52 MB → 40 MB convertidos. En el PC, 4,8 s y **40 MB de memoria como máximo**; salida idéntica a la que
-  se usa en la consola. ✅ En la Vita, a 500 MHz: **125 s** (21 de comprobar los SHA-256 y 104 de convertir), con los 241 archivos
-  idénticos a los del PC. Cortándola con 22 de 35 texturas hechas, la segunda vez tardó 72 s en convertir y salió igual.
+  se usa en la consola. ✅ En la Vita, a 500 MHz: **unos 80 s**
+  (12 de comprobar los SHA-256), con los 241 archivos idénticos a los del PC, también al cortarla a la mitad y reanudarla.
+- **Tampones grandes:** newlib lee y escribe de 1 KB en 1 KB. Con `setvbuf` de 64 a 256 KB, justo después de cada `fopen`, la misma
+  conversión bajó de 125 a unos 80 s sin tocar nada más.
 - **Lógica:** 2.328 funciones traducidas de x86 a C que ocupan **44 MB** ya compiladas para la Vita. Traducirlas en el PC tarda
   menos de un minuto; compilarlas, unos 50. La consola no tiene compilador, así que esta parte sigue en el PC.
 
