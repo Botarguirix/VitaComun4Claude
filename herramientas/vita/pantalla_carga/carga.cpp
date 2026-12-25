@@ -10,20 +10,24 @@ namespace carga {
 
 static std::vector<uint8_t> gFondo, gTtf; static stbtt_fontinfo gInfo; static bool gHayLetra = false;
 
+static std::vector<uint8_t> lee(const std::string& p) {   // entero y de una vez: en la Vita las lecturas pequenas son lentas
+    std::vector<uint8_t> v; FILE* f = std::fopen(p.c_str(), "rb"); if (!f) return v;
+    std::setvbuf(f, nullptr, _IOFBF, 64 * 1024);
+    std::fseek(f, 0, SEEK_END); const long n = std::ftell(f); std::fseek(f, 0, SEEK_SET);
+    v.resize(n > 0 ? (size_t)n : 0); if (n > 0 && std::fread(v.data(), 1, (size_t)n, f) != (size_t)n) v.clear();
+    std::fclose(f); return v;
+}
 bool abrir(const std::string& fondo, const std::string& letra) {
     cerrar();
-    int w = 0, h = 0, c = 0; unsigned char* px = stbi_load(fondo.c_str(), &w, &h, &c, 4);
+    const std::vector<uint8_t> png = lee(fondo);
+    int w = 0, h = 0, c = 0; unsigned char* px = png.empty() ? nullptr : stbi_load_from_memory(png.data(), (int)png.size(), &w, &h, &c, 4);
     if (px && w == W && h == H) gFondo.assign(px, px + (size_t)W * H * 4);
     if (px) stbi_image_free(px);
     if (gFondo.empty()) {   // sin imagen (VPK para compartir): degradado
         gFondo.resize((size_t)W * H * 4);
         for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { uint8_t* p = &gFondo[((size_t)y * W + x) * 4]; const int k = y * 40 / H; p[0] = (uint8_t)(18 + k / 3); p[1] = (uint8_t)(18 + k / 3); p[2] = (uint8_t)(40 + k); p[3] = 255; }
     }
-    if (FILE* f = std::fopen(letra.c_str(), "rb")) {
-        std::fseek(f, 0, SEEK_END); long n = std::ftell(f); std::fseek(f, 0, SEEK_SET);
-        gTtf.resize(n > 0 ? (size_t)n : 0); if (n > 0 && std::fread(gTtf.data(), 1, (size_t)n, f) != (size_t)n) gTtf.clear();
-        std::fclose(f);
-    }
+    gTtf = lee(letra);
     int of = gTtf.empty() ? -1 : stbtt_GetFontOffsetForIndex(gTtf.data(), 0);
     return gHayLetra = of >= 0 && stbtt_InitFont(&gInfo, gTtf.data(), of);
 }
