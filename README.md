@@ -51,6 +51,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [conocimiento/24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md](conocimiento/24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md) | 24 · Qué convierte la Vita y qué se hace en el PC |
 | [conocimiento/25_ZIP_PARA_OTRA_VITA.md](conocimiento/25_ZIP_PARA_OTRA_VITA.md) | 25 · En cada release, un zip para jugar en otra Vita |
 | [conocimiento/26_PANTALLA_DE_CARGA_E_INICIAL.md](conocimiento/26_PANTALLA_DE_CARGA_E_INICIAL.md) | 26 · Pantalla de carga y pantalla inicial (estándar) |
+| [conocimiento/27_JUGAR_EN_RED_LOCAL.md](conocimiento/27_JUGAR_EN_RED_LOCAL.md) | 27 · Jugar en red local de 2 a 4 (una consola por jugador) |
 
 ### guias/
 
