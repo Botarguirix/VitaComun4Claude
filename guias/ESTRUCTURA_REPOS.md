@@ -157,6 +157,7 @@ La cuenta usa verificación en dos pasos, así que la IA no inicia sesión: el u
 - **Título:** `<Juego> PSVITA vX.Y.Z-alpha`. Marcar *pre-release* si es alpha/beta.
 - **Archivo adjunto:** el VPK **solo con el motor** (nombre fijo, p. ej. `vsvita.vpk`), **instalado y probado en la Vita** con esa misma build antes de publicar.
 - **Notas (en este orden):** qué es · "vibecoded" y modelos · aviso legal corto con la versión de la tienda · novedades · estado medido en la consola (fps, salas/zonas probadas) · problemas conocidos · instalación en 3 pasos.
+- **Zip para otra Vita:** se genera en cada release y se queda en el PC, sin adjuntarlo ([conocimiento/25](../conocimiento/25_ZIP_PARA_OTRA_VITA.md)).
 - Nunca adjuntar datos del juego ni builds con código del juego (salvo que el proyecto lo declare, como Touhou123Vita).
 
 ## 10. Commits

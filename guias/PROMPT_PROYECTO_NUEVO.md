@@ -32,5 +32,6 @@ Siempre:
 - Nada del juego ni código derivado de él en el repositorio ni en un VPK público.
 - Reserva la Vita antes de usarla y suéltala al terminar (guias\TURNOS_DE_VITAS.md). No toques otros proyectos.
 - Pregúntame antes de cada commit, push o release.
+- En cada release, genera también el zip con todo lo necesario para jugar en otra Vita (conocimiento\25). Es para mí: no lo subas.
 - Al terminar algo útil para otros ports, añádelo a _VitaComun sin cambiar lo que escribieron otros.
 ```

@@ -21,6 +21,8 @@ Antes de entregar un VPK, mirar dentro con `unzip -l`: solo `eboot.bin`, `sce_sy
 
 `git push` por HTTPS funcionó con las credenciales ya guardadas en el equipo.
 
+**Y siempre, al terminar: el zip para otra Vita** (regla del usuario, 25-12-2026), con el VPK publicado, todos los datos y las instrucciones. Se queda en el PC, **no se adjunta a la release**: [25](25_ZIP_PARA_OTRA_VITA.md).
+
 ## LiveArea (resumen)
 `icon0` 128×128, `pic0` 960×544, `startup` 280×158, `bg` 840×500: **PNG de 8 bits en modo P con paleta de 768 y sin `tRNS`**, o error `0x8010113D`. Sello de versión y tipo de build colocado donde no tape el dibujo. Si hay un script que dibuja arte por defecto, ojo: puede **sobrescribir** las imágenes del usuario.
 

@@ -49,6 +49,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [conocimiento/22_LECCIONES_DEADESTATE.md](conocimiento/22_LECCIONES_DEADESTATE.md) | 22 · Lecciones de Dead Estate (GameMaker bytecode 17, runner propio) |
 | [conocimiento/23_RECORTES_Y_ATAJOS.md](conocimiento/23_RECORTES_Y_ATAJOS.md) | 23 · Recortes y atajos: regla para llegar a los fps |
 | [conocimiento/24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md](conocimiento/24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md) | 24 · Qué convierte la Vita y qué se hace en el PC |
+| [conocimiento/25_ZIP_PARA_OTRA_VITA.md](conocimiento/25_ZIP_PARA_OTRA_VITA.md) | 25 · En cada release, un zip para jugar en otra Vita |
 
 ### guias/
 
@@ -71,6 +72,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 |---|---|
 | `herramientas/vita/` | `deploy_port.sh`, `vita_pasos.sh`, `vita_reserva.sh`, `setup_wsl_agent.sh`, `bootstrap_noninteractive.py`, `mkpak2.py`, `modmgr.h`, `make_controls_ftlvita.py` (plantilla del mapa de controles) |
 | `herramientas/flash/` | Traductor AS3 → C++17 (`as3cpp`), runtime, extractor de fuentes |
+| `herramientas/release/zip_otra_vita.py` | Zip personal con todo para jugar en otra Vita (regla en `conocimiento/25`) |
 | `herramientas/convertidor/` | Convertidor de doble clic de ejemplo (`CONVERTIR.bat`) |
 | `herramientas/sincronizar_repo.py` | Este mismo repositorio se genera con él desde la carpeta local |
 | `recursos/fuentes/` | 15 fuentes con licencia SIL OFL 1.1 para el menú MODS, con sus licencias |
