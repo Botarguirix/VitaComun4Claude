@@ -256,3 +256,22 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - **Causa:** la cámara principal seguía pintando la arena (unas 6 pantallas) bajo el fondo opaco del mapa, que está en otra cámara que no borra color.
 - **Arreglo:** antes de pintar, comprobar si ese fondo (por nombre, alfa 1 y cubriendo la pantalla) está activo; si lo está, saltar las cámaras anteriores. 40 → 60 fps.
 - **Comprobar:** fotos con y sin el salto, iguales píxel a píxel. Un sombreador sin el multiplicador de tinte dio además 58 → 60 en combate.
+
+## Limpieza de memoria propia: cierre que solo pasa a veces, al recorrer la pila — AlinaoftheArenaVita, 25-12-2026 🖥️
+- **Síntoma:** cierre (`c0000005`) una vez de cada muchas, siempre dentro de la función que busca objetos vivos en la pila.
+- **Causa:** el final de la pila se calculaba como «dirección de una variable local de `main` + 64». Según cómo coloque el compilador las variables, eso ya cae fuera de la pila.
+- **Arreglo:** usar la dirección de la variable sin sumar nada, y no guardar objetos del juego en la función que la declara.
+- **Comprobar:** arrancar varias veces forzando la limpieza en cada cuadro.
+
+## Cierre al cargar, 1 de cada ~10 arranques: vitaGL guarda copias de las texturas subidas en el mismo fotograma — FightiesVita, 25-12-2026 🖥️
+- **Síntoma:** cierre suelto mientras un hilo carga las láminas; el fallo parece ser del hilo cargador (`operator new` sin memoria).
+- **Causa (medida en Vita3K):** 32 láminas (65 MB) subidas en un solo fotograma. La copia temporal de cada una sigue ocupando el heap hasta
+  fotogramas después: pico de 104–123 MB con un heap de 130. Limitar solo lo que el cargador tiene pendiente no bastó.
+- **Arreglo:** subir como mucho ~8 MB por fotograma, salvo la lámina que se necesita ya. Pico: 46,3 MB en todos los arranques.
+- **Cómo encontrarlo:** sustituir `operator new` por uno que, al fallar, escriba bytes pedidos, hilo y `mallinfo()`
+  (`FightiesVita/runner/src/sin_memoria.cpp`).
+
+## newlib del VitaSDK: abrir archivos desde dos hilos no está protegido — FightiesVita, 25-12-2026 (visto en el código máquina)
+- `sys/lock.h` son «dummy lock routines» y `__sfp_lock_acquire` está vacía: dos `fopen` a la vez podrían recibir el mismo `FILE`. `malloc`
+  sí está protegido. No se ha visto fallar aquí; es prevención.
+- **Arreglo:** `-Wl,--wrap=fopen,--wrap=fclose,--wrap=fdopen,--wrap=freopen` y un mutex (`FightiesVita/runner/src/archivos_hilos.cpp`).
