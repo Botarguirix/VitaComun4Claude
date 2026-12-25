@@ -275,3 +275,11 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - `sys/lock.h` son «dummy lock routines» y `__sfp_lock_acquire` está vacía: dos `fopen` a la vez podrían recibir el mismo `FILE`. `malloc`
   sí está protegido. No se ha visto fallar aquí; es prevención.
 - **Arreglo:** `-Wl,--wrap=fopen,--wrap=fclose,--wrap=fdopen,--wrap=freopen` y un mutex (`FightiesVita/runner/src/archivos_hilos.cpp`).
+
+## Unity en motor propio: un botón se ve pero no responde la segunda vez — AlinaoftheArenaVita, 25-12-2026 🖥️
+- **Causa:** estaba oculto cuando su `CanvasGroup` volvió a ser pulsable, y nadie le avisó al mostrarse.
+- **Arreglo:** al activar un objeto, después de `OnEnable`, enviar `OnCanvasGroupChanged`.
+
+## Unity: el primer toque en la pantalla se pierde si se venía usando el mando — AlinaoftheArenaVita, 25-12-2026 🖥️
+- **Causa:** con mando el juego pone `Cursor.lockState = Locked` y Unity coloca entonces el puntero fuera de la pantalla.
+- **Arreglo:** en la consola, devolver siempre `None` en `Cursor.lockState`.
