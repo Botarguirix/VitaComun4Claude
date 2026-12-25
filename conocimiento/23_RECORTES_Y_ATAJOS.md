@@ -53,6 +53,7 @@ Si manda la lógica [CPU-bound], el paso 6 no ayuda. Si manda la GPU [GPU-bound]
 | Receta | Proyecto | Resultado |
 |---|---|---|
 | **Tope de partículas por sistema:** más de 32, nace 1 de cada 2; más de 64, 1 de cada 4; nunca más de 96 | Dead Estate | ⚠️ |
+| **Tope según las que hay a la vista** (24: la mitad; 48: 1 de cada 4; 96: 1 de cada 8), con estelas y ambiente a la mitad | CrossCode ✅ | Explosión: 34,2 → 27,8 ms, peor imagen 108 → 46; ciudad: 32,8 → 30,3 ms (misma partida) |
 | Una partícula por celda en vez de cinco | Momodora ✅ | 2,2 → 0,27 ms |
 | Estelas de fuego: 1 de cada 4, y ninguna con más de 20 fuegos | Momodora ✅ | 51,5 → 1,7–8,2 % de imágenes perdidas |
 | Humo: una pieza por nube en vez de 2 o 3 | Momodora ✅ | 10,7 → 0–0,9 % |
@@ -71,7 +72,8 @@ Si manda la lógica [CPU-bound], el paso 6 no ayuda. Si manda la GPU [GPU-bound]
 ## Cómo demostrar que no se rompió nada
 - **Recorte apagado:** partida idéntica al original (huellas).
 - **Recorte solo visual encendido:** la huella de la lógica tiene que ser la misma. Si el recorte borra objetos, repetirla sin contar esos objetos.
-- **Si el recorte cambia el orden del azar** (CrossCode), la partida no sale calcada. Entonces comprobar que se repite, que coincide en PC y Vita3K, y comparar medias de varias semillas: cuántos objetos hay, si se acumulan, dónde están.
+- **Que el recorte no cambie el azar** (CrossCode ✅): al quitar una partícula, gastar los mismos números al azar y el mismo número de objeto que habría usado. Así la partida es idéntica con y sin recortes, y se puede medir una contra otra. Sin eso, cada versión jugaba un combate distinto y las cifras no servían.
+- Si no se puede evitar, comparar medias de varias semillas: cuántos objetos hay, si se acumulan y dónde están.
 - **PC y Vita pueden diferir en el último decimal** (CrossCode, visto en Vita3K): el seno y el coseno redondean distinto, y una partícula de adorno cambia la huella sin que cambie la partida. Antes de darlo por fallo, comparar objeto por objeto, y también el azar, la vida y la posición.
 - Mirar que el atajo **de verdad se activa** (contador en el registro) y las imágenes, no solo las huellas.
 - Medir en la Vita con el mismo recorrido y reloj: media, **imágenes que se pasan de tiempo** y peor imagen.
