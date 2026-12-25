@@ -250,3 +250,9 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - **Arreglo:** no mandar triángulos con alfa 0 en los tres vértices (salvo si escriben en el stencil) y guardar la viñeta en una imagen de 128x72 que solo se rehace si cambia.
 - **Medido en el mismo combate:** 42,0 → 58,8 fps (solo viñeta 51,5; solo invisibles 46,7).
 - **Para encontrarlo:** volcar un cuadro anotando cuántas pantallas cubre cada orden de dibujo.
+
+## Unity: la escena se sigue pintando debajo de una pantalla opaca — AlinaoftheArenaVita, 25-12-2026 🎮 (Vita real)
+- **Síntoma:** un menú o mapa 2D sencillo iba a 40 fps.
+- **Causa:** la cámara principal seguía pintando la arena (unas 6 pantallas) bajo el fondo opaco del mapa, que está en otra cámara que no borra color.
+- **Arreglo:** antes de pintar, comprobar si ese fondo (por nombre, alfa 1 y cubriendo la pantalla) está activo; si lo está, saltar las cámaras anteriores. 40 → 60 fps.
+- **Comprobar:** fotos con y sin el salto, iguales píxel a píxel. Un sombreador sin el multiplicador de tinte dio además 58 → 60 en combate.
