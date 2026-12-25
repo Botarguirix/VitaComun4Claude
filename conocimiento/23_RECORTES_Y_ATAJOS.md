@@ -83,3 +83,12 @@ Si manda la lógica [CPU-bound], el paso 6 no ayuda. Si manda la GPU [GPU-bound]
 - Bajar la calidad gráfica del juego cuando manda la lógica (Momodora).
 - Rehacer en C++ partículas ya baratas: dentro del ruido (Momodora). Rehacer algo que ya estaba hecho: mirar antes el registro (CrossCode).
 - Fiarse del PC: allí borrar un lienzo o un teñido puede pesar mucho y en la Vita nada (CrossCode).
+
+## Si la media cabe y solo fallan los picos: una imagen de adelanto (CrossCodeVita, 25-12-2026)
+
+- **Cuándo sirve:** la media de cálculo está por debajo de 33,3 ms (30 fps) pero un 10–30 % de las imágenes se pasa por poco. No arregla una media alta ni tirones largos.
+- **Cómo:** el juego calcula en un núcleo y otro hilo pinta. El juego puede dejar **una** imagen pendiente; el hilo que pinta espera a que pasen 2 refrescos desde la anterior (`sceDisplayGetVcount` + `sceDisplayWaitVblankStart`) y entonces la enseña. El reloj del juego avanza en pasos iguales de 1/30 y solo se pone en hora si se aleja más de imagen y media.
+- **Antes de hacerlo:** simularlo con los ms por imagen ya medidos en la consola; lo simulado y lo medido coincidieron.
+- **Resultado en la Vita a 444/222:** ciudad de Rhombus, con 10–30 % de imágenes de más de 33 ms, 1 mostrada tarde de 400.
+- **Medir lo que se ve:** contar los refrescos entre imágenes mostradas, no solo los ms de cálculo.
+- **Coste:** hasta una imagen más de retraso en los botones (~33 ms).
