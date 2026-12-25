@@ -8,6 +8,7 @@ Prompt para arrancar un proyecto con ellas: [../guias/PROMPT_PROYECTO_NUEVO.md](
 - **30 o 60 fps:** se pregunta al empezar. Lo ya acordado sigue valiendo: si se eligen 60, en salas muy exigentes se acepta dibujar a 30 solo si la lógica sigue a 60 pasos/s, y los recortes son opcionales en MODS ([01](01_ARRANQUE_DE_PROYECTO.md)).
 - **Relojes:** 500/222 los sube el usuario. Anotar siempre con cuáles se midió.
 - **Recortes y atajos (regla del usuario, 25-12-2026):** si no llega a los fps, se pueden recortar partículas y efectos y usar atajos; nunca controles, daño, choques, puzles ni ritmo. Orden, recetas y cómo comprobarlo: [23](23_RECORTES_Y_ATAJOS.md).
+- **Herramienta de conversión (regla del usuario, 25-12-2026):** cada port trae la forma de generar su versión, incluida la rápida, desde los archivos originales de cada persona: dentro del VPK si la Vita puede, o con un convertidor de PC. Qué va en cada sitio: [24](24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md).
 - **Consolas compartidas:** además de estas reglas, [turnos y reservas](../guias/TURNOS_DE_VITAS.md).
 - **«Togsvik»:** nadie lo ha identificado todavía; no se implementa hasta saber qué es.
 - **Proyectos ya empezados:** conservan las decisiones que el usuario tomó en ellos.

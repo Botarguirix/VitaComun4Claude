@@ -1,5 +1,7 @@
 # 16 · Convertidor en PC: publicar sin repartir nada del juego
 
+**Antes de hacer un convertidor de PC:** ver en [24](24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md) qué puede convertir la propia Vita.
+
 Pedido del usuario (8-12-2026): que quien quiera jugar **traduzca desde sus propios archivos originales**. Vale para proyectos nuevos
 y actuales cuyo VPK lleve código o datos derivados del juego.
 
@@ -68,7 +70,8 @@ Es un ejemplo, **no una plantilla genérica**: para otro juego hay que cambiar l
 | Rivals of Aether | Ejecutable traducido en PC | Necesita convertidor |
 | NEO Scavenger | AS3 traducido a C++ en PC | Necesita convertidor |
 | Aquatic, Sea Salt | Runner + código nativo | Si el código nativo deriva del juego, convertidor |
-| Estudios (12 is Better Than 6, Dead Estate, Touhou LN…) | Sin empezar | Decidirlo al elegir camino |
+| Touhou Luna Nights | Lógica YYC traducida en PC | Convertidor hecho; los datos pueden pasar a la Vita ([24](24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md)) |
+| Estudios (12 is Better Than 6, Dead Estate…) | Sin empezar | Decidirlo al elegir camino |
 
 ## Segunda forma: la Vita convierte al primer arranque
 
