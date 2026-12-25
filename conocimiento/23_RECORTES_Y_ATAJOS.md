@@ -72,6 +72,7 @@ Si manda la lógica [CPU-bound], el paso 6 no ayuda. Si manda la GPU [GPU-bound]
 - **Recorte apagado:** partida idéntica al original (huellas).
 - **Recorte solo visual encendido:** la huella de la lógica tiene que ser la misma. Si el recorte borra objetos, repetirla sin contar esos objetos.
 - **Si el recorte cambia el orden del azar** (CrossCode), la partida no sale calcada. Entonces comprobar que se repite, que coincide en PC y Vita3K, y comparar medias de varias semillas: cuántos objetos hay, si se acumulan, dónde están.
+- **PC y Vita pueden diferir en el último decimal** (CrossCode, visto en Vita3K): el seno y el coseno redondean distinto, y una partícula de adorno cambia la huella sin que cambie la partida. Antes de darlo por fallo, comparar objeto por objeto, y también el azar, la vida y la posición.
 - Mirar que el atajo **de verdad se activa** (contador en el registro) y las imágenes, no solo las huellas.
 - Medir en la Vita con el mismo recorrido y reloj: media, **imágenes que se pasan de tiempo** y peor imagen.
 
