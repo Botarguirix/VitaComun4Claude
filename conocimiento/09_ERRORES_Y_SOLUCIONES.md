@@ -231,3 +231,15 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - **Causa:** la partida guarda la opción de «joystick» antiguo a 1 y en el ejecutable de Mac esa ruta está vacía.
 - **Arreglo:** fijar esa global a 0 en cada frame.
 - **Lección:** probar siempre el **segundo arranque**, con la partida que escribió el propio juego, y con mando (simulado en PC), no solo con teclado.
+
+## Vita3K se queda en el logo de vitaGL aunque el juego corre — AlinaoftheArenaVita, 24-12-2026 🖥️
+- **Síntoma:** el registro marca frames y órdenes de dibujo normales, pero pantalla y `glReadPixels` siguen en el logo a medio apagar.
+- **Causa probable (vista en Vita3K 4713):** crear los sombreadores antes del primer `glClear`, con el logo de vitaGL (otro hilo y otro contexto gráfico) todavía activo.
+- **Arreglo que funcionó:** justo tras `vglInit*`, tres veces `glClear` + `glViewport` + `vglSwapBuffers`; después, los sombreadores. No comprobado en consola.
+
+## Unity (TextMeshPro): cuadrados en vez de tildes, ñ, ruso o japonés — AlinaoftheArenaVita, 24-12-2026 🖥️
+- **Causa:** fuente con `m_AtlasPopulationMode = 1`: Unity dibuja en marcha las letras que faltan en la imagen.
+- **Arreglo:** dibujarlas en el PC con la fuente del juego y añadirlas a la imagen y a sus tablas (`AlinaoftheArenaVita/tools/datos/letras.py`). Así no se carga la fuente (16 MB) en la Vita.
+
+## `ninja` recompila todo cada vez — AlinaoftheArenaVita, 24-12-2026 🖥️
+- `ninja -n -d explain` decía «premature end of file»: índice `.ninja_deps` dañado. Arreglo: `builddir` propio para cada versión (PC y Vita).
