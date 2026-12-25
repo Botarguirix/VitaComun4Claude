@@ -243,3 +243,10 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 
 ## `ninja` recompila todo cada vez — AlinaoftheArenaVita, 24-12-2026 🖥️
 - `ninja -n -d explain` decía «premature end of file»: índice `.ninja_deps` dañado. Arreglo: `builddir` propio para cada versión (PC y Vita).
+
+## Juego 2D lento por la gráfica: capas invisibles y oscurecido de bordes — AlinaoftheArenaVita, 25-12-2026 🎮 (Vita real)
+- **Síntoma:** 42 fps con el procesador libre; la gráfica (333/111) no daba abasto.
+- **Causa:** (1) rectángulos totalmente transparentes del juego original que cubrían hasta 2 pantallas; (2) «viñeta» calculada con `pow` en cada píxel de la pantalla.
+- **Arreglo:** no mandar triángulos con alfa 0 en los tres vértices (salvo si escriben en el stencil) y guardar la viñeta en una imagen de 128x72 que solo se rehace si cambia.
+- **Medido en el mismo combate:** 42,0 → 58,8 fps (solo viñeta 51,5; solo invisibles 46,7).
+- **Para encontrarlo:** volcar un cuadro anotando cuántas pantallas cubre cada orden de dibujo.
