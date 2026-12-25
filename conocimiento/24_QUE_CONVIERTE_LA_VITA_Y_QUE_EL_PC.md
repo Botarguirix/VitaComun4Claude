@@ -50,13 +50,13 @@ Escribirlo en el informe de viabilidad y en el roadmap: qué convierte la Vita, 
 | DDVita (Unity) | 📄 En la Vita, desde `_Data/` y `UnityPlayer.dll` | 📄 Reescrita a mano en C++ | Sí |
 | FTLVita, Aquatic | ✅ En la Vita (tiempos en [16](16_CONVERTIDOR_EN_PC.md)) | Ver su documentación | Ver 16 |
 | Momodora (YYC) | ✅ En la Vita, desde `game.ios`, hasta el título | PC: convertidor | No, el que lleva la lógica |
-| **Touhou Luna Nights (YYC)** | 🖥️ Hoy en PC; puede pasar a la Vita (abajo) | PC: convertidor | No, mientras la lógica vaya dentro |
+| **Touhou Luna Nights (YYC)** | ✅ En la Vita, desde `data.win` (abajo) | PC: convertidor | No, mientras la lógica vaya dentro |
 
 ## Ejemplo medido: Touhou Luna Nights (25-12-2026)
 
 - **Datos:** `data.win` de 52 MB → 40 MB convertidos. En el PC, 4,8 s y **40 MB de memoria como máximo**; salida idéntica a la que
-  se usa en la consola. Ese código (`convertGame`) **ya está compilado en el VPK**: falta llamarlo cuando no hay datos. ⚠️ El
-  tiempo en la Vita no está medido.
+  se usa en la consola. ✅ En la Vita, a 500 MHz: **125 s** (21 de comprobar los SHA-256 y 104 de convertir), con los 241 archivos
+  idénticos a los del PC. Cortándola con 22 de 35 texturas hechas, la segunda vez tardó 72 s en convertir y salió igual.
 - **Lógica:** 2.328 funciones traducidas de x86 a C que ocupan **44 MB** ya compiladas para la Vita. Traducirlas en el PC tarda
   menos de un minuto; compilarlas, unos 50. La consola no tiene compilador, así que esta parte sigue en el PC.
 
@@ -70,7 +70,7 @@ Lección: antes de decir «eso va en el PC», mirar si el conversor ya es C++ si
 4. Comprobar el espacio libre: copia original + datos convertidos.
 5. Marca `convirtiendo` al empezar, y se borra al terminar. Si aparece al arrancar, la conversión se cortó: se repite.
 6. Escribir cada archivo con otro nombre y renombrarlo al acabar.
-7. Barra de progreso y consola sin suspender (`sceKernelPowerTick`). El texto, de 2 líneas como mucho.
+7. Pantalla de carga con imagen, avance y versión ([26](26_PANTALLA_DE_CARGA_E_INICIAL.md)), y consola sin suspender (`sceKernelPowerTick`).
 8. Guardar la versión del formato, para rehacer solo lo que cambie en una actualización.
 9. No tocar nunca `save/`.
 10. Comparar byte a byte lo hecho en la Vita con lo del PC.

@@ -50,6 +50,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [conocimiento/23_RECORTES_Y_ATAJOS.md](conocimiento/23_RECORTES_Y_ATAJOS.md) | 23 · Recortes y atajos: regla para llegar a los fps |
 | [conocimiento/24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md](conocimiento/24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md) | 24 · Qué convierte la Vita y qué se hace en el PC |
 | [conocimiento/25_ZIP_PARA_OTRA_VITA.md](conocimiento/25_ZIP_PARA_OTRA_VITA.md) | 25 · En cada release, un zip para jugar en otra Vita |
+| [conocimiento/26_PANTALLA_DE_CARGA_E_INICIAL.md](conocimiento/26_PANTALLA_DE_CARGA_E_INICIAL.md) | 26 · Pantalla de carga y pantalla inicial (estándar) |
 
 ### guias/
 

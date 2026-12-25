@@ -9,6 +9,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Arrancar un proyecto nuevo: viabilidad, ruta, reglas, forma de trabajar | [01_ARRANQUE_DE_PROYECTO.md](01_ARRANQUE_DE_PROYECTO.md) |
 | Elegir qué se podrá publicar (decidirlo al empezar) | [16_CONVERTIDOR_EN_PC.md](16_CONVERTIDOR_EN_PC.md) |
 | **Qué puede convertir la Vita y qué se hace en el PC (regla para todo port)** | [24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md](24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md) |
+| **Pantalla de carga con imagen y versión, y pantalla inicial solo con volumen e idioma (estándar)** | [26_PANTALLA_DE_CARGA_E_INICIAL.md](26_PANTALLA_DE_CARGA_E_INICIAL.md) |
 | Preparar o recuperar un PC y compilar | [02_SETUP_PC_Y_COMPILAR.md](02_SETUP_PC_Y_COMPILAR.md) |
 | Decompilar, analizar y convertir los datos del juego | [03_DECOMPILACION_Y_DATOS.md](03_DECOMPILACION_Y_DATOS.md) |
 | Diseñar el runner o el traductor a código nativo (AOT) | [04_RUNNER_Y_AOT.md](04_RUNNER_Y_AOT.md) |
