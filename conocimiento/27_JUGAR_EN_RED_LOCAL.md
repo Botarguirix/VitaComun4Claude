@@ -5,7 +5,7 @@ Reúne lo aprendido en Rivals of Aether, SamuraiGunn y Fighties. Leyenda: ✅ vi
 | Port | Estado (25-12-2026) |
 |---|---|
 | RivalsVita | ✅ dos Vitas por Wi-Fi, encontrándose solas, y ✅ tres jugadores (dos Vitas y Vita3K). 🖥️ cuatro en PC. Ad hoc, 🖥️ |
-| FightiesVita | 🖥️ cuatro copias de Vita3K en un combate de 4: huellas iguales y 0 píxeles distintos entre las cuatro en 4 fotos. En Vita, ⬜ |
+| FightiesVita | 🖥️ cuatro copias de Vita3K en un combate de 4: huellas iguales y 0 píxeles distintos entre las cuatro en 4 fotos. 🖥️ Emparejar cuatro desde el menú, con botones. En Vita, ⬜ |
 
 ## La idea: solo viajan los botones
 
