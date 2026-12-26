@@ -53,6 +53,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [conocimiento/26_PANTALLA_DE_CARGA_E_INICIAL.md](conocimiento/26_PANTALLA_DE_CARGA_E_INICIAL.md) | 26 · Pantalla de carga y pantalla inicial (estándar) |
 | [conocimiento/27_JUGAR_EN_RED_LOCAL.md](conocimiento/27_JUGAR_EN_RED_LOCAL.md) | 27 · Jugar en red local de 2 a 4 (una consola por jugador) |
 | [conocimiento/28_CHECKPOINT.md](conocimiento/28_CHECKPOINT.md) | 28 · Checkpoint: que otra sesión pueda seguir donde te quedaste |
+| [conocimiento/29_DOS_VPK_JUGAR_Y_PRUEBAS.md](conocimiento/29_DOS_VPK_JUGAR_Y_PRUEBAS.md) | 29 · Dos VPK: uno para jugar y otro para pruebas |
 
 ### guias/
 
