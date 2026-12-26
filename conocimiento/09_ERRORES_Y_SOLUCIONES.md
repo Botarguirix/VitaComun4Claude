@@ -26,6 +26,7 @@ Buscar aquí el síntoma antes de investigar.
 | Log congelado | Se descargó con el juego abierto | Cerrar y mover el log |
 | Subidas con `client_error` / `TLSV1_ALERT_UNKNOWN_CA` | La sesión del agente se descolgó | `session connect` con el mismo lanzador (no vuelve a emparejar) ([22](22_LECCIONES_DEADESTATE.md)) |
 | El juego se juega solo al abrirlo el usuario | Quedó `guion.txt` de una prueba automática | Apartarlo (y las opciones guardadas) al terminar cada tanda ([22](22_LECCIONES_DEADESTATE.md)) |
+| `screen capture` da siempre `frame_unavailable` (`stage: pool`), también en el menú | El agente se queda sin memoria de captura | Con la consola reservada y nada abierto, `system reboot`: vuelve en unos 50 s y captura (Dead Estate, 25-12-2026) |
 | `0x8010113D` al instalar | PNG de LiveArea incorrectas | 8 bits, modo P, paleta de 768 |
 
 ## En el juego
