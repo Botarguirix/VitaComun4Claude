@@ -5,7 +5,7 @@ Reúne lo aprendido en Rivals of Aether, SamuraiGunn y Fighties. Leyenda: ✅ vi
 | Port | Estado (25-12-2026) |
 |---|---|
 | RivalsVita | ✅ dos Vitas por Wi-Fi, encontrándose solas, y ✅ tres jugadores (dos Vitas y Vita3K). 🖥️ cuatro en PC. Ad hoc, 🖥️ |
-| FightiesVita | 🖥️ cuatro copias de Vita3K en un combate de 4: huellas iguales y 0 píxeles distintos entre las cuatro en 4 fotos. 🖥️ Emparejar cuatro desde el menú, con botones. En Vita, ⬜ |
+| FightiesVita | 🖥️ cuatro copias de Vita3K en un combate de 4: huellas iguales y 0 píxeles distintos entre las cuatro en 4 fotos. 🖥️ Emparejar cuatro desde el menú, con botones. ✅ Dos Vitas por Wi-Fi: se encuentran solas desde el menú, combate a 59 pasos/s, huellas iguales y 0 píxeles distintos en 5 fotos (guion automático). Tres y cuatro Vitas, ⬜ |
 
 ## La idea: solo viajan los botones
 
@@ -70,4 +70,7 @@ Antes de Vita3K, lo mismo en PC es más rápido: `red_pc.py`, con botones al aza
 - Reservar todas las consolas a la vez ([turnos](../guias/TURNOS_DE_VITAS.md)). Primero dos, luego tres y luego cuatro.
 - Ad hoc (sin router): sockets P2P, puerto 3658 y puerto virtual. **Si el programa muere sin apagarlo, la Vita se queda sin Wi-Fi y
   sin agente hasta reiniciarla a mano:** probarlo solo con alguien junto a las consolas.
+- **Palancas desviadas:** una Vita marcaba 87 en reposo en vez de 128 (un 32 %) y movía sola el cursor de su jugador. Vita3K no lo enseña.
+  Arreglo ✅: tomar como centro el punto donde la palanca lleva 0,5 s quieta a menos de 60 del 128 (`FightiesVita/runner/src/main_vita.cpp`,
+  `axis`). En pruebas con guion, apuntar en el registro el valor real de las palancas.
 - El recuadro de PSVshell tapa los avisos de arriba a la izquierda.
