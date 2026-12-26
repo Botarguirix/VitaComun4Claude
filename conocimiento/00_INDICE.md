@@ -5,6 +5,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Si necesitas… | Lee |
 |---|---|
 | **Reglas básicas de todo port (leer primero)** | [20_REGLAS_BASICAS.md](20_REGLAS_BASICAS.md) |
+| **Dejar un checkpoint antes de quedarse sin tokens, y retomar el trabajo de otra sesión (regla)** | [28_CHECKPOINT.md](28_CHECKPOINT.md) |
 | **Prompt para empezar un proyecto nuevo** | [../guias/PROMPT_PROYECTO_NUEVO.md](../guias/PROMPT_PROYECTO_NUEVO.md) |
 | Arrancar un proyecto nuevo: viabilidad, ruta, reglas, forma de trabajar | [01_ARRANQUE_DE_PROYECTO.md](01_ARRANQUE_DE_PROYECTO.md) |
 | Elegir qué se podrá publicar (decidirlo al empezar) | [16_CONVERTIDOR_EN_PC.md](16_CONVERTIDOR_EN_PC.md) |
