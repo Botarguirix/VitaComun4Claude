@@ -36,6 +36,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Star of Providence: AOT que no ayuda, opciones dentro del menú del juego, modo vertical | [21_LECCIONES_STAROFPROVIDENCE.md](21_LECCIONES_STAROFPROVIDENCE.md) |
 | Dead Estate: fuentes en MODS sin mover textos, interruptores visuales, huellas al borrar objetos, `session connect` ante UNKNOWN_CA | [22_LECCIONES_DEADESTATE.md](22_LECCIONES_DEADESTATE.md) |
 | Táctil en juegos de mando (zonas, doble toque, MODS) | [../guias/TOUCH_MENUS_Y_COMBATE.md](../guias/TOUCH_MENUS_Y_COMBATE.md) |
+| **Qué se adjunta en cada release: solo las herramientas para usar los originales, o el VPK que las incluya** (regla del usuario) | [30_QUE_LLEVA_CADA_RELEASE.md](30_QUE_LLEVA_CADA_RELEASE.md) |
 | **En cada release: zip con todo para jugar en otra Vita** (regla del usuario; uso personal) | [25_ZIP_PARA_OTRA_VITA.md](25_ZIP_PARA_OTRA_VITA.md) |
 | **Dos VPK en cada compilación: el de jugar (usuario) y el de pruebas (IA)** (regla del usuario) | [29_DOS_VPK_JUGAR_Y_PRUEBAS.md](29_DOS_VPK_JUGAR_Y_PRUEBAS.md) |
 | **Jugar en red local de 2 a 4, una consola por jugador** (y cómo probarlo con cuatro Vita3K) | [27_JUGAR_EN_RED_LOCAL.md](27_JUGAR_EN_RED_LOCAL.md) |
