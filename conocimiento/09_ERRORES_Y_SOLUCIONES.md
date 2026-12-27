@@ -291,3 +291,9 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - **NEON:** en ARMv7 gcc no vectoriza `float` sin `-funsafe-math-optimizations`; se activa solo en ese archivo.
 - **Medido en Vita3K, mismo combate:** 0,44-1,00 → 0,28-0,42 ms por frame. En consola, sin medir.
 - **Comprobación:** mezclar un guion fijo con las dos versiones y comparar el PCM byte a byte (`tools/prueba_audio.sh`).
+
+## Parón de ~1 s al entrar en combate y tirones al guardar — AlinaoftheArenaVita, 27-12-2026 🖥️
+- **Causa:** cada imagen se leía de la tarjeta la primera vez que se dibujaba (~14 MB de golpe), y guardar (`sceIoSyncByFd` + renombrar) iba en el hilo principal: 125–225 ms en Vita3K.
+- **Arreglo:** anotar qué imágenes se suben tras varias partidas, leerlas antes en otro hilo y subir una por fotograma en el menú. Guardar en otro hilo, en orden; leer y buscar responden con lo que está en cola (si esperan, el tirón vuelve: el juego comprueba el archivo justo después de guardar); borrar y salir esperan.
+- **Cómo encontrarlo:** anotar los cuadros de más de 20 ms con su reparto (imágenes, objetos creados, guardar, limpieza de memoria).
+- **Ojo:** tras subir una imagen fuera del dibujo hay que olvidar la «textura puesta» que se recuerda. En consola, sin medir.
