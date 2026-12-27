@@ -284,3 +284,10 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 ## Unity: el primer toque en la pantalla se pierde si se venía usando el mando — AlinaoftheArenaVita, 25-12-2026 🖥️
 - **Causa:** con mando el juego pone `Cursor.lockState = Locked` y Unity coloca entonces el puntero fuera de la pantalla.
 - **Arreglo:** en la consola, devolver siempre `None` en `Cursor.lockState`.
+
+## Sonido por encima de 1 ms por frame: el hilo de audio lee el ogg de la tarjeta y mezcla muestra a muestra — FightiesVita, 27-12-2026 🖥️
+- **Arreglo:** el hilo cargador lee el ogg entero a memoria (≤ 4 MB; `ov_open_callbacks` sobre un puntero) y lo que suena a la misma
+  frecuencia, sin cambio de tono ni de volumen, se suma por bloques (`FightiesVita/runner/src/audio.cpp`, `mixTramo`).
+- **NEON:** en ARMv7 gcc no vectoriza `float` sin `-funsafe-math-optimizations`; se activa solo en ese archivo.
+- **Medido en Vita3K, mismo combate:** 0,44-1,00 → 0,28-0,42 ms por frame. En consola, sin medir.
+- **Comprobación:** mezclar un guion fijo con las dos versiones y comparar el PCM byte a byte (`tools/prueba_audio.sh`).
