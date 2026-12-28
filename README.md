@@ -102,3 +102,9 @@ Las fuentes de `recursos/fuentes/` conservan su licencia OFL (ver `LICENCIAS.md`
 | Archivo | Contenido |
 |---|---|
 | [conocimiento/33_TRADUCTOR_DIRECTO_X86_A_VITA.md](conocimiento/33_TRADUCTOR_DIRECTO_X86_A_VITA.md) | 33 · Traductor directo de x86 a la Vita, y cómo comprobar que calcula lo mismo |
+
+### Nuevos / New
+
+| Archivo | Contenido |
+|---|---|
+| [conocimiento/34_LECCIONES_ARREST_OF_A_STONE_BUDDHA.md](conocimiento/34_LECCIONES_ARREST_OF_A_STONE_BUDDHA.md) | 34 · Lecciones de Arrest of a stone Buddha (GameMaker Studio 1.4, bytecode 16, motor de Ringo adaptado) |

@@ -1,0 +1,28 @@
+# 34 · Lecciones de Arrest of a stone Buddha (GameMaker Studio 1.4, bytecode 16, motor de Ringo adaptado)
+
+28-12-2026. Leyenda: ✅ visto en la consola · 🖥️ solo en PC (se indica si es Vita3K) · ⚠️ sin confirmar.
+**Nada de esto se ha probado todavía en una Vita.** Punto de partida: [31_LECCIONES_RINGO_ISHIKAWA](31_LECCIONES_RINGO_ISHIKAWA.md).
+
+## Pasar un motor de GameMaker 2.3 a 1.4 🖥️
+- El `.exe` de Steam puede ser un autoextraíble con el `data.win` dentro. La Vita lo abre sola con `cab_lzx`: no hace falta convertir nada en el PC.
+- `real("")` vale 0 en 1.4 y hay juegos que dependen de ello.
+- Las letras del juego pueden no traer acentos: el menú del port necesita su propia letra (aquí VT323, licencia OFL).
+- Si el juego comprueba Steam antes de dar un logro (`steam_stats_ready`, `steam_initialised`), hay que responder que sí o los logros locales no saltan nunca.
+
+## 60 imágenes en un juego de 30 pasos por segundo 🖥️
+- Se graba lo que dibuja cada paso y se repinta a medio camino entre la posición anterior y la nueva. La lógica no cambia.
+- Un salto de más de 28 puntos en un paso no se suaviza: es un cambio de sitio.
+- Si el personaje anda a 1 punto por paso, el medio punto no cabe en 320×180: hay que pintar la escena a más tamaño (960×540).
+- La misma grabación sirve de fondo para el menú del port: repintarla en cada imagen.
+
+## Trampas de Vita3K 🖥️ Vita3K
+- `glCopyTexSubImage2D` desde la pantalla devuelve **negro** en Vita3K. No demuestra un fallo en la consola, pero repintar evita la duda.
+- La captura hecha desde el propio juego también sale negra: fotografiar la ventana del emulador.
+- Al cerrar el emulador, esperar a que el proceso termine antes de abrir otro.
+- «lto-wrapper failed» sin más explicación puede ser solo un límite de tiempo: la compilación optimizada tarda 4-5 min.
+
+## Probar un juego entero sin jugarlo 🖥️
+- **Jugador automático** dentro del motor (`--piloto`): termina la historia en 20 s en PC y en 47 min en Vita3K. Con ayuda de vida y balas; no demuestra que la dificultad esté bien.
+- **Rutas escritas** (`--ruta`): ir a un lugar, andar hasta un punto, pulsar, esperar y anotar el estado. Cubre lo opcional, que el jugador automático no pisa.
+- **Huella del estado** cada 100 pasos con el azar y el reloj fijos, contra un programa de referencia: demuestra que un cambio no toca la lógica.
+- Los logros pueden darse más tarde de lo esperado (aquí, al volver a la portada): mirar el código antes de creer que fallan.
