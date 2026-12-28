@@ -54,6 +54,7 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 | [conocimiento/27_JUGAR_EN_RED_LOCAL.md](conocimiento/27_JUGAR_EN_RED_LOCAL.md) | 27 · Jugar en red local de 2 a 4 (una consola por jugador) |
 | [conocimiento/28_CHECKPOINT.md](conocimiento/28_CHECKPOINT.md) | 28 · Checkpoint: que otra sesión pueda seguir donde te quedaste |
 | [conocimiento/29_DOS_VPK_JUGAR_Y_PRUEBAS.md](conocimiento/29_DOS_VPK_JUGAR_Y_PRUEBAS.md) | 29 · Dos VPK: uno para jugar y otro para pruebas |
+| [conocimiento/32_REVIVIR_EL_ONLINE_DE_STEAM.md](conocimiento/32_REVIVIR_EL_ONLINE_DE_STEAM.md) | 32 · Revivir el modo en línea original de un juego de Steam, por Wi-Fi |
 
 ### guias/
 
