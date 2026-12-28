@@ -55,7 +55,7 @@ Es un ejemplo, **no una plantilla genérica**: para otro juego hay que cambiar l
 ## Lista antes de publicar
 1. Clon limpio → convertidor → comparar los datos con los que ya funcionan.
 2. Instalar ese VPK en la Vita (o decir en las notas que no se probó).
-3. Ningún archivo del juego, atajo ni arte en el repo; revisión de privacidad ([08](08_EXPORTAR_Y_PUBLICAR.md)).
+3. Ningún archivo del juego ni atajo en el repo (las imágenes del port sí); revisión de privacidad ([08](08_EXPORTAR_Y_PUBLICAR.md)).
 4. README: forma rápida, requisitos, versión exacta del juego y "solo uso personal".
 5. Menú del port sin ventajas si así lo pide el usuario (en Momodora: MENU MODS sin modo dios ni ir a sala) y fuentes
    ([14](14_FUENTES_EN_MODS.md)).

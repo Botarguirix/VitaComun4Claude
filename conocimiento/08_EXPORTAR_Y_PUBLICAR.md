@@ -5,7 +5,7 @@ Guía completa: [../guias/ESTRUCTURA_REPOS.md](../guias/ESTRUCTURA_REPOS.md). Ic
 ## Qué VPK se puede compartir
 | VPK | Contiene | Compartir |
 |---|---|---|
-| Público (intérprete / AOT en consola) | Motor, arte propio, traducción sin el texto original | Sí |
+| Público (intérprete / AOT en consola) | Motor, icono y LiveArea (propios o con arte del juego), traducción sin el texto original | Sí |
 | Personal (AOT de PC) | Código derivado del juego | **Nunca** |
 
 Antes de entregar un VPK, mirar dentro con `unzip -l`: solo `eboot.bin`, `sce_sys/` y archivos propios.

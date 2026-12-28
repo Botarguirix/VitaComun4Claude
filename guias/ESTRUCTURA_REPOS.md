@@ -10,7 +10,6 @@ Plantilla para todos los ports publicados en <https://github.com/Botarguirix> (T
 | Material extraído, convertido o decompilado del juego (`decomp/`, `extracted/`, `data/`, código traducido tipo AOT) | Es derivado del juego |
 | Fragmentos de código decompilado copiados en la documentación | Igual: en los docs se citan nombres de scripts o variables, nunca su código |
 | VPK que lleve código o recursos del juego | Solo se publica el VPK con el motor |
-| Arte del juego para el icono/LiveArea (`sce_sys_personal/`) | Copyright; ver LIVEAREA.md |
 | Partidas, logs, capturas de la consola con datos personales | Privacidad |
 | Credenciales, tokens, `.env`, rutas locales con el nombre de usuario, IP de la consola | Seguridad y privacidad (usar `tools/local.env`, ignorado) |
 | Correo personal en los commits | Usar el correo *noreply* de GitHub (sección 7) |
@@ -35,7 +34,7 @@ El VPK publicado **solo** trae el motor; el usuario aporta su copia legal y la c
 │   ├── PUBLICAR.md        # pasos concretos de publicación y notas del release de este repo
 │   └── (VIABILIDAD.md, NOTAS_*.md)
 ├── <motor>/ o src/ + include/   # código propio del port (CMake)
-│   └── vita/sce_sys/      # icono y LiveArea PROPIOS (sin arte del juego); sce_sys_personal/ ignorado
+│   └── vita/sce_sys/      # icono y LiveArea (pueden llevar arte del juego, 27-12-2026)
 ├── tools/                 # scripts propios: build, deploy, conversión, informes, make_controls.py, make_livearea*.py
 │   └── local.env          # (ignorado) rutas de esta máquina
 ├── tests/                 # pruebas en host si las hay
@@ -112,8 +111,6 @@ Get-FileHash "<ruta de Steam>\<archivo principal>" -Algorithm SHA256
 # Builds, paquetes y binarios
 **/build*/  **/CMakeFiles/  CMakeCache.txt  /dist/  /artifacts/
 *.vpk *.self *.elf *.velf *.exe *.dll *.so *.a *.o *.obj *.bin *.zip
-# Arte personal del juego
-<motor>/vita/sce_sys_personal/
 # Partidas, logs, capturas
 *.dat *.sav *.log *.jpg (salvo docs/)  gmon.out
 # Python
@@ -124,7 +121,7 @@ tools/local.env  .env  .env.*  *.pem  *.key  .claude/  .codex/  .vs/  .vscode/
 
 ## 6. Revisión antes de publicar (obligatoria)
 
-1. `git ls-files`: solo código propio, docs, scripts y el arte original de `sce_sys/`.
+1. `git ls-files`: solo código propio, docs, scripts y las imágenes de `sce_sys/`.
 2. Buscar datos personales **en todo el historial**, no solo en los archivos actuales:
    ```bash
    for p in <usuario_windows> <nombre> <correo> 192.168 "C:/Users" 'C:\\Users'; do git log --all --oneline -S"$p"; done

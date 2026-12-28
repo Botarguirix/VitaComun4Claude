@@ -12,7 +12,7 @@ Leyenda: ✅ visto en la consola · 🖥️ solo en PC · 📄 lo dice la docume
 2. **La lógica se lee o se traduce en la Vita si el juego la trae como datos** (bytecode, Lua, tablas).
 3. **Al PC solo va lo que la Vita no puede hacer:** traducir lógica que ya viene compilada a código máquina, y lo que necesite un
    compilador (gcc de VitaSDK).
-4. El VPK que se comparte no lleva nada del juego: ni datos, ni arte, ni lógica traducida.
+4. El VPK que se comparte no lleva datos ni lógica traducida del juego. El arte del icono y la LiveArea sí puede ir (regla del usuario, 27-12-2026).
 
 ## Tabla para decidir
 
@@ -28,7 +28,7 @@ Leyenda: ✅ visto en la consola · 🖥️ solo en PC · 📄 lo dice la docume
 | C# (.NET) | Depende | Los datos, en la Vita. Las reglas del juego hay que reescribirlas a mano en el motor (DDVita) |
 | Lógica ya compilada: GameMaker **YYC**, C++, IL2CPP | **PC** | Traducirla a C y compilarla. Buscar antes otra edición del juego que traiga bytecode |
 | Versión rápida con AOT de PC (C++ generado + gcc) | **PC** | Es una mejora; la versión compartible debe funcionar sin ella |
-| Icono y LiveArea con arte del juego | **PC** | Van dentro del VPK. El público lleva arte propio o ninguno |
+| Icono y LiveArea con arte del juego | **PC** | Van dentro del VPK, también del público (regla del usuario, 27-12-2026) |
 | Shaders | **Vita** | Los compila `libshacccg.suprx`, que pone el usuario |
 
 ## Cómo saber cuál es tu caso (al empezar el proyecto)

@@ -78,7 +78,7 @@ Leyenda: ★ imprescindible en todos · ○ solo según el proyecto.
 | **FTLVita** | Motor limpio de PSP (**ftl-psp**, de Monk1mmmmm): backend Vita en C++, conversor Python (`convert.py --hd`), script de enlace propio (`ld --verbose` → `vita_gap.ld`) |
 
 ### 7. Publicar
-`gh release create …` (VPK sin datos ni arte del juego), README bilingüe con `docs/controls.png`, `.gitignore` para `local/`, `build/`, `*.PAK`. Ver [guias/ESTRUCTURA_REPOS.md](guias/ESTRUCTURA_REPOS.md).
+`gh release create …` (VPK sin datos del juego), README bilingüe con `docs/controls.png`, `.gitignore` para `local/`, `build/`, `*.PAK`. Ver [guias/ESTRUCTURA_REPOS.md](guias/ESTRUCTURA_REPOS.md).
 
 ---
 

@@ -36,8 +36,8 @@ carga::cerrar();            // antes de cargar el juego: devuelve la memoria
   colgada (en Luna Nights se quedaba en el 3 % un tercio del tiempo).
 - Llamar a `sceKernelPowerTick` en cada vuelta para que la consola no se duerma.
 - Borrar la textura antes de iniciar el dibujo del juego.
-- **La imagen suele ser arte del juego: no va en git ni en un VPK para compartir.** Va en la carpeta de arte personal, ignorada por
-  git. Sin imagen, el código pone un degradado y todo lo demás se ve igual.
+- **La imagen suele ser arte del juego: puede ir en git y en el VPK público** (reglas del usuario, 25 y 27-12-2026).
+  Sin imagen, el código pone un degradado y todo lo demás se ve igual.
 
 ## 2. Pantalla inicial: solo lo necesario
 

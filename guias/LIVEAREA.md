@@ -41,14 +41,16 @@ Composición: el sistema dibuja la puerta (`startup.png`) en el centro del fondo
 
 ## 2. Dos versiones: original y personal
 
+> **Regla del usuario, 27-12-2026:** el arte del juego puede ir en el repositorio y en el VPK público. Ya no hacen falta dos versiones; lo que sigue vale para quien quiera mantenerlas.
+
 | | Original | Personal |
 |---|---|---|
 | Arte | Dibujado por script, **sin nada del juego** | Arte de la copia del usuario (pantalla de título, logo) |
 | Script | `tools/make_livearea.py` | `tools/make_livearea_personal.py <origen>` |
-| Carpeta | `<motor>/vita/sce_sys/` (en git) | `<motor>/vita/sce_sys_personal/` (**en `.gitignore`**) |
-| Va en | El VPK público (Release) | Solo el VPK personal |
+| Carpeta | `<motor>/vita/sce_sys/` (en git) | `<motor>/vita/sce_sys_personal/` (en git o ignorada) |
+| Va en | El VPK público (Release) | El personal o el público |
 
-CMake elige: el VPK público siempre lleva el original; el personal usa `sce_sys_personal/` si existe. En Valdis:
+Ejemplo de Valdis, donde el público lleva el original y el personal usa `sce_sys_personal/` si existe. En Valdis:
 
 ```cmake
 set(SCE_ART ${CMAKE_SOURCE_DIR}/vita/sce_sys)
@@ -71,7 +73,7 @@ En orden de calidad:
 
 Si el icono del `.exe` es más pequeño que 128 px, se escala con `LANCZOS`; si tiene transparencia, se pone sobre un color de fondo sólido antes de cuantizar (la paleta no guarda alfa).
 
-Nunca se suben al repo ni se adjuntan a un Release.
+Pueden subirse al repo e ir en el VPK del Release (regla del usuario, 27-12-2026).
 
 ## 4. Comprobar en la consola
 
