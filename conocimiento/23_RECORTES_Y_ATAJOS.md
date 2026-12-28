@@ -100,3 +100,12 @@ Medido en una Vita a 444/222, misma partida, 0 errores.
 - **Limpieza de memoria del motor de scripts:** en la Vita puede parar el juego 1 s y salta cuando quiere. Subir su umbral y lanzarla solo al estrenar mapa, si la memoria ha crecido.
 - **Rehacer el perfil del compilador (PGO)** después de cambiar bastante código: un 4–6 % menos por imagen y la mitad de imágenes de más de 33 ms, sin tocar el código.
 - **Que la prueba no mienta:** al recorrer mapas, comprobar que el reloj del juego corre. Si un mapa para el juego, los siguientes parecen buenos. Y un tirón justo después de una orden del guion suele ser de la propia prueba.
+
+## Qué ayudó y qué no al apurar el último tramo (CrossCodeVita, 28-12-2026)
+
+Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable, 0 errores.
+- **Atajos de lectura que se quedan viejos:** si el atajo recuerda solo la primera forma de objeto que vio, puede fallar siempre. Que se ponga al día de vez en cuando (1 de cada 16 fallos): 21.400 → 6.300 lecturas lentas por imagen. Con el perfil rehecho, un 6 % menos por imagen.
+- **Tocar una función le hace perder su perfil (PGO) sin avisar:** aquí el cambio salía un 1 % más lento hasta rehacerlo. Se ve compilando con `-Wcoverage-mismatch`.
+- **Programa más pequeño** (sin copias de bucles ni de funciones): igual de rápido y 640 KB menos.
+- **No sirvieron aquí:** LTO (3 % más lento y más grande) y páginas grandes para la memoria (igual).
+- **Partida nueva en cada medida:** repetir con una partida ya usada cambia el recorrido, y parece un fallo de la versión que se mide.
