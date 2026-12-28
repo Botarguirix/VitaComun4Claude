@@ -8,6 +8,8 @@ Medidas en la Vita 76 a 444/222 MHz. Leyenda del [índice](00_INDICE.md): ✅ co
 - ✅ **Perfil del compilador (PGO):** cambiar una función le quita su perfil sin avisar. Mide otra vez las zonas que no tocaste.
 - 🖥️ **Decorado que se estira o se repite:** se recalculaba entero en cada imagen. Escribir solo lo que cambia, y hacerlo en los núcleos libres, quitó un 8 % en las plazas llenas.
 - ✅ **Memoria gráfica llena:** las texturas con paleta (8 bits) se leen bien desde la memoria normal reservada para la gráfica. Mandarlas ahí con `vglAlloc(n, VGL_MEM_RAM)` cuando queda poco sitio deja hueco a los lienzos.
+- ✅ **Limpieza de memoria en motores de JavaScript (quickjs):** cada limpieza repasa todo lo vivo, también lo que nunca se va a soltar. Tres pasos: (1) hacerla solo al estrenar mapa, nunca en mitad del juego; (2) solo si creció bastante; (3) al llegar al título, apartar lo vivo en una lista que ya no se repasa. El tercero quitó un 30–47 % de la pausa (1,9 → 1,2 s en la peor carga). Cuidado: comprobar que las cuentas de referencias y la memoria salen iguales con y sin el cambio.
+- ✅ **Efectos de sonido sin adelantar:** hacerlos sonar con el primer trozo mientras se descomprime el resto bajó el retraso medio de ~230 a ~40 ms, y el peor de 1,6 s a 0,1–0,2 s.
 
 ## Medir sin engañarse
 - **Coordenadas fijas.** Una prueba que busca «el sitio más cargado» sobre la marcha cambia de sitio entre versiones y da mejoras falsas.
