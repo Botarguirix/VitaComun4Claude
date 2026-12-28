@@ -334,3 +334,9 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - Si el juego de GameMaker pinta él mismo `application_surface` con la mezcla puesta, los fundidos dejan transparencia en el lienzo y se ven más oscuros.
   Un repintado directo a pantalla (imágenes intermedias) debe multiplicar al final por ese alfa (`GL_ZERO, GL_DST_ALPHA`). En PC, pedir `SDL_GL_ALPHA_SIZE 8`.
 - Para hallar un cierre sin mensaje: apuntar cada evento con registro inmediato. Aquí señaló el dibujo exacto tras descartar sonido y archivos.
+
+## Fading Afternoon: imágenes intermedias y pruebas por órdenes (28-12-2026, PC y Vita3K)
+- **Letras o piezas que saltan un instante en las imágenes intermedias.** Causa: emparejar por orden las piezas de dos pasos; si cambia cuántas hay, se cruzan. Arreglo: emparejar por dueño y dibujo; si el número cambia, la más cercana; y la que no tiene pareja sigue a su dueño. El texto necesita identidad propia (cadena + letra).
+- **Órdenes en vivo.** Una carpeta con un archivo `orden` que el juego lee, ejecuta y contesta con `listo` permite jugar por tramos sin reiniciar: botones, leer o cambiar variables y llamar a funciones del juego. Sirve igual en Vita3K, porque la carpeta `ux0:data` se ve desde el PC. Solo en el VPK de pruebas.
+- **Botones al azar con semilla.** Encuentra escenas raras y se puede repetir exactamente. Antes de arreglar lo raro, mirar si lo manda el código del juego: puede ser un fallo del original.
+- **Lentitud repentina.** Mirar la carga del PC antes de buscarla en el port: con otras sesiones trabajando, pintar pasó de 1 ms a más de 1 s.
