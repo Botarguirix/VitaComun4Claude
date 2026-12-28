@@ -26,3 +26,14 @@
 - **Rutas escritas** (`--ruta`): ir a un lugar, andar hasta un punto, pulsar, esperar y anotar el estado. Cubre lo opcional, que el jugador automático no pisa.
 - **Huella del estado** cada 100 pasos con el azar y el reloj fijos, contra un programa de referencia: demuestra que un cambio no toca la lógica.
 - Los logros pueden darse más tarde de lo esperado (aquí, al volver a la portada): mirar el código antes de creer que fallan.
+
+## En la Vita de verdad (28-12-2026, PCH-2000) ✅
+- **Las páginas en 8 bits con paleta cuestan GPU, no solo memoria.** Con el reloj normal (333 MHz, GPU a 111) la escena a 960×540 iba a 16-20 imágenes por segundo con el procesador al 25 %. Vita3K no lo enseña. Lo que lo arregló, midiendo cada paso:
+  1. Calcular la celda de la paleta en los **vértices** y no en cada punto: partir cada pieza por celdas de 64×64 (`gfx.cpp`, `parte()`). Imagen idéntica. De ~400 imágenes perdidas de cada 600 a 4-183.
+  2. Pintar la escena a **×2** en vez de ×3: basta para el medio punto que piden las imágenes intermedias. Llega a 60 en casi todo.
+  3. No pintar las celdas vacías y pintar **sin mezcla** las macizas: la GPU de la Vita se ahorra sola lo que queda tapado detrás.
+  4. Si en el paso no se ha movido nada, volver a enseñar la escena ya pintada.
+- Comparar siempre contra la imagen anterior: 79 capturas de toda la historia, cero diferencias en 1 y 3.
+- **Un salto en una música (retomar partida) no debe hacerse con el cerrojo del mezclador:** leer la tarjeta paró todo el sonido 44 ms. Callar solo esa voz y saltar sin cerrojo.
+- `sceDisplayGetVcount` es de 16 bits: al dar la vuelta, las restas salen negativas. Recortar con `& 0xffff`.
+- La primera preparación tarda 3 min 9 s con el reloj normal (138 s sacar los archivos del `.exe`, 36 s las imágenes). Copiar el `.exe` de 110 MB por WiFi, 2-9 min.
