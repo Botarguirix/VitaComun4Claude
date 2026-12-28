@@ -38,3 +38,7 @@
 - `sceDisplayGetVcount` es de 16 bits: al dar la vuelta, las restas salen negativas. Recortar con `& 0xffff`.
 - La primera preparación tarda 3 min 9 s con el reloj normal (138 s sacar los archivos del `.exe`, 36 s las imágenes). Copiar el `.exe` de 110 MB por WiFi, 2-9 min.
 - **LiveArea medida en la consola (estilo a1):** el botón tapa del fondo x 280-560, y 136-303; los accesos de arriba llegan hasta y 65. El título va mejor abajo. Para verla nueva: despegar la esquina con `touch swipe --panel front` y tocar el icono (un `swipe` de 1 punto hace de toque).
+
+## Herramienta del VPK personal sin instalar nada ✅
+Si el VPK es solo el motor, basta un `.bat` con PowerShell 5.1 (viene en Windows): `tools/personal/` de [ABuddhaVita](https://github.com/Botarguirix/ABuddhaVita). Busca la copia en Steam, comprueba el SHA-256, cambia las imágenes del VPK (PNG de 8 bits hecho a mano) y deja la carpeta para la consola. Su VPK se instaló y arrancó en la Vita. El `.ps1` necesita BOM para los acentos y el `.bat`, CRLF.
+Antes de publicar, compilar desde una copia limpia (`git archive`): aquí salió el mismo `eboot.bin`, byte a byte.
