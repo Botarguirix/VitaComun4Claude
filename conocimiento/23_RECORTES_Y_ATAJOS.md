@@ -92,3 +92,11 @@ Si manda la lógica [CPU-bound], el paso 6 no ayuda. Si manda la GPU [GPU-bound]
 - **Resultado en la Vita a 444/222:** ciudad de Rhombus, con 10–30 % de imágenes de más de 33 ms, 1 mostrada tarde de 400.
 - **Medir lo que se ve:** contar los refrescos entre imágenes mostradas, no solo los ms de cálculo.
 - **Coste:** hasta una imagen más de retraso en los botones (~33 ms).
+
+## Cuatro cosas que bajan tirones sin recortar nada (CrossCodeVita, 27-12-2026)
+
+Medido en una Vita a 444/222, misma partida, 0 errores.
+- **Almacén de efectos ya construidos:** si el juego reutiliza partículas pero vacía esa reserva en cada mapa, el primer golpe fuerte las construye todas de cero. Construirlas (sin datos) con la pantalla en negro: golpe fuerte de 71 a 59 ms; cuesta 53 ms por mapa. Restaurar el contador de objetos para que la partida no cambie.
+- **Limpieza de memoria del motor de scripts:** en la Vita puede parar el juego 1 s y salta cuando quiere. Subir su umbral y lanzarla solo al estrenar mapa, si la memoria ha crecido.
+- **Rehacer el perfil del compilador (PGO)** después de cambiar bastante código: un 4–6 % menos por imagen y la mitad de imágenes de más de 33 ms, sin tocar el código.
+- **Que la prueba no mienta:** al recorrer mapas, comprobar que el reloj del juego corre. Si un mapa para el juego, los siguientes parecen buenos. Y un tirón justo después de una orden del guion suele ser de la propia prueba.
