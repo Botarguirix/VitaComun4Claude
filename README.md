@@ -108,6 +108,7 @@ Las fuentes de `recursos/fuentes/` conservan su licencia OFL (ver `LICENCIAS.md`
 | Archivo | Contenido |
 |---|---|
 | [conocimiento/34_LECCIONES_ARREST_OF_A_STONE_BUDDHA.md](conocimiento/34_LECCIONES_ARREST_OF_A_STONE_BUDDHA.md) | 34 · Lecciones de Arrest of a stone Buddha (GameMaker Studio 1.4, bytecode 16, motor de Ringo adaptado) |
+| [conocimiento/38_PANTALLA_FIJA_CONTROLES_Y_BOTONES.md](conocimiento/38_PANTALLA_FIJA_CONTROLES_Y_BOTONES.md) | 38 · Pantalla fija, controles de la Vita y botones con su nombre correcto |
 
 ### Nuevos / New
 

@@ -20,6 +20,7 @@ Reglas y conocimiento comunes: `../_VitaComun/PROMPT_INICIO.md` y `../_VitaComun
 - **Conversión de archivos**: la hace el VPK o la propia Vita a partir de los originales copiados tal cual (caché en la consola); ningún conversor de PC cuyo resultado vaya a la Vita o al VPK. Excepción: el código traducido (VPK personal). Ver `../_VitaComun/conocimiento/16_CONVERTIDOR_EN_PC.md`.
 - Lo más fiel posible al original; 60 fps; RAM < 381 MiB (DMR), VRAM < 112 MiB, informadas en cada build; audio < 1 ms por frame.
 - Relojes 500/222 MHz: los sube el usuario (avisar de calor y desgaste). 4 núcleos con CapUnlocker.
+- Resolución fija y sin opciones de pantalla; controles y avisos con los botones de la Vita; táctil delantero, trasero y giro según el juego. Ver `../_VitaComun/conocimiento/38_PANTALLA_FIJA_CONTROLES_Y_BOTONES.md`.
 - Logs de rendimiento y error con `[CPU-bound]`/`[GPU-bound]`/`[VMEM-bound]`/`[RAM-bound]`/`[bandwidth-bound]` y la causa.
 - Nunca decir "funciona" sin haberlo visto en la Vita; lista ✅/🖥️/⬜ en el roadmap.
 - Pedir permiso antes de descargar (nombre, origen, tamaño), antes de commit/push y antes de tocar `ur0:tai/config.txt`.
