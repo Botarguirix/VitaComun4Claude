@@ -42,6 +42,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | **Dos VPK en cada compilación: el de jugar (usuario) y el de pruebas (IA)** (regla del usuario) | [29_DOS_VPK_JUGAR_Y_PRUEBAS.md](29_DOS_VPK_JUGAR_Y_PRUEBAS.md) |
 | **Jugar en red local de 2 a 4, una consola por jugador** (y cómo probarlo con cuatro Vita3K) | [27_JUGAR_EN_RED_LOCAL.md](27_JUGAR_EN_RED_LOCAL.md) |
 | **Revivir el modo en línea original de un juego de Steam, por Wi-Fi** (Fighties; con notas para Rivals of Aether) | [32_REVIVIR_EL_ONLINE_DE_STEAM.md](32_REVIVIR_EL_ONLINE_DE_STEAM.md) |
+| **Traductor directo de x86 a la Vita (sin compilador) y cómo comprobar que calcula lo mismo con un ARM simulado** (Fighties; **aviso de fallo para Rivals**) | [33_TRADUCTOR_DIRECTO_X86_A_VITA.md](33_TRADUCTOR_DIRECTO_X86_A_VITA.md) |
 | **Qué se adjunta en cada release: solo las herramientas para usar los originales, o el VPK que las incluya** (regla del usuario) | [30_QUE_LLEVA_CADA_RELEASE.md](30_QUE_LLEVA_CADA_RELEASE.md) |
 | **Empezar un port: prompt de arranque, plantilla y script** | [../PROMPT_INICIO.md](../PROMPT_INICIO.md) |
 | **Cambiar VitaComun desde cualquier PC o proyecto: los cambios se SUMAN, nunca se pisan** (git pull antes, `sincronizar_repo.py` mezcla) | [../PROMPT_INICIO.md#trabajar-en-varios-pc](../PROMPT_INICIO.md#trabajar-en-varios-pc) |

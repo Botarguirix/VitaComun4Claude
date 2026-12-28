@@ -322,3 +322,8 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - **También:** mezclar a la frecuencia de los sonidos del juego (44 100 Hz) en vez de remuestrear a 48 000 con la muestra más
   cercana; dar a la salida margen para los picos de la mezcla del juego (en ESA, bloque de 1024 muestras, 23 ms).
 - Código de referencia: `EnviromentalStationAlphaVita/runtime/xaudio2.c` y `audio_out_vita.c`.
+
+## Código traducido que arranca bien pero elige otra opción del menú: un decimal a entero borra la comparación — FightiesVita, 27-12-2026 🖥️
+- **Síntoma:** ningún error en el registro; con los mismos botones, la versión nueva acaba en otra pantalla.
+- **Causa:** `h_cvtt` (traductor directo de RivalsVita, copiado) pisa r9, donde se guardaba el resultado de la comparación anterior.
+- **Arreglo y forma de encontrarlo:** [33_TRADUCTOR_DIRECTO_X86_A_VITA.md](33_TRADUCTOR_DIRECTO_X86_A_VITA.md). **RivalsVita tenía el mismo código ese día.**

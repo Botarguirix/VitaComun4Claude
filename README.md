@@ -96,3 +96,9 @@ Las fuentes de `recursos/fuentes/` conservan su licencia OFL (ver `LICENCIAS.md`
 | [guias/LOGROS_LOCALES.md](guias/LOGROS_LOCALES.md) | Logros locales en los ports de PS Vita |
 | [guias/RENDIMIENTO_60FPS.md](guias/RENDIMIENTO_60FPS.md) | Rendimiento: recortes permitidos para llegar a 60 fps |
 | [guias/TELETRANSPORTE_Y_RECORRIDO_DE_SALAS.md](guias/TELETRANSPORTE_Y_RECORRIDO_DE_SALAS.md) | Teletransporte y recorrido de salas (todas las salas, una por una) |
+
+### Nuevos / New
+
+| Archivo | Contenido |
+|---|---|
+| [conocimiento/33_TRADUCTOR_DIRECTO_X86_A_VITA.md](conocimiento/33_TRADUCTOR_DIRECTO_X86_A_VITA.md) | 33 · Traductor directo de x86 a la Vita, y cómo comprobar que calcula lo mismo |
