@@ -1,0 +1,21 @@
+# 37 — Lecciones de CrossCode (JavaScript traducido a C++, medido el 28-12-2026)
+
+Medidas en la Vita 76 a 444/222 MHz. Leyenda del [índice](00_INDICE.md): ✅ consola · 🖥️ PC · ⚠️ sin confirmar.
+
+## Rendimiento
+- ✅ **Mira la carga de los cuatro núcleos desde el arranque.** Un núcleo «auxiliar» iba al 95 % durante unos 40–60 s: se descomprimían ~650 sonidos pedidos al arrancar aunque solo cabían 20 MB. Se tiraban unos para meter otros. Al adelantar solo lo que cabe, y a medio ritmo, bajó a 5–16 % y el hilo del juego ganó hasta un 5 % (la memoria se comparte entre núcleos).
+- ✅ **Mezclador de sonido:** posición en coma fija 32.32 y de 4 en 4 con NEON: de 1,29 a 0,61 ms por imagen con 10 voces. Compáralo con una versión sencilla al arrancar y escribe la diferencia en el registro (aquí, 0,23 de 32767).
+- ✅ **Perfil del compilador (PGO):** cambiar una función le quita su perfil sin avisar. Mide otra vez las zonas que no tocaste.
+- 🖥️ **Decorado que se estira o se repite:** se recalculaba entero en cada imagen. Escribir solo lo que cambia, y hacerlo en los núcleos libres, quitó un 8 % en las plazas llenas.
+- ✅ **Memoria gráfica llena:** las texturas con paleta (8 bits) se leen bien desde la memoria normal reservada para la gráfica. Mandarlas ahí con `vglAlloc(n, VGL_MEM_RAM)` cuando queda poco sitio deja hueco a los lienzos.
+
+## Medir sin engañarse
+- **Coordenadas fijas.** Una prueba que busca «el sitio más cargado» sobre la marcha cambia de sitio entre versiones y da mejoras falsas.
+- **La misma zona al principio y pasado un minuto.** Si difiere, hay trabajo de arranque estorbando.
+- **El registro, en otro hilo.** Escribir en la tarjeta desde el hilo del juego provocaba esperas de hasta 550 ms que parecían del juego.
+- **Partida nueva en cada medida.** Con una ya usada, el recorrido cambia.
+- **Comparar fotos byte a byte** entre la versión vieja y la nueva en PC, además del estado de la partida: pilla errores de dibujo que el estado no ve.
+- **Censo de mapas en PC** antes de elegir qué medir: las zonas pesadas no eran las que parecían.
+
+## Herramienta del VPK personal
+- Pruébala en una **copia limpia** del proyecto: aparecieron dos fallos (funciones que solo existían en archivos privados e imágenes que nadie generaba) que en la carpeta de trabajo no se veían.

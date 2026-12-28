@@ -120,3 +120,9 @@ Las fuentes de `recursos/fuentes/` conservan su licencia OFL (ver `LICENCIAS.md`
 | Archivo | Contenido |
 |---|---|
 | [conocimiento/36_RELEASE_VPK_PUBLICO_HERRAMIENTA_Y_README.md](conocimiento/36_RELEASE_VPK_PUBLICO_HERRAMIENTA_Y_README.md) | 36 · Cada release: VPK público, herramienta del VPK personal y README al día |
+
+### Nuevos / New
+
+| Archivo | Contenido |
+|---|---|
+| [conocimiento/37_LECCIONES_CROSSCODE.md](conocimiento/37_LECCIONES_CROSSCODE.md) | 37 — Lecciones de CrossCode (JavaScript traducido a C++, medido el 28-12-2026) |
