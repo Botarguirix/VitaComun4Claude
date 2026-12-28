@@ -84,3 +84,15 @@ Qué hay / What is here: hardware medido, entorno y herramientas, decompilación
 
 ## Licencias / Licenses
 Las fuentes de `recursos/fuentes/` conservan su licencia OFL (ver `LICENCIAS.md`). El resto es documentación y scripts de uso libre; los programas de terceros (VitaSDK, vitaGL, JPEXS, UTMT, stb…) tienen sus propias licencias.
+
+### Nuevos / New
+
+| Archivo | Contenido |
+|---|---|
+| [conocimiento/20_PSVITAALIVE_CATALOGO.md](conocimiento/20_PSVITAALIVE_CATALOGO.md) | 20 · PSVitaAlive: la ficha JSON de un port (catálogo de apps) |
+| [conocimiento/24_LECCIONES_VAGANTE.md](conocimiento/24_LECCIONES_VAGANTE.md) | 24 · Lecciones de Vagante (motor propio en C++ sobre los datos del juego) |
+| [conocimiento/30_QUE_LLEVA_CADA_RELEASE.md](conocimiento/30_QUE_LLEVA_CADA_RELEASE.md) | 30 · Qué lleva cada release en GitHub |
+| [conocimiento/31_LECCIONES_RINGO_ISHIKAWA.md](conocimiento/31_LECCIONES_RINGO_ISHIKAWA.md) | 31 · Lecciones de The friends of Ringo Ishikawa (GameMaker 2.3+, bytecode 17, runner propio) |
+| [guias/LOGROS_LOCALES.md](guias/LOGROS_LOCALES.md) | Logros locales en los ports de PS Vita |
+| [guias/RENDIMIENTO_60FPS.md](guias/RENDIMIENTO_60FPS.md) | Rendimiento: recortes permitidos para llegar a 60 fps |
+| [guias/TELETRANSPORTE_Y_RECORRIDO_DE_SALAS.md](guias/TELETRANSPORTE_Y_RECORRIDO_DE_SALAS.md) | Teletransporte y recorrido de salas (todas las salas, una por una) |

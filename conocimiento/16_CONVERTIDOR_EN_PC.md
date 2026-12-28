@@ -108,3 +108,23 @@ del `.exe`. Mensajes de error que dicen qué copiar y dónde.
 
 ⚠️ La barra de progreso del sistema (`sceMsgDialog`) corta el texto a unas 4 líneas y pone «...»: título de 2 líneas como mucho
 para que se vea la línea de detalle (archivo, porcentaje).
+
+## Historia: la regla del 20-12-2026
+
+> **Vigente desde el 25-12-2026:** manda la regla de [24](24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md): la Vita convierte siempre que pueda y el convertidor de PC se permite para lo que ella no puede hacer. Esto es lo que decía la anterior, más estricta.
+
+> ## Regla (20-12-2026, pedida por el usuario): **la conversión de archivos la hace el VPK o la propia Vita, con los archivos originales**
+> - Todo archivo del juego que haya que convertir (texturas, sonido, mapas, fuentes, vídeo, tablas…) lo
+>   convierte **el propio VPK o la propia Vita**, al primer arranque o al cargarlo, **a partir de los archivos originales** que la
+>   persona copia **tal cual** a la consola.
+> - **Prohibido:** un conversor de PC cuyo resultado se copie a la Vita o se meta en el VPK (carpetas tipo `para_la_vita/`,
+>   `.gxt`/`.pak` generados en el PC), y repartir archivos convertidos.
+> - **Cómo cumplirla:** el runner convierte con una **caché** en `ux0:data/<juego>/cache/` (se regenera si falta o si cambia el
+>   hash del original), con progreso en pantalla; la caché es de cada persona y no se comparte.
+> - **Única excepción reconocida: el código ejecutable.** Traducir o recompilar la lógica (AOT, recompilación estática) necesita
+>   el compilador en el PC y no cabe en la Vita. Ese VPK lleva código derivado del juego: **uso personal, nunca se publica** (tabla de
+>   abajo). Aun así, el traductor lee el ejecutable original de cada persona y no se reparte nada traducido.
+> - Si un formato no se puede convertir en la Vita en un tiempo razonable, **preguntar al usuario antes de decidir** otra cosa.
+>
+> Esto **sustituye** al paso 6 de la lista de abajo ("Datos: convierte y deja todo en `work/para_la_vita/`"): ese paso pasa a ser
+> "copiar los originales tal cual". Lo demás de este documento (traducir el código en el PC, hash de la versión, clon limpio) sigue igual.

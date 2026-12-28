@@ -60,9 +60,16 @@ Tiempos orientativos (Valdis): ~35–40 s desde lanzar hasta la intro. Cada orde
 - **Nunca `fs trash` sobre una ruta que se vaya a reutilizar** (actúa tarde y borra el archivo nuevo: se perdieron partidas dos veces). `fs move` no sobrescribe. `fs download` puede devolver una copia vieja: verificar con `fs list`.
 - No leer el log con el juego abierto (bloquea su escritura).
 - No regenerar ni borrar configuraciones de emparejamiento existentes.
-- Con la pantalla apagada el juego se congela (vitaGL espera a la pantalla).
+- Con la pantalla apagada el juego se congela (vitaGL espera a la pantalla). Con botones simulados dentro del motor la consola la apaga sola: mandar `screen on` cada 6 s mientras se mide ([31](31_LECCIONES_RINGO_ISHIKAWA.md)).
 - El agente no puede suspender la consola ni pulsar el botón PS.
 
 - **Subir a una ruta existente un archivo del mismo tamaño puede dejar el contenido anterior** (VaganteVita, 17-12: un `config.ini`
   con `dxt = 1` llegó como `dxt = 0`). Para pruebas, subir archivos con nombre nuevo (`modo-<etiqueta>.cfg`) en vez de reescribir
   uno fijo, y comprobar lo que leyó el juego en su registro.
+
+## Permisos de archivos (ACL) · ESA, 17-12-2026 ✅
+- Un `fs upload` grande a `ux0:data/<carpeta>` puede subir todos los bytes y fallar al verificar con *"Denied by file policy … code -4"* (un `.exe` de 8 MB pasó; el `Assets.dat` de 42 MB, no).
+- Arreglo: `acl request --timeout 120 ux0:data/<carpeta>` → el usuario pulsa OK en la consola → `"state":"approved","persistent":true`. Vale para toda la carpeta y queda guardado.
+- Si responde `busy` justo después del fallo, esperar ~15 s (la consola sigue con la verificación) y repetir.
+- Pedirlo al crear el proyecto, junto al emparejamiento, para no cortar la primera subida de datos.
+- El emparejamiento puede fallar varias veces con *"Remote end closed connection"* aunque el 8847 esté abierto; en ESA entró al reintentar con la consola en la pantalla de inicio y VitaShell cerrado.
