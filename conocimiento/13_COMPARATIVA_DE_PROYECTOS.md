@@ -14,6 +14,7 @@ cuadra, vale el ROADMAP del proyecto.
 | NEO Scavenger | Flash (AS3) | Traductor AS3 → C++ | ✅ 59,9 fps en menú y mapa; tirones del recolector |
 | FTL: Faster Than Light | C++ (ftl-psp, motor limpio de PSP) | Backend Vita sobre el motor existente | ✅ 60 fps; falta partida completa ([17](17_LECCIONES_FTLVITA.md)) |
 | Sea Salt | GMS 2, bytecode 17 | Runner propio + código nativo | 🖥️ en PC; en la Vita se quedó en negro en el menú |
+| The friends of Ringo Ishikawa | GMS 2.3+, bytecode 17 | Runner propio + atajos nativos | ✅ 0.1.3 publicada, ~60 fps con mandos automáticos; falta una partida entera ([31](31_LECCIONES_RINGO_ISHIKAWA.md)) |
 | Vagante | C++ propio (SFML + OpenGL + OpenAL), x86 con PDB completo | Estudio (14-12): traducir el `.exe` como Rivals, con 12× menos código | Viable, riesgo medio; 60 probable en 1 jugador ⚠️ |
 | 12 is Better Than 6 | GMS 1.4, bytecode 16 | Estudio | Buen candidato; riesgo: 90 pasos/s |
 | Dead Estate | GameMaker moderno, bytecode 17 | Estudio | Posible, difícil |

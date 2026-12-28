@@ -60,7 +60,7 @@ Tiempos orientativos (Valdis): ~35–40 s desde lanzar hasta la intro. Cada orde
 - **Nunca `fs trash` sobre una ruta que se vaya a reutilizar** (actúa tarde y borra el archivo nuevo: se perdieron partidas dos veces). `fs move` no sobrescribe. `fs download` puede devolver una copia vieja: verificar con `fs list`.
 - No leer el log con el juego abierto (bloquea su escritura).
 - No regenerar ni borrar configuraciones de emparejamiento existentes.
-- Con la pantalla apagada el juego se congela (vitaGL espera a la pantalla).
+- Con la pantalla apagada el juego se congela (vitaGL espera a la pantalla). Con botones simulados dentro del motor la consola la apaga sola: mandar `screen on` cada 6 s mientras se mide ([31](31_LECCIONES_RINGO_ISHIKAWA.md)).
 - El agente no puede suspender la consola ni pulsar el botón PS.
 
 - **Subir a una ruta existente un archivo del mismo tamaño puede dejar el contenido anterior** (VaganteVita, 17-12: un `config.ini`
