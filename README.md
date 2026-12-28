@@ -108,3 +108,9 @@ Las fuentes de `recursos/fuentes/` conservan su licencia OFL (ver `LICENCIAS.md`
 | Archivo | Contenido |
 |---|---|
 | [conocimiento/34_LECCIONES_ARREST_OF_A_STONE_BUDDHA.md](conocimiento/34_LECCIONES_ARREST_OF_A_STONE_BUDDHA.md) | 34 · Lecciones de Arrest of a stone Buddha (GameMaker Studio 1.4, bytecode 16, motor de Ringo adaptado) |
+
+### Nuevos / New
+
+| Archivo | Contenido |
+|---|---|
+| [conocimiento/35_HERRAMIENTA_DEL_VPK_PERSONAL.md](conocimiento/35_HERRAMIENTA_DEL_VPK_PERSONAL.md) | 35 · Cada port sube su herramienta para hacer el VPK personal |
