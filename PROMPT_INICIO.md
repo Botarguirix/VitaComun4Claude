@@ -24,7 +24,7 @@ Antes de nada lee, en este orden:
   4. CLAUDE.md y docs/ROADMAP.md de este proyecto
 Sigue las reglas del repo VitaComun4Claude. Hazlo lo más fiel posible al original y recorta solo lo necesario para llegar a 60 fps
 (los recortes, desactivables y anotados en el ROADMAP).
-Consola: usa la Vita <CONSOLA>, resérvala antes (herramientas/vita/vita_reserva.sh) y comprueba con "system snapshot" que es ella.
+Consola: usa la Vita <CONSOLA>, toma antes su turno (guias/TURNOS_DE_VITAS.md: ../VitaTurnos/turnos.sh y herramientas/vita/vita_reserva.sh) y comprueba con "system snapshot" que es ella.
 Empieza por el informe de viabilidad (docs/VIABILIDAD.md): motor y versión, tamaño del código, texturas frente a 112 MiB de VRAM,
 camino recomendado con sus riesgos. No pares hasta terminar; si te quedas sin algo que solo yo puedo hacer, dímelo claro.
 ```
@@ -108,7 +108,7 @@ Every performance or error log line must say what is bound and what is not, in b
 | Verdad | Nunca "funciona" sin verlo en la Vita. Lista ✅ consola · 🖥️ solo PC · ⬜ sin probar | [06](conocimiento/06_PRUEBAS_Y_VERIFICACION.md) |
 | Permisos | Pedir permiso antes de descargar (nombre, origen, tamaño), antes de commit/push y antes de tocar `ur0:tai/config.txt` | [01](conocimiento/01_ARRANQUE_DE_PROYECTO.md) |
 | Relojes | Los sube el usuario con PSVshell; avisar de calor y desgaste | [05](conocimiento/05_HARDWARE_Y_RENDIMIENTO.md) |
-| Consolas | Reservar antes (`herramientas/vita/vita_reserva.sh`), un solo cliente del agente a la vez, `system snapshot` (IP y `foreground`) antes de instalar | [07](conocimiento/07_VITA_AGENT_RAPIDO.md) |
+| Consolas | Tomar turno antes en el repo privado `VitaTurnos` y reservar también aquí (`herramientas/vita/vita_reserva.sh`), ver [TURNOS](guias/TURNOS_DE_VITAS.md), un solo cliente del agente a la vez, `system snapshot` (IP y `foreground`) antes de instalar | [07](conocimiento/07_VITA_AGENT_RAPIDO.md) |
 | Pruebas | Arnés de PC primero; huellas deterministas para cada optimización; las herramientas de prueba no se tiran (acaban en el menú de trucos) | [06](conocimiento/06_PRUEBAS_Y_VERIFICACION.md) |
 | Publicar | Decidir al empezar qué se podrá publicar (convertidor en PC); VPK público solo con el motor; correo *noreply*; README bilingüe | [16](conocimiento/16_CONVERTIDOR_EN_PC.md), [08](conocimiento/08_EXPORTAR_Y_PUBLICAR.md) |
 | Fuentes | Menú MODS con fuentes OFL de `recursos/fuentes/` (obligatorio en ports nuevos) | [14](conocimiento/14_FUENTES_EN_MODS.md) |
