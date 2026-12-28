@@ -1,7 +1,7 @@
 # 32 · Revivir el modo en línea original de un juego de Steam, por Wi-Fi
 
-Sacado de Fighties (27-12-2026) y pensado para reutilizarlo en **Rivals of Aether**. Todo lo de aquí es 🖥️ (PC y Vita3K): sin probar
-en consolas reales. Complementa a [27_JUGAR_EN_RED_LOCAL.md](27_JUGAR_EN_RED_LOCAL.md), que explica la otra forma (solo viajan los botones).
+Sacado de Fighties (27-12-2026) y pensado para reutilizarlo en **Rivals of Aether**. Visto ✅ entre dos Vitas (27-12)
+y 🖥️ con 3 y 4 jugadores. Complementa a [27_JUGAR_EN_RED_LOCAL.md](27_JUGAR_EN_RED_LOCAL.md), que explica la otra forma (solo viajan los botones).
 
 ## La idea
 
@@ -62,4 +62,12 @@ puede aprovechar, sin comprobar todavía en Rivals:
 - PC: 2, 3 y 4 copias en el mismo combate, moviéndose y golpeándose, con las mismas vidas en pantalla. Con 5 y 10 % de pérdida, sigue.
 - SURVIVAL en línea con 2 copias. Se va un invitado: el combate acaba en resultados. Se va el anfitrión: «CONNECTION ERROR» y vuelta al menú.
 - Vita3K: 2 y 4 copias en el mismo combate.
-- Falta: Vitas reales, y el coste de los envíos en ellas.
+- ✅ Dos Vitas (444/222 MHz): se encuentran solas y juegan. Anfitrión 59-61 FPS; invitado 60, con dos segundos a 46. El invitado gasta más en dibujar (10 ms
+  frente a 5): lee los mensajes ahí. El anfitrión no nota los envíos (unos 70 por segundo, 25-32 KB/s).
+- Falta: 3 y 4 Vitas, y el aviso sin Wi-Fi.
+
+## Al probar en la consola
+
+- Con la pantalla apagada el juego se congela pero el sonido sigue: parece un cuelgue. Mandar `screen on` cada 7 s.
+- Subir cada VPK con un nombre nuevo: si se reutiliza uno mandado a la papelera, la instalación falla con `0x80010002`.
+- Guardar una foto baja ese segundo a 47-51 FPS: medir sin fotos.
