@@ -11,7 +11,7 @@ y actuales cuyo VPK lleve código o datos derivados del juego.
 |---|---|---|
 | Solo el runner; el juego se lee o se traduce en la consola | Sí, revisando lo que va dentro | VPK + guía para copiar los datos |
 | Lógica traducida en el PC (AOT de PC, YYC traducido) | **No** | Código del port + convertidor |
-| Arte del juego (icono, LiveArea, fichas) | **No** | Que el convertidor lo genere, o dejarlo sin arte |
+| Arte del juego (icono, LiveArea, fichas) | Sí (regla del usuario, 27-12-2026) | También puede generarlo el convertidor |
 
 Antes de decidir, mirar dentro con `unzip -l`. Quitar las imágenes no arregla un `eboot.bin` con lógica traducida.
 No somos abogados: esto evita repartir archivos del juego; el permiso de los dueños es otra cosa y solo lo dan ellos.
