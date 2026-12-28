@@ -47,3 +47,10 @@ Antes de publicar, compilar desde una copia limpia (`git archive`): aquí salió
 - FreeType leyendo un `.ttf` de 10 MB desde la tarjeta daba 0,15-0,2 s por texto y hasta 1,4 s en el menú. Leerlo entero a memoria (`FT_New_Memory_Face`) y subir a la textura todas las letras de un texto de una vez lo quita. Leer con `setvbuf(f,nullptr,_IONBF,0)`: 0,8 s en vez de 3,4.
 - `vita-agent fs upload` del mismo archivo a la misma ruta responde `verified: true` **sin volver a copiarlo**, aunque la carpeta se haya movido. Subir con un nombre nuevo y moverlo después.
 - Hacer fotos no quita imágenes por segundo de forma apreciable: antes de culparlas, repetir la prueba sin ellas.
+
+## Imágenes que se saltan por muy poco (28-12-2026, PCH-2000, 333/222) ✅
+- **Una imagen perdida cada 3 s, siempre al mismo ritmo, es la GPU pasándose un 0,5 %**, no un tirón. Señal: el «dibujo» de la CPU se bloquea justo un refresco. Se confirma repintando a menor resolución: si deja de perder, es la GPU.
+- **Recortar las celdas mixtas de 64×64 por bloques de 16×16** (vacíos fuera, macizos sin mezcla) bajó el dibujo del parque de 17,5 a unos 10 ms. Imagen idéntica.
+- **Piezas escaladas (paredes hechas de tiras de 1 punto):** también se pueden partir por celdas de paleta, con dos cuidados: el corte va al borde de píxel que deja cada centro en su celda, y si el corte cae casi en un centro, la textura se mete 0,04 puntos. Sin lo segundo salían puntos sueltos de otro color **en la Vita**, que en PC casi no se ven: ampliar una foto de la consola.
+- **Al quitar trabajo a la GPU puede asomar la CPU.** Partir las tiras empeoró el giro (35 → 41 perdidas) hasta abaratarlo: camino propio para tiras, cortes compartidos, nada fuera de pantalla, sin `floorf`/`ceilf`/`memcmp`. Medir por paso, no la media: solo la segunda mitad del giro se pasaba (17,5 ms de 16,7).
+- **Intérprete:** juntar «número + conversión», «variable local + cuenta» y «número + cuenta» en una orden, dejando las originales en su sitio para los saltos (`vm.cpp`, `junta()`). La lógica sale idéntica con la huella del estado.
