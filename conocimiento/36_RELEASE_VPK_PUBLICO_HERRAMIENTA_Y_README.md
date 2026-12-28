@@ -10,6 +10,12 @@ Une y amplía [30](30_QUE_LLEVA_CADA_RELEASE.md) y [35](35_HERRAMIENTA_DEL_VPK_P
    - la **herramienta** con la que cada persona saca su **VPK personal** desde su copia (adjunta, no solo en el repositorio).
 3. Anotarlo en el ROADMAP, con lo no probado.
 
+## Imágenes de LiveArea e icono (regla del usuario, 28-12-2026)
+**Para todos los ports.** El VPK público **puede llevar icono y LiveArea con arte distinto del original del juego**: imágenes
+hechas aparte, que no salen de sus archivos. En palabras del usuario: «el arte del juego difiere al actual, se puede subir».
+Lo que sigue sin subirse es lo sacado de la copia del juego (sus imágenes, sprites, fondos, logos extraídos o capturas
+usadas como arte). Si las imágenes muestran el nombre o los personajes del juego, el README dice que son de sus autores.
+
 ## Si el VPK no puede ser público
 Si el VPK necesita lógica traducida, código o datos del juego para funcionar, **no se publica ese VPK**: la release lleva solo la herramienta y lo dice en las notas y en el README. Esta regla no permite subir nada del juego.
 No adjuntar un VPK que no sirva solo (por ejemplo, un motor con el hueco vacío) como si fuera jugable.
