@@ -327,3 +327,10 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - **Síntoma:** ningún error en el registro; con los mismos botones, la versión nueva acaba en otra pantalla.
 - **Causa:** `h_cvtt` (traductor directo de RivalsVita, copiado) pisa r9, donde se guardaba el resultado de la comparación anterior.
 - **Arreglo y forma de encontrarlo:** [33_TRADUCTOR_DIRECTO_X86_A_VITA.md](33_TRADUCTOR_DIRECTO_X86_A_VITA.md). **RivalsVita tenía el mismo código ese día.**
+
+## Lienzos (surfaces) de alto impar, y fundidos que parpadean al interpolar — FadingAfternoonVita, 28-12-2026 (visto en Vita3K; en consola sin comprobar)
+- Lienzo de 240x135 con vitaGL: la última fila no se pinta (sale a cero al leerla o al copiarla). Arreglo: reservar la textura con alto y ancho pares,
+  mantener el tamaño lógico y ajustar las coordenadas justo al pintar. Al leer, pedir el tamaño par entero y recortar: pedir 135 de 136 desplaza una fila.
+- Si el juego de GameMaker pinta él mismo `application_surface` con la mezcla puesta, los fundidos dejan transparencia en el lienzo y se ven más oscuros.
+  Un repintado directo a pantalla (imágenes intermedias) debe multiplicar al final por ese alfa (`GL_ZERO, GL_DST_ALPHA`). En PC, pedir `SDL_GL_ALPHA_SIZE 8`.
+- Para hallar un cierre sin mensaje: apuntar cada evento con registro inmediato. Aquí señaló el dibujo exacto tras descartar sonido y archivos.
