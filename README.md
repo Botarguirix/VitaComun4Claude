@@ -114,3 +114,9 @@ Las fuentes de `recursos/fuentes/` conservan su licencia OFL (ver `LICENCIAS.md`
 | Archivo | Contenido |
 |---|---|
 | [conocimiento/35_HERRAMIENTA_DEL_VPK_PERSONAL.md](conocimiento/35_HERRAMIENTA_DEL_VPK_PERSONAL.md) | 35 · Cada port sube su herramienta para hacer el VPK personal |
+
+### Nuevos / New
+
+| Archivo | Contenido |
+|---|---|
+| [conocimiento/36_RELEASE_VPK_PUBLICO_HERRAMIENTA_Y_README.md](conocimiento/36_RELEASE_VPK_PUBLICO_HERRAMIENTA_Y_README.md) | 36 · Cada release: VPK público, herramienta del VPK personal y README al día |

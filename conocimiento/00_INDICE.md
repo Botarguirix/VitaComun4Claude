@@ -46,6 +46,7 @@ Todo lo aprendido, separado por categorías para **leer solo lo que haga falta**
 | Arrest of a stone Buddha: GameMaker 1.4 sobre el motor de Ringo, 60 imágenes con lógica a 30, jugar entero con un piloto automático, trampas de Vita3K (aún sin probar en consola) | [34_LECCIONES_ARREST_OF_A_STONE_BUDDHA.md](34_LECCIONES_ARREST_OF_A_STONE_BUDDHA.md) |
 | **Qué se adjunta en cada release: solo las herramientas para usar los originales, o el VPK que las incluya** (regla del usuario) | [30_QUE_LLEVA_CADA_RELEASE.md](30_QUE_LLEVA_CADA_RELEASE.md) |
 | **Cada port sube su herramienta para hacer el VPK personal** (regla del usuario) | [35_HERRAMIENTA_DEL_VPK_PERSONAL.md](35_HERRAMIENTA_DEL_VPK_PERSONAL.md) |
+| **Cada release: VPK público (si no lleva nada del juego) + herramienta del VPK personal + README al día** (regla del usuario, todas las sesiones) | [36_RELEASE_VPK_PUBLICO_HERRAMIENTA_Y_README.md](36_RELEASE_VPK_PUBLICO_HERRAMIENTA_Y_README.md) |
 | **Empezar un port: prompt de arranque, plantilla y script** | [../PROMPT_INICIO.md](../PROMPT_INICIO.md) |
 | **Cambiar VitaComun desde cualquier PC o proyecto: los cambios se SUMAN, nunca se pisan** (git pull antes, `sincronizar_repo.py` mezcla) | [../PROMPT_INICIO.md#trabajar-en-varios-pc](../PROMPT_INICIO.md#trabajar-en-varios-pc) |
 | **Teletransporte a cualquier sala y recorrido de todas las salas** (`warp.txt`, `tour.txt`, capturas por sala; listado `docs/SALAS.md` con `herramientas/salas/salas_md.py`) | [../guias/TELETRANSPORTE_Y_RECORRIDO_DE_SALAS.md](../guias/TELETRANSPORTE_Y_RECORRIDO_DE_SALAS.md) |
