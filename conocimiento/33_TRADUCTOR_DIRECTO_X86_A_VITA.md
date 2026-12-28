@@ -108,3 +108,19 @@ El aviso de arriba era cierto: en Rivals el fallo se veía como **textos centrad
 - **Un programa que se convierte a sí mismo** no puede escribir en `ux0:app/<ID>` con `app0:` montado: antes, `sceAppMgrUmount("app0:")`.
 - **Cerrar el juego:** la biblioteca de C de Windows mira `fs:[0x30]` (PEB) al salir. Con un cero ahí, «Salir» acaba en fallo.
 - **Velocidad en la consola, combate de 4:** el código directo gasta 25-49 ms de lógica por fotograma; el de gcc, 12-22. Vita3K no lo dejaba ver tan claro.
+
+## Añadido desde FightiesVita, 28-12-2026: medido en una Vita real ✅ (73, PCH-1001, 444/222 MHz)
+
+Al revés que en Rivals, aquí el código directo **va más rápido** que el de gcc. Combate de 4, mismas teclas y semilla; la foto del fotograma 4000 es igual en cada pareja:
+
+| Combate | FPS medio directo / gcc | Segundos por debajo de 58 | Lógica (mediana) |
+|---|---|---|---|
+| A (42-43 s) | **59,8** / 59,3 | 1 / 5 | 6,9 / 8,7 ms |
+| B (26-28 s) | **59,3** / 55,0 | 1 / 15 | 9,2 / 11,8 ms |
+
+- **Mide en tu juego: el resultado no se hereda.** Una causa posible, sin comprobar, es que la lógica de Fighties en C sea mucho mayor (31 MB contra 14).
+- **El mismo guion no da siempre el mismo combate.** Compara solo partidas cuya foto a mitad de combate coincida; si no, mides combates distintos.
+- **`vldr` en direcciones impares:** `armsim.c` los cuenta («acceso que la Vita rechazaria»). En Fighties, cero en 8.000 fotogramas de Versus y Arcade.
+- **Agente de la Vita:** tras `fs trash` de un VPK, subir otro con el mismo nombre dijo «verified», pero instalarlo falló (0x80010002) y seguía la versión vieja.
+  Con otro nombre funcionó. Comprueba siempre qué versión mides, por ejemplo por el tamaño de `ux0:app/<ID>/eboot.bin`.
+- Sin probar: online, los demás modos y sesiones largas.
