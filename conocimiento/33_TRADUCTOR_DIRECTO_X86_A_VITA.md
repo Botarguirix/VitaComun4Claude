@@ -124,3 +124,8 @@ Al revés que en Rivals, aquí el código directo **va más rápido** que el de 
 - **Agente de la Vita:** tras `fs trash` de un VPK, subir otro con el mismo nombre dijo «verified», pero instalarlo falló (0x80010002) y seguía la versión vieja.
   Con otro nombre funcionó. Comprueba siempre qué versión mides, por ejemplo por el tamaño de `ux0:app/<ID>/eboot.bin`.
 - Sin probar: online, los demás modos y sesiones largas.
+- **Convertidor de Windows en un solo archivo (28-12, visto en la 73 ✅).** Lleva el motor ya enlazado con un hueco a cero; lee los símbolos del ejecutable de Mac,
+  traduce y rellena. 10 s en vez de más de una hora, sin instalar nada. Para poder repartirlo: los saltos al motor van en una isla fija antes del hueco, y la
+  tabla de funciones (`XL_*`) se llena al arrancar desde el propio hueco. Código: `FightiesVita/tools/conversor`; explicación: su `docs/CONVERTIDOR.md`.
+- **El fallo de reutilizar nombres del agente afecta a cualquier archivo**, no solo a los VPK. Arreglo: subir con un nombre nuevo y luego `fs move`.
+- **La foto de una prueba cuesta ~190 ms** y parece un tirón del juego. Quita ese segundo de la medida.
