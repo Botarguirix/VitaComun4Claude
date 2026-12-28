@@ -42,3 +42,8 @@
 ## Herramienta del VPK personal sin instalar nada ✅
 Si el VPK es solo el motor, basta un `.bat` con PowerShell 5.1 (viene en Windows): `tools/personal/` de [ABuddhaVita](https://github.com/Botarguirix/ABuddhaVita). Busca la copia en Steam, comprueba el SHA-256, cambia las imágenes del VPK (PNG de 8 bits hecho a mano) y deja la carpeta para la consola. Su VPK se instaló y arrancó en la Vita. El `.ps1` necesita BOM para los acentos y el `.bat`, CRLF.
 Antes de publicar, compilar desde una copia limpia (`git archive`): aquí salió el mismo `eboot.bin`, byte a byte.
+
+## Letras .ttf grandes (japonés, chino) y pruebas repetidas ✅
+- FreeType leyendo un `.ttf` de 10 MB desde la tarjeta daba 0,15-0,2 s por texto y hasta 1,4 s en el menú. Leerlo entero a memoria (`FT_New_Memory_Face`) y subir a la textura todas las letras de un texto de una vez lo quita. Leer con `setvbuf(f,nullptr,_IONBF,0)`: 0,8 s en vez de 3,4.
+- `vita-agent fs upload` del mismo archivo a la misma ruta responde `verified: true` **sin volver a copiarlo**, aunque la carpeta se haya movido. Subir con un nombre nuevo y moverlo después.
+- Hacer fotos no quita imágenes por segundo de forma apreciable: antes de culparlas, repetir la prueba sin ellas.
