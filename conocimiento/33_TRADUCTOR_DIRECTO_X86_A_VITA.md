@@ -1,7 +1,7 @@
 # 33 · Traductor directo de x86 a la Vita, y cómo comprobar que calcula lo mismo
 
 Sacado de **Fighties** (27-12-2026), a partir del traductor directo de **RivalsVita** (`tools/directo`, licencia MIT). Estado de todo lo de
-aquí: 🖥️ visto en PC y en Vita3K, **nada en una Vita real**. La velocidad está **sin medir**. Complementa a
+aquí: 🖥️ visto en PC y en Vita3K, **nada en una Vita real**. En Vita3K no es más lento que lo compilado con gcc. Complementa a
 [04](04_RUNNER_Y_AOT.md), [06](06_PRUEBAS_Y_VERIFICACION.md) y [24](24_QUE_CONVIERTE_LA_VITA_Y_QUE_EL_PC.md).
 
 ## ⚠️ Aviso para RivalsVita (y quien haya copiado su `tools/directo`)
@@ -30,7 +30,10 @@ En vez de x86 → C → gcc, se escribe directamente el código de la Vita, func
 | Tiempo de generar la lógica | más de una hora (4 hilos, con el PC compartido) | **1 segundo** |
 | Tamaño de la lógica | 31,4 MB | **14,3 MB** |
 | `eboot.bin` | 13,9 MB | **7,7 MB** |
-| Velocidad | referencia | ⚠️ sin medir aquí. En Rivals, entre 5 y 45 % más lento en Vita3K, con mucho ruido |
+| Lógica por paso en combate de 3, Vita3K 🖥️ (mediana, 2 rondas) | 6,4 y 5,8 ms | **5,2 y 4,4 ms** |
+| FPS medios en ese combate 🖥️ | 57,6 y 58,4 | 58,4 y 59,0 |
+
+⚠️ Vita3K no imita la caché ni el procesador de la Vita: el orden puede cambiar en la consola. En Rivals salió entre 5 y 45 % más lento, con ruido.
 
 Para qué sirve: un convertidor que no necesite instalar compiladores y, más adelante, que la propia Vita convierta el juego.
 Encaja con [16](16_CONVERTIDOR_EN_PC.md) y [30](30_QUE_LLEVA_CADA_RELEASE.md): se reparte el traductor, nunca lo traducido.
@@ -84,7 +87,11 @@ Antes del arreglo se separaban las dos hacia el 1.000. La prueba completa llega 
 - En Windows, un archivo escrito por Python lleva `\r` al final de línea: `read` de bash lo mete en la última variable y estropea el
   número sin avisar. Leer con `tr -d '\r'`.
 
+## Al comparar en Vita3K
+- Las dos versiones a la vez, con el mismo guion, y una segunda ronda **cambiándolas de sitio**. Mediana, no media: los primeros
+  segundos de combate tienen parones de hasta 400 ms del propio emulador.
+- Allí el estado no se repite ni comparando una versión consigo misma: para «calcula lo mismo» vale solo el banco del PC.
+
 ## Pendiente
-- Combate visto en Vita3K con la versión nueva, y velocidad frente a la actual.
 - Verlo en una Vita.
 - Si se aleja de los 60 fps, el convertidor seguirá usando el camino por C.
