@@ -95,3 +95,16 @@ Antes del arreglo se separaban las dos hacia el 1.000. La prueba completa llega 
 ## Pendiente
 - Verlo en una Vita.
 - Si se aleja de los 60 fps, el convertidor seguirá usando el camino por C.
+
+## Añadido desde RivalsVita, 28-12-2026: visto en una Vita real ✅ (PCH-1101)
+
+El aviso de arriba era cierto: en Rivals el fallo se veía como **textos centrados corridos** (el ancho de la frase se cortaba en la primera letra).
+
+- ⚠️ **Quitar r9 de `h_cvtt` no bastó en Rivals.** Los saltos intermedios que escribe `directo.c` («isla») cargan `r9` antes de entrar en cualquier rutina de ayuda.
+  Arreglo: guardar los indicadores en **r8** en `emit.c` (`case O_CVTTS`). Si tu copia usa islas, compruébalo.
+- **Decimales en direcciones impares.** `vldr`/`vstr` exigen múltiplo de 4: la Vita cierra el juego (parada 0x30004) y **Vita3K no lo enseña**. Usarlos solo con la pila y
+  variables globales; para lo demás, `vld1`/`vst1` sin indicar alineación (el código creció un 2 %). Los `ldr`/`str` normales no dan problema.
+- **La pila del juego debe estar dentro de la del hilo.** Con `sp` en otra memoria, el sistema cierra el programa (parada 0x10006). Tampoco se ve en Vita3K.
+- **Un programa que se convierte a sí mismo** no puede escribir en `ux0:app/<ID>` con `app0:` montado: antes, `sceAppMgrUmount("app0:")`.
+- **Cerrar el juego:** la biblioteca de C de Windows mira `fs:[0x30]` (PEB) al salir. Con un cero ahí, «Salir» acaba en fallo.
+- **Velocidad en la consola, combate de 4:** el código directo gasta 25-49 ms de lógica por fotograma; el de gcc, 12-22. Vita3K no lo dejaba ver tan claro.
