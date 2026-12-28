@@ -342,3 +342,6 @@ Medido en la .61 con un nivel que en PC usa ~69 framebuffers y ~103 MiB de textu
 - **Lentitud repentina.** Mirar la carga del PC antes de buscarla en el port: con otras sesiones trabajando, pintar pasó de 1 ms a más de 1 s.
 - **`vglMemFree` no sirve en Vita3K.** Contesta el mismo espacio libre para todos los depósitos (a veces negativo), porque no distingue por `mspace`. Para medir allí: envolver `sceClibMspaceCreate/Malloc/Calloc/Memalign/Realloc/Free` con `-Wl,--wrap` y llevar la cuenta por depósito. Código: `FadingAfternoonVita/comun/mem_vita.cpp`. En consola, sin comparar.
 - **Los logros de Steam pueden abrir contenido.** Fading Afternoon solo enseña el modo Rumble si `steam_get_achievement` dice que sí, y suma derribos con `steam_set_stat_int`. Contestar siempre «no» esconde partes del juego: guardar logros y cuentas en un archivo propio y buscar en la lógica quién los lee.
+
+## La LiveArea no cambia al instalar encima (FadingAfternoonVita, 28-12-2026)
+Tras instalar un VPK con imagenes nuevas, `ur0:appmeta/<ID>/` ya tenia los archivos nuevos pero la pantalla seguia mostrando los antiguos, aun subiendo `content-rev` en template.xml. Comprobar los archivos antes de rehacer el VPK; se espera que se refresque al reiniciar (no comprobado).
