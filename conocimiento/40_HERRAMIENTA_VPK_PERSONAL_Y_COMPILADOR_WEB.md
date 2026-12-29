@@ -28,8 +28,14 @@ Prueba hecha: dos archivos de nuestro juego compilados en el navegador de la app
 | 445 KB | 36 s, objeto de 729 KB, 153 MB de memoria | 68 s, 457 KB |
 | 1,5 MB | 185 s, objeto de 2,6 MB, 534 MB de memoria | 540 s, 2,3 MB |
 
-- Compilan sin errores. ⚠️ **No se ha enlazado ni ejecutado en la consola**, y no se sabe si ese código va igual de rápido que el de GCC.
-- Sus bibliotecas son las básicas: para otro motor hay que aportar las propias (motor precompilado, vitaGL, vorbis, etc.) y enlazar en el navegador solo lo traducido. ⚠️ No probado.
+### La cadena entera, probada ✅
+- **Las 5631 rutinas** (13 archivos, ~17 MB de C++) compiladas en el navegador con **3 trabajos a la vez: 12,7 min**, hasta 720 MB de memoria cada uno. El mismo trabajo con GCC y 10 a la vez en este PC: ~66 min.
+- El motor se compiló aparte con GCC (VitaSDK) y **`ld.lld` en el navegador lo unió** con lo de clang en 1 s. Mismo ABI: `-mfloat-abi hard -fshort-enums -femulated-tls`, cabeceras libstdc++ 15.2.0 en los dos.
+- Se usó su `vita_lld.ld` con `--defsym=__sce_headroom=0x2000`, nuestros `crt*.o` y bibliotecas del VitaSDK, y `-lpthread` con `--whole-archive`. `vita-elf-create.wasm` convierte el ELF sin errores.
+- Arranca en Vita3K y en la consola. En 8 fases (444/222, pulsaciones al azar) 60 casi siempre, **peor tramo 53,5**; con GCC, 56.
+- ⚠️ Falta probar en el navegador el último empaquetado (fself y VPK: su `fself.js`); aquí se hizo con `vita-make-fself` del PC. No probado como página web publicada ni en PC con menos memoria.
+- Para hacerlo público: el motor precompilado y las bibliotecas se pueden servir desde la página; lo traducido sale de la copia de cada persona y no se sube.
+
 - `clang` necesita un número de archivo (inode) distinto por cada cabecera en el WASI; si se repite, se salta cabeceras.
 
 ## 5. Velocidad (mismo port)
