@@ -112,7 +112,7 @@ Every performance or error log line must say what is bound and what is not, in b
 | Pruebas | Arnés de PC primero; huellas deterministas para cada optimización; las herramientas de prueba no se tiran (acaban en el menú de trucos) | [06](conocimiento/06_PRUEBAS_Y_VERIFICACION.md) |
 | Publicar | Decidir al empezar qué se podrá publicar (convertidor en PC); VPK público solo con el motor; correo *noreply*; README bilingüe | [16](conocimiento/16_CONVERTIDOR_EN_PC.md), [08](conocimiento/08_EXPORTAR_Y_PUBLICAR.md) |
 | Fuentes | Menú MODS con fuentes OFL de `recursos/fuentes/` (obligatorio en ports nuevos) | [14](conocimiento/14_FUENTES_EN_MODS.md) |
-| Pantalla y controles | Resolución fija, sin opciones de pantalla; controles y avisos con los botones de la Vita; táctil y giro según el juego | [38](conocimiento/38_PANTALLA_FIJA_CONTROLES_Y_BOTONES.md) |
+| Pantalla y controles | Resolución fija, sin opciones de pantalla; controles y avisos con los botones de la Vita, imágenes rehechas y sin otros mandos; táctil y giro según el juego, cada uno con su ajuste para apagarlo | [38](conocimiento/38_PANTALLA_FIJA_CONTROLES_Y_BOTONES.md) |
 | Docs vivos | `docs/ROADMAP.md` con "Qué falta" (IA / usuario / abierto), `TESTING.md`, `VIABILIDAD.md` | [01](conocimiento/01_ARRANQUE_DE_PROYECTO.md) |
 
 ## Elegir el camino según el motor
