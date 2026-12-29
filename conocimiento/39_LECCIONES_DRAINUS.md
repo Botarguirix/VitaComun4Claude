@@ -17,6 +17,9 @@ La peor fase pasó de 31 a 42 pasos por segundo a 333 MHz ✅, sin quitar nada d
 - Repartir al convertir las láminas de más de 1024 y pasarlas a DXT. Meter un **cuadro blanco en cada hoja**: los rectángulos lisos dejan de cortar los lotes (de ~750 órdenes de dibujo a ~30).
 - **Orden aprendido:** cada sala recuerda en qué orden usa sus láminas y pide las siguientes por adelantado. El VPK trae una lista de fábrica y la consola la va completando.
 - **Fallo silencioso** ✅: la precarga no soltaba las láminas ya usadas en la misma sala. Al llenarse el sitio dejaba de adelantar sin avisar, y cada imagen nueva paraba el juego ~0,1 s. Solución: soltar las que llevan 15 s sin salir, reintentar lo que no cupo y adelantar 24 (12 no bastan para una animación que gasta una lámina cada 3 fotogramas).
+- Al tirar láminas por antigüedad caían primero las ya traídas y **sin estrenar**: dejarlas para el final. Un jefe pasó de parar 0,4 s a nada ✅.
+- Al entrar en una fase, esperar a las primeras láminas con la pantalla aún en el cambio (menos de 1 s) en vez de medio segundo a tirones ✅.
+- Si una lámina sale mucho antes de lo previsto, moverla en la lista aprendida; si no, falla igual cada vez.
 - Preparar **al arrancar** la letra de los avisos: en el primer logro paraba 0,1 s ✅.
 - Guardar en disco los efectos ya compilados: la primera vez tardan, las demás no.
 - `fread` de 1 KB en 1 KB es muy lento en la tarjeta: leer con `sceIo` en bloques grandes.
