@@ -20,4 +20,5 @@ Medidas en la Vita 76 a 444/222 MHz. Leyenda del [índice](00_INDICE.md): ✅ co
 - **Censo de mapas en PC** antes de elegir qué medir: las zonas pesadas no eran las que parecían.
 
 ## Herramienta del VPK personal
+- ✅ **Mide en la Vita el VPK que sale de la herramienta, no solo el tuyo.** Aquí funciona sin errores, pero sin las piezas escritas a mano (que no se pueden publicar) va a 4–13 fps en vez de 30. Decide pronto qué se queda privado: es lo que decide si la versión de los demás se puede jugar.
 - Pruébala en una **copia limpia** del proyecto: aparecieron dos fallos (funciones que solo existían en archivos privados e imágenes que nadie generaba) que en la carpeta de trabajo no se veían.
