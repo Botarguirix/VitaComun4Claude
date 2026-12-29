@@ -8,6 +8,7 @@ consola: carga con imagen y versión, y menú inicial con volumen e idioma).
 Al preparar los datos en el primer arranque, y mientras carga en los demás, se ve una pantalla propia, no el cuadro del sistema:
 
 - **Imagen de fondo** de 960×544, elegida por el usuario. Deja despejada la zona del texto: abajo a la izquierda.
+  Sustituye al logo de vitaGL y es distinta de `pic0.png`; qué imagen va en cada sitio: [LIVEAREA, sección 7](../guias/LIVEAREA.md) (regla del usuario, 29-12-2026).
 - **Qué se está haciendo**, el paso actual, la barra y el porcentaje. En el primer arranque, además: «Solo la primera vez. No cierres la aplicación.»
 - **La versión del juego original, siempre visible:** `Steam 1.2.4.6 (build 6049421)`.
 

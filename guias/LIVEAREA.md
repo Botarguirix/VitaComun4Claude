@@ -37,6 +37,8 @@ Comprobación rápida: `Image.open(p).mode == 'P'` y `len(getpalette()) == 768`.
 </livearea>
 ```
 
+> **Qué imagen va en cada sitio: ver la [sección 7](#7-reparto-de-las-imágenes-regla-del-usuario-29-12-2026)** (regla del usuario, 29-12-2026).
+
 Composición: el sistema dibuja la puerta (`startup.png`) en el centro del fondo, así que el logo o el título del fondo deben ir hacia un lado (o arriba) para que no lo tape.
 
 ## 2. Dos versiones: original y personal
@@ -96,3 +98,29 @@ Pueden subirse al repo e ir en el VPK del Release (regla del usuario, 27-12-2026
 - Al reinstalar el mismo Title ID, la consola sigue enseñando la LiveArea anterior hasta **reiniciar** (`system reboot` del agente); en el disco ya está la nueva. Con un Title ID nuevo sale la propia.
 - Zona útil del fondo 840×500: la puerta tapa el centro (x ≈ 280–560, y ≈ 139–297) y los botones de la consola la franja de arriba desde x ≈ 270. En la puerta (280×158), el botón «Iniciar» tapa el bajo (y ≈ 121–153).
 - Más detalle en [../conocimiento/19_LECCIONES_TRANSISTORVITA.md](../conocimiento/19_LECCIONES_TRANSISTORVITA.md).
+
+## 7. Reparto de las imágenes (regla del usuario, 29-12-2026)
+
+Para todos los ports, cuando el usuario da las imágenes:
+
+| Sitio | Archivo | Qué lleva |
+|---|---|---|
+| Botón Iniciar | `startup.png` 280×158 | **El logo limpio**, sin escena ni personajes |
+| Fondo de la LiveArea | `bg.png` 840×500 | La escena, **sin el logo** (ya está en el botón) |
+| Al tocar Iniciar | `pic0.png` 960×544 | La ilustración principal, con el logo |
+| Carga del juego | `carga.png` 960×544 | Otra ilustración con el logo. **Sustituye al logo de vitaGL** y es la misma que se ve mientras se convierten los archivos |
+| Burbuja del menú | `icon0.png` 128×128 | El icono |
+
+El orden que ve el jugador: burbuja → fondo con el logo en el botón → `pic0` → `carga` → título del juego.
+
+Cómo hacerlo (caso de VaganteVita; formato y pantalla de carga vistos en Vita3K 🖥️, sin ver todavía en la consola ⬜):
+
+- **Botón:** la paleta no guarda transparencia. Pegar el logo sobre el trozo de `bg.png` que tapa el botón (x 280–560, y 139–297): parece
+  suelto sobre el fondo. Dejar el logo por encima de y ≈ 120, porque debajo escribe la consola «Iniciar».
+- **Fondo:** los personajes, fuera del centro. Al pasar de 960×544 a 840×500 sobran unos 42 px de ancho: recortar por el lado sin personajes.
+- **Quitar el logo de vitaGL:** compilar vitaGL con `NO_SPLASHSCREEN=1`. Si solo se quita, queda la pantalla en negro: dibujar `carga.png`
+  (va en el VPK, `app0:carga.png`) justo después de `vglInit*`.
+- **Encima de la carga**, el texto que pide [26](../conocimiento/26_PANTALLA_DE_CARGA_E_INICIAL.md): versión del juego siempre; paso, barra y porcentaje solo si se
+  están convirtiendo archivos. No alargar la carga para que se vea la imagen.
+- **Probar en Vita3K:** la primera lectura de pantalla (`glReadPixels`) puede salir negra aunque se vea bien. Repetir el dibujo unos frames y
+  quedarse con la segunda captura.
