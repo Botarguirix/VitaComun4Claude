@@ -11,6 +11,8 @@ Medidas en la Vita 76 a 444/222 MHz. Leyenda del [índice](00_INDICE.md): ✅ co
 - ✅ **Limpieza de memoria en motores de JavaScript (quickjs):** cada limpieza repasa todo lo vivo, también lo que nunca se va a soltar. Tres pasos: (1) hacerla solo al estrenar mapa, nunca en mitad del juego; (2) solo si creció bastante; (3) al llegar al título, apartar lo vivo en una lista que ya no se repasa. El tercero quitó un 30–47 % de la pausa (1,9 → 1,2 s en la peor carga). Cuidado: comprobar que las cuentas de referencias y la memoria salen iguales con y sin el cambio.
 - ✅ **Efectos de sonido sin adelantar:** hacerlos sonar con el primer trozo mientras se descomprime el resto bajó el retraso medio de ~230 a ~40 ms, y el peor de 1,6 s a 0,1–0,2 s.
 
+- ✅ **¿Qué pasa si se llena la memoria gráfica?** Compruébalo ocupándola a propósito desde una orden de prueba (`vglAlloc` de 1 MiB en 1 MiB, `VGL_MEM_VRAM`). Aquí, con 0 MiB libres, vitaGL siguió con la otra memoria gráfica: mismas fotos y mismo ritmo. En Vita3K no sirve: `vglMemFree` da 0 siempre.
+
 ## Medir sin engañarse
 - **Coordenadas fijas.** Una prueba que busca «el sitio más cargado» sobre la marcha cambia de sitio entre versiones y da mejoras falsas.
 - **La misma zona al principio y pasado un minuto.** Si difiere, hay trabajo de arranque estorbando.
