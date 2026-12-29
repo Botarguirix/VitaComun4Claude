@@ -127,3 +127,9 @@ Las fuentes de `recursos/fuentes/` conservan su licencia OFL (ver `LICENCIAS.md`
 | Archivo | Contenido |
 |---|---|
 | [conocimiento/37_LECCIONES_CROSSCODE.md](conocimiento/37_LECCIONES_CROSSCODE.md) | 37 — Lecciones de CrossCode (JavaScript traducido a C++, medido el 28-12-2026) |
+
+### Nuevos / New
+
+| Archivo | Contenido |
+|---|---|
+| [conocimiento/39_LECCIONES_DRAINUS.md](conocimiento/39_LECCIONES_DRAINUS.md) | 39 · Lecciones de DRAINUS (GameMaker 2.3 o posterior, YYC de 64 bits, matamarcianos) |
