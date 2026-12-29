@@ -113,7 +113,7 @@ Para todos los ports, cuando el usuario da las imágenes:
 
 El orden que ve el jugador: burbuja → fondo con el logo en el botón → `pic0` → `carga` → título del juego.
 
-Cómo hacerlo (caso de VaganteVita; formato y pantalla de carga vistos en Vita3K 🖥️, sin ver todavía en la consola ⬜):
+Cómo hacerlo (caso de VaganteVita; icono, fondo, botón y carga vistos en la consola ✅, tras `system reboot`; `pic0` sin fotografiar, el agente no captura durante el arranque):
 
 - **Botón:** la paleta no guarda transparencia. Pegar el logo sobre el trozo de `bg.png` que tapa el botón (x 280–560, y 139–297): parece
   suelto sobre el fondo. Dejar el logo por encima de y ≈ 120, porque debajo escribe la consola «Iniciar».
