@@ -24,3 +24,9 @@ Medidas en la Vita 76 a 444/222 MHz. Leyenda del [índice](00_INDICE.md): ✅ co
 ## Herramienta del VPK personal
 - ✅ **Mide en la Vita el VPK que sale de la herramienta, no solo el tuyo.** Aquí funciona sin errores, pero sin las piezas escritas a mano (que no se pueden publicar) va a 4–13 fps en vez de 30. Decide pronto qué se queda privado: es lo que decide si la versión de los demás se puede jugar.
 - Pruébala en una **copia limpia** del proyecto: aparecieron dos fallos (funciones que solo existían en archivos privados e imágenes que nadie generaba) que en la carpeta de trabajo no se veían.
+
+## Añadido el 29-12-2026 (r45 a r47, Vita a 444/222)
+- **Sirvió: que el traductor recuerde lo ya leído.** Si genera código que vuelve a buscar `a.b.c` en cada uso, guardar el valor en una variable hasta que algo pueda cambiarlo (una llamada, una escritura en ese campo, una etiqueta a la que se salta hacia atrás). Quitó un 15 % de los accesos y, con las condiciones encadenadas y un perfil del compilador nuevo, bajó de 34–43 a 19–25 las imágenes de cada 100 que pasan de 33 ms en la escena más cargada. Al ser general, no toca ninguna función del juego.
+- **No sirvió: un núcleo libre leyendo por delante** los objetos que el principal va a recorrer (1.000 objetos, 13–16 ms de recorrido). Comprobado que actuaba; alternado cada 10 imágenes en la misma partida, 99,6–100,2 %. Aquí el freno es el cálculo, no la memoria.
+- **No sirvió: que los ayudantes dejen copiados los datos de cada dibujo** para que el principal no los relea al pintar: sin diferencia medible.
+- **Un perfil del compilador se puede repartir con la herramienta** si el código generado sale idéntico en todos los PC (mismas listas, mismo juego, mismo compilador): en una copia limpia el objeto salió igual byte a byte.
