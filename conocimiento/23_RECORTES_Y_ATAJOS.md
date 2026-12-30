@@ -147,3 +147,10 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **Enemigos con muchas piezas giradas:** calcular a mano sus vueltas y brazos (4 plantas y tentáculos) quitó de 3 a 4 ms en la peor sala, con todas las variables idénticas.
 - **No recortar un fondo sin mirar la imagen en movimiento.** El fondo suele ser lo que borra la imagen anterior: sin él quedó un rastro en varias zonas. Aquí, con los gráficos en otro núcleo, volvieron todos los efectos y siguió a 60.
 - **Un recorrido automático puede guardar partida.** Que escriba en otro archivo, y comprobar que la copia de seguridad incluye el nombre de partida de este juego (aquí `game0.sav`, no `slot*.sav`).
+
+## Pantalla en negro al cargar un mapa (CrossCode, 30-12-2026; ✅ medido en la Vita: ocho cargas, 19,9 → 15,3 s)
+- **No esperar a cada dibujo.** Si carga otro núcleo y el juego se queda parado, leer solo el tamaño (cabecera) y seguir; el dibujo se pide en la misma cola que las órdenes de pintar, así llega antes de usarse.
+- **Pasos de carga seguidos.** Si cada paso espera a la imagen siguiente, se paga además la espera al pintor. Mientras la pantalla está en negro, darlos todos seguidos.
+- **Mirar por qué salta la limpieza de memoria.** Aquí no era el margen, sino un tope de montón demasiado justo con RAM de sobra. Ojo: menos limpiezas, pero cada una más larga.
+- **Muestrear dentro de la carga.** El muestreador debe cubrir esas imágenes; las muestras fuera del programa (esperas) son tan importantes como el cálculo.
+- **Añadir piezas sin mover el resto:** cambiar la función en la tabla, no en el motor, y enlazar lo nuevo al final. Comprobar con `nm` antes y después.
