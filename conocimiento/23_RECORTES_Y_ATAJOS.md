@@ -145,3 +145,5 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **Medir con muchos detalles estorba:** el medidor por eventos añadía unos 2 ms y él solo perdía fotogramas. La medida buena se hace sin él.
 - **Las teclas grabadas también ensucian:** si abren la pausa, los puntos que caen en ese momento no valen.
 - **Enemigos con muchas piezas giradas:** calcular a mano sus vueltas y brazos (4 plantas y tentáculos) quitó de 3 a 4 ms en la peor sala, con todas las variables idénticas.
+- **No recortar un fondo sin mirar la imagen en movimiento.** El fondo suele ser lo que borra la imagen anterior: sin él quedó un rastro en varias zonas. Aquí, con los gráficos en otro núcleo, volvieron todos los efectos y siguió a 60.
+- **Un recorrido automático puede guardar partida.** Que escriba en otro archivo, y comprobar que la copia de seguridad incluye el nombre de partida de este juego (aquí `game0.sav`, no `slot*.sav`).
