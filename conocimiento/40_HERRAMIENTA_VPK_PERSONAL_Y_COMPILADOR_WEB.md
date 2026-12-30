@@ -33,11 +33,30 @@ Prueba hecha: dos archivos de nuestro juego compilados en el navegador de la app
 - El motor se compiló aparte con GCC (VitaSDK) y **`ld.lld` en el navegador lo unió** con lo de clang en 1 s. Mismo ABI: `-mfloat-abi hard -fshort-enums -femulated-tls`, cabeceras libstdc++ 15.2.0 en los dos.
 - Se usó su `vita_lld.ld` con `--defsym=__sce_headroom=0x2000`, nuestros `crt*.o` y bibliotecas del VitaSDK, y `-lpthread` con `--whole-archive`. `vita-elf-create.wasm` convierte el ELF sin errores.
 - Arranca en Vita3K y en la consola. En 8 fases (444/222, pulsaciones al azar) 60 casi siempre, **peor tramo 53,5**; con GCC, 56.
-- ⚠️ Falta probar en el navegador el último empaquetado (fself y VPK: su `fself.js`); aquí se hizo con `vita-make-fself` del PC. No probado como página web publicada ni en PC con menos memoria.
-- Para hacerlo público: el motor precompilado y las bibliotecas se pueden servir desde la página; lo traducido sale de la copia de cada persona y no se sube.
+- Actualizado el 30-12-2026: el empaquetado en el navegador y la página entera ya están hechos y probados (sección 6).
 
 - `clang` necesita un número de archivo (inode) distinto por cada cabecera en el WASI; si se repite, se salta cabeceras.
 
 ## 5. Velocidad (mismo port)
 - Traducir todas las rutinas al cargar (1,9 s, +11 MB) quitó los tirones de la traducción perezosa ✅.
 - PGO en la Vita con `-fprofile-arcs -fprofile-info-section`: solo motor de 30–59 a 60 casi siempre ✅. La versión que graba arranca muy lenta: esperar de sobra.
+
+## 6. La página terminada (30-12-2026)
+Publicada en [TJLLMTVita 0.2.0](https://github.com/Botarguirix/TJLLMTVita/releases/tag/v0.2.0); código en [`tools/web/`](https://github.com/Botarguirix/TJLLMTVita/tree/main/tools/web) y se puede copiar a otro port con motor propio. La persona elige `data.win` y guarda el VPK: comprobar SHA-256 → convertir → traducir → compilar → enlazar → fself → zip.
+
+**Medido** (PC de 8 hilos y 11,7 GB): 13,5 min con el PC libre, 15,6 min con solo 2 GB libres 🖥️. En la consola, el VPK sacado por la página: 7 de 8 fases con peor tramo 54–60; una bajó a 48,7 en una de tres pasadas ✅ (444/222, pulsaciones al azar).
+
+**Cómo está hecha**
+- Las herramientas propias (conversor y traductor en C++) se compilan a wasm con [WASI SDK](https://github.com/WebAssembly/wasi-sdk) (`--target=wasm32-wasip1 -fno-exceptions`, `-z stack-size=8388608`, `--max-memory=2147483648`) y corren con un WASI en memoria de menos de 100 líneas (`wasi.js`). Traducir tarda ~1 s.
+- El motor va **precompilado** (objetos y bibliotecas); en el navegador solo se compila lo que sale de la copia de cada persona.
+- El compilador (~23 MB) **no se redistribuye**: el lanzador (`abrir.py`) lo baja de la release de radical y comprueba su SHA-256. El zip propio queda en 5,4 MB.
+- El zip del VPK se escribe a mano en JavaScript (CRC32 + `CompressionStream('deflate-raw')`).
+- Trabajos a la vez: `min(3, núcleos/2, deviceMemory/2)`.
+
+**Trampas**
+- **Privacidad:** `libvitaGL.a` compilada en el PC lleva dentro la ruta `C:\Users\<nombre>` (información de depuración). Pasar `arm-vita-eabi-strip --strip-debug` a los objetos y bibliotecas antes de empaquetar, y que el empaquetador se niegue si la encuentra (`empaquetar.py`).
+- La página no se abre con `file://` (los trabajadores de módulo no cargan): hace falta un servidor local; con Python basta.
+- Para probar sin el selector de archivos (el navegador de la app solo sube hasta 10 MB): servir una copia temporal del archivo, llamar a la función `construir` desde la consola y **borrar la copia después**.
+- Si las fotos de ventana de Vita3K salen negras, usar capturas hechas por el propio juego.
+
+**Sin probar:** la descarga del compilador desde GitHub que hace el lanzador, otros navegadores que no sean de base Chrome, Linux y PC con poca memoria. No está servida como página en internet: corre en el PC de cada persona.
