@@ -131,7 +131,7 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **Estelas que se componen en una imagen propia:** repetir solo el resultado, pero nunca saltarse sus primeros dibujos, que es cuando se compone. El fallo solo se vio al salir de la pausa.
 - **Comprobar siempre dos cosas:** la huella de todas las variables en cada fotograma y la imagen con y sin atajos. La huella no ve un dibujo que desaparece.
 
-## Sonido y cambio de mapa (CrossCode, 30-12-2026; 🖥️ partida idéntica en PC y Vita3K, medida en consola pendiente)
+## Sonido y cambio de mapa (CrossCode, 30-12-2026; ✅ medido en la Vita: sonido 1,03 → 0,85 ms; el tirón pasa a la zona casi en negro)
 - **Contar las voces que no se oyen.** En una pelea con 18 sonidos a la vez, 5 eran ríos lejanos en bucle con volumen casi cero, y cada voz cuesta ~0,05 ms (✅ medido). No mezclar un bucle por debajo de 0,004 y retomarlo por encima de 0,006.
 - **Leer el mapa nuevo cuando la pantalla ya está casi en negro,** no al empezar el fundido: el tiempo es el mismo, pero no se congela una imagen a la vista (150–285 ms, ✅ medido).
 - **Dormir algo que ya se actualizaba de tarde en tarde:** primero hay que darle el tiempo que se le debe; si no, su animación vuelve atrasada.

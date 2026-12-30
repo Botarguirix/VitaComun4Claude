@@ -4,7 +4,7 @@ Especificaciones y cifras base: [../HARDWARE_VITA.md](../HARDWARE_VITA.md).
 
 > **Relojes:** Valdis se midió a **500/222 MHz** (perfil de PSVshell puesto por el usuario). NEO Scavenger observó 333/222 como valores por defecto. Anotar siempre con qué reloj se midió.
 
-**La consola puede mentir sobre su reloj** (leído el 30-12-2026 en los repositorios de [CBOC-Vita-Lab](https://github.com/CBOC-Vita-Lab): Melee HD y Galaxy; ⚠️ aquí aún sin confirmar en consola):
+**La consola puede mentir sobre su reloj** (leído el 30-12-2026 en los repositorios de [CBOC-Vita-Lab](https://github.com/CBOC-Vita-Lab): Melee HD y Galaxy; ✅ medir y pedir 444 comprobado en CrossCode: 332 → 442 MHz reales; ⚠️ el caso de 500 sin confirmar):
 - Con un perfil de PSVshell, `scePowerGetArmClockFrequency()` puede decir 333 o 444 aunque el procesador vaya a 500. El patrón «si dice menos de 444, pedir 444» puede pisar el ajuste del usuario.
 - Lo fiable es **medirlo**: un bucle `subs/bne` gasta un ciclo por vuelta, así que vueltas por microsegundo = MHz. Quedarse con la mejor de varias.
 - El perfil se aplica 0,25–0,45 s después de arrancar: esperar ~1 s antes de medir y pedir. Al volver del reposo, mirar otra vez.
