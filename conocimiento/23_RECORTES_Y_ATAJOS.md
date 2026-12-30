@@ -165,3 +165,4 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **Limpieza de memoria (quickjs):** pedir por adelantado los objetos siguientes (`__builtin_prefetch`) la bajó un 24 % (1,94 → 1,48 s) sin cambiar el resultado.
 - **Lecturas diminutas:** hacen cola en la tarjeta detrás de las grandes. Los datos que no cambian (tamaño de cada dibujo), en una tabla dentro del paquete.
 - **Medir en refrescos de pantalla, no solo el cálculo del juego:** un cambio que parecía ahorrar 0,4 s solo movía la espera al otro núcleo.
+- **Dibujos comprimidos con LZ4 en la tarjeta:** los de paleta (8 bits) encogen unas 7 veces y abrirlos cuesta bastante menos que leerlos enteros. CrossCode: 782 → 430 ms de carga en la jungla. Solo se nota en pantalla mientras el juego espere a los dibujos: medir antes quién espera a quién.
