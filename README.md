@@ -133,3 +133,9 @@ Las fuentes de `recursos/fuentes/` conservan su licencia OFL (ver `LICENCIAS.md`
 | Archivo | Contenido |
 |---|---|
 | [conocimiento/39_LECCIONES_DRAINUS.md](conocimiento/39_LECCIONES_DRAINUS.md) | 39 · Lecciones de DRAINUS (GameMaker 2.3 o posterior, YYC de 64 bits, matamarcianos) |
+
+### Nuevos / New
+
+| Archivo | Contenido |
+|---|---|
+| [conocimiento/40_HERRAMIENTA_VPK_PERSONAL_Y_COMPILADOR_WEB.md](conocimiento/40_HERRAMIENTA_VPK_PERSONAL_Y_COMPILADOR_WEB.md) | 40 · Herramienta del VPK personal: lo aprendido y un compilador que corre en el navegador (Joylancer) |

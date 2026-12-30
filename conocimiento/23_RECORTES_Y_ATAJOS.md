@@ -109,3 +109,7 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **Programa más pequeño** (sin copias de bucles ni de funciones): igual de rápido y 640 KB menos.
 - **No sirvieron aquí:** LTO (3 % más lento y más grande) y páginas grandes para la memoria (igual).
 - **Partida nueva en cada medida:** repetir con una partida ya usada cambia el recorrido, y parece un fallo de la versión que se mide.
+
+## GameMaker traducido (Deedlit, 29-12-2026, medido en la Vita a 444 MHz)
+- Un evento Draw caro y puro (cadenas de una reja, letreros de ayuda) se puede rehacer uno de cada tres fotogramas y repetir los cuadros grabados entre medias: rejas de 2,7 a 1,1 ms; la media de la zona pasó de 48 a 57 fps. No tocar así enemigos ni nada que marque el momento de golpear.
+- Antes de dar por hecho que «la lógica compilada en el PC con gcc irá más rápida», medirlo: aquí `gcc -marm -O2` fue un 35-40 % **más lenta** que el traductor x86→Thumb-2 en la consola.
