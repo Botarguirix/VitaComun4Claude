@@ -148,7 +148,7 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **No recortar un fondo sin mirar la imagen en movimiento.** El fondo suele ser lo que borra la imagen anterior: sin él quedó un rastro en varias zonas. Aquí, con los gráficos en otro núcleo, volvieron todos los efectos y siguió a 60.
 - **Un recorrido automático puede guardar partida.** Que escriba en otro archivo, y comprobar que la copia de seguridad incluye el nombre de partida de este juego (aquí `game0.sav`, no `slot*.sav`).
 
-## Pantalla en negro al cargar un mapa (CrossCode, 30-12-2026; ✅ medido en la Vita: ocho cargas, 19,9 → 15,3 s)
+## Pantalla en negro al cargar un mapa (CrossCode, 30-12-2026; ✅ medido en la Vita: ocho cargas, 20,3 → 14,8 s en pantalla)
 - **No esperar a cada dibujo.** Si carga otro núcleo y el juego se queda parado, leer solo el tamaño (cabecera) y seguir; el dibujo se pide en la misma cola que las órdenes de pintar, así llega antes de usarse.
 - **Pasos de carga seguidos.** Si cada paso espera a la imagen siguiente, se paga además la espera al pintor. Mientras la pantalla está en negro, darlos todos seguidos.
 - **Mirar por qué salta la limpieza de memoria.** Aquí no era el margen, sino un tope de montón demasiado justo con RAM de sobra. Ojo: menos limpiezas, pero cada una más larga.
@@ -162,3 +162,6 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **Preguntas repetidas a las paredes.** El humo miraba 8 puntos por trozo, 4 de ellos repetidos. Contestar «aire» o «pared» sin llamar al juego, y dejarle los casos raros (cuestas, objetos).
 - **Varios efectos iguales, dibujados uno de cada dos fotogramas:** alternarlos, unos en los pares y otros en los impares. Si no, coinciden todos en la misma imagen y no se gana nada.
 - **Comprobar con la huella de todas las variables**, fotograma a fotograma, con y sin el atajo, y asegurarse de que la prueba llegó al jefe: dos listas vacías también salen «iguales».
+- **Limpieza de memoria (quickjs):** pedir por adelantado los objetos siguientes (`__builtin_prefetch`) la bajó un 24 % (1,94 → 1,48 s) sin cambiar el resultado.
+- **Lecturas diminutas:** hacen cola en la tarjeta detrás de las grandes. Los datos que no cambian (tamaño de cada dibujo), en una tabla dentro del paquete.
+- **Medir en refrescos de pantalla, no solo el cálculo del juego:** un cambio que parecía ahorrar 0,4 s solo movía la espera al otro núcleo.
