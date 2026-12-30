@@ -154,3 +154,11 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **Mirar por qué salta la limpieza de memoria.** Aquí no era el margen, sino un tope de montón demasiado justo con RAM de sobra. Ojo: menos limpiezas, pero cada una más larga.
 - **Muestrear dentro de la carga.** El muestreador debe cubrir esas imágenes; las muestras fuera del programa (esperas) son tan importantes como el cálculo.
 - **Añadir piezas sin mover el resto:** cambiar la función en la tabla, no en el motor, y enlazar lo nuevo al final. Comprobar con `nm` antes y después.
+
+## Jefes a 60 (Wonder Labyrinth, 30-12-2026; ✅ medido en la Vita a 444/222 MHz)
+- **Un solo tirón cuesta segundos.** Si la pelea va justa (15-16 ms de 16,7), una carga de 100 ms deja al juego con retraso y pierde imágenes 2 o 3 segundos más. Parece lentitud general y es una carga: mirar primero qué pasó justo antes.
+- **Los dibujos de un jefe creado en plena pelea** no los pide la sala, porque aún no existe. Apuntar los que llegaron tarde en cada sala y pedirlos por detrás la próxima vez que se entre.
+- **Medir en la consola, no solo en el PC.** Una estela de humo que en las pruebas del PC no aparecía costaba más que los propios jefes.
+- **Preguntas repetidas a las paredes.** El humo miraba 8 puntos por trozo, 4 de ellos repetidos. Contestar «aire» o «pared» sin llamar al juego, y dejarle los casos raros (cuestas, objetos).
+- **Varios efectos iguales, dibujados uno de cada dos fotogramas:** alternarlos, unos en los pares y otros en los impares. Si no, coinciden todos en la misma imagen y no se gana nada.
+- **Comprobar con la huella de todas las variables**, fotograma a fotograma, con y sin el atajo, y asegurarse de que la prueba llegó al jefe: dos listas vacías también salen «iguales».
