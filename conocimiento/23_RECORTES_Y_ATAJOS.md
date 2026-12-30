@@ -121,3 +121,12 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **Primer uso de un modo de dibujo** (el blanco de un enemigo tocado): 12-19 ms en plena pelea. Estrenarlo transparente al arrancar.
 - **No sirvió aquí:** PGO del motor (59,6 frente a 59,7), porque el tiempo está en la lógica traducida.
 - **Al medir:** las capturas durante la prueba meten parones de segundos, y conviene apuntar en cada fotograma largo cuál fue el evento más caro.
+
+## GameMaker traducido, todas las zonas (Deedlit, 30-12-2026, Vita a 444/222)
+- **Medir todas las zonas, no solo la primera:** la primera iba a 59,6 y la cuarta perdía el 60 % de los fotogramas. Un recorrido que salta de punto en punto con el personaje corriendo hacia un lado lo enseña en 7 minutos.
+- **Medir con los poderes puestos:** el espíritu añadía estela y luces, unos 3-4 ms en todas las zonas. Sin él, la medida engaña.
+- **Primero los guiones que usan todos los objetos.** Escribir a mano solo el caso normal y dejar el resto al código del juego: «¿hay pausa?», seno y coseno en grados, correr una lista una casilla, buscar qué toca un punto o un círculo. El personaje pasó de 1,8 a 0,8 ms en el PC, con la partida idéntica.
+- **Antes de saltar el dibujo de un enemigo, mirar qué variables cambia.** Dos calculaban al dibujarse dónde estaban sus manos y su cola, y con eso golpeaban. Los que no cambian nada se pueden rehacer uno de cada dos fotogramas, corriendo la copia con el enemigo.
+- **Objetos fijos y largos** (cadenas, ascensores): grabarlos enteros, no solo lo visible; si no, mover la cámara obliga a rehacerlos.
+- **Estelas que se componen en una imagen propia:** repetir solo el resultado, pero nunca saltarse sus primeros dibujos, que es cuando se compone. El fallo solo se vio al salir de la pausa.
+- **Comprobar siempre dos cosas:** la huella de todas las variables en cada fotograma y la imagen con y sin atajos. La huella no ve un dibujo que desaparece.
