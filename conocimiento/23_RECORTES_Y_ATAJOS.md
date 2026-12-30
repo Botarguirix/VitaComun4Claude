@@ -135,3 +135,13 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **Contar las voces que no se oyen.** En una pelea con 18 sonidos a la vez, 5 eran ríos lejanos en bucle con volumen casi cero, y cada voz cuesta ~0,05 ms (✅ medido). No mezclar un bucle por debajo de 0,004 y retomarlo por encima de 0,006.
 - **Leer el mapa nuevo cuando la pantalla ya está casi en negro,** no al empezar el fundido: el tiempo es el mismo, pero no se congela una imagen a la vista (150–285 ms, ✅ medido).
 - **Dormir algo que ya se actualizaba de tarde en tarde:** primero hay que darle el tiempo que se le debe; si no, su animación vuelve atrasada.
+
+## Dibujo en otro núcleo y sonido por bloques (Deedlit, 30-12-2026, medido en la Vita a 444/222)
+- **Mandar las órdenes gráficas desde otro núcleo.** El juego apunta sus órdenes de dibujo en una cola y un hilo del núcleo 1 las ejecuta, con un fotograma de adelanto como mucho. Los picos sueltos de 20-30 ms del juego dejan de verse. Las órdenes que devuelven algo (crear o borrar texturas, leer, preguntar) esperan a que la cola se vacíe.
+- **Contar en el PC qué llamadas obligan a esperar.** Preguntar la memoria gráfica libre una vez por fotograma vaciaba la cola cada vez y quitaba parte de la ventaja. Ahora la mide el hilo gráfico y el juego lee el último valor.
+- **Probar la cola en el PC sin hilo:** mismas imágenes, píxel a píxel, en 12 salas.
+- **El sonido no debe compartir núcleo con los gráficos.** Un efecto que sonaba en cada fotograma juntaba decenas de voces: 11,5 ms por imagen, y el dibujo se quedaba sin núcleo. Mezclar por bloques (NEON si no cambia el tono) lo dejó en 2,8 ms, con el sonido idéntico. El sonido pasó al núcleo 2.
+- **Con cola, «fotogramas largos» deja de servir como medida.** Contar imágenes entregadas también engaña, porque las que esperan tapan huecos. Lo fiable: un hilo de pruebas que mira a mitad de cada refresco si la pantalla enseña una imagen nueva.
+- **Medir con muchos detalles estorba:** el medidor por eventos añadía unos 2 ms y él solo perdía fotogramas. La medida buena se hace sin él.
+- **Las teclas grabadas también ensucian:** si abren la pausa, los puntos que caen en ese momento no valen.
+- **Enemigos con muchas piezas giradas:** calcular a mano sus vueltas y brazos (4 plantas y tentáculos) quitó de 3 a 4 ms en la peor sala, con todas las variables idénticas.
