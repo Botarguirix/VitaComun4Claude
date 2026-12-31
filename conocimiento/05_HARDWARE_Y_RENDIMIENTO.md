@@ -99,3 +99,11 @@ Especificaciones y cifras base: [../HARDWARE_VITA.md](../HARDWARE_VITA.md).
   se bloqueó el juego. Frena alrededor de un 5 %.
 - **Medir recorridos largos**: el peor tramo de CrossCode (enemigos huyendo) empezaba después de donde acababan las pruebas cortas.
 - Si el control de la consola da `unknown ca` de repente, probar `session connect` antes de volver a emparejar.
+
+## Música OGG a mitad de coste (WonderLabyrinthVita, 30-12)
+Medido en una PCH a 444 MHz, música estéreo de 44,1 kHz a 128 kb/s: de 1,36 a 0,82 ms por imagen, en el núcleo del sonido.
+- La `libvorbis` del VitaSDK no usa NEON, y `ov_read` llama a `rint()` en cada muestra. Con `ov_read_float` se suma directo a la mezcla (los picos
+  que pasan de 1 ya no se recortan antes de aplicar el volumen).
+- Su transformada (`mdct_backward`) se cambia sin recompilar la biblioteca: `-Wl,--wrap=mdct_backward` y una propia de 4 en 4:
+  `WonderLabyrinthVita/motor/src/mdct_rapida.cpp` (error relativo 3e-7 frente a la original, en el PC y en la Vita).
+- Ese archivo necesita `-ffast-math`: sin él, GCC no usa NEON con decimales en ARMv7. Comprobarlo con `objdump` (`vmul.f32 q…`).
