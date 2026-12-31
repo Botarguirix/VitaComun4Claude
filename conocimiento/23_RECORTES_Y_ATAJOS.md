@@ -162,6 +162,8 @@ Medido en una Vita a 444/222, código JS traducido a C, unos 8 MB de instalable,
 - **Preguntas repetidas a las paredes.** El humo miraba 8 puntos por trozo, 4 de ellos repetidos. Contestar «aire» o «pared» sin llamar al juego, y dejarle los casos raros (cuestas, objetos).
 - **Varios efectos iguales, dibujados uno de cada dos fotogramas:** alternarlos, unos en los pares y otros en los impares. Si no, coinciden todos en la misma imagen y no se gana nada.
 - **Comprobar con la huella de todas las variables**, fotograma a fotograma, con y sin el atajo, y asegurarse de que la prueba llegó al jefe: dos listas vacías también salen «iguales».
+- **Mirar también el motor, no solo el juego.** En la explosión de un jefe, 3 ms eran de limpiar objetos: rehacer enteras las listas por tipo cada vez que algo desaparecía y vaciar 50 KB por chispa. Quitar de la lista solo a los que se van.
+- **Pasos cortos repetidos cientos de veces** (chispas, gotas, proyectiles): lo caro es entrar y salir del código del juego, no la cuenta. Hacerlos de una vez y, ante cualquier dato raro, no tocar nada y dejar que corra el original.
 - **Limpieza de memoria (quickjs):** pedir por adelantado los objetos siguientes (`__builtin_prefetch`) la bajó un 24 % (1,94 → 1,48 s) sin cambiar el resultado.
 - **Lecturas diminutas:** hacen cola en la tarjeta detrás de las grandes. Los datos que no cambian (tamaño de cada dibujo), en una tabla dentro del paquete.
 - **Medir en refrescos de pantalla, no solo el cálculo del juego:** un cambio que parecía ahorrar 0,4 s solo movía la espera al otro núcleo.
